@@ -31,7 +31,6 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '21'
-          cache: 'gradle'
 
       - name: Determine Release Tag
         id: tag
