@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("neet-command-theme")||"dark";}catch(e){document.documentElement.dataset.theme="dark";}</script>
-<title>NEET COMMAND CENTRE 2027 — v2.7.2</title>
+<title>NEET COMMAND CENTRE 2027 — v2.8</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <style>
 
@@ -2243,6 +2243,13 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
 }
 .arena-live-banner.show { display: flex; }
 .arena-locked-dim { opacity: .45; pointer-events: none; }
+.inbox-tab-dot { display: none; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px; background: var(--rose, #ff5c8a); color: #fff; font-size: 10px; font-weight: 800; align-items: center; justify-content: center; margin-left: 5px; }
+.inbox-tab-dot.show { display: inline-flex; }
+.tiny-corner-clock { position: fixed; top: 14px; left: 16px; font: 600 11px 'DM Mono', monospace; color: rgba(237,244,255,.45); letter-spacing: .5px; pointer-events: none; z-index: 5; }
+.chal-multi-grid { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; border-radius: 10px; border: 1px solid var(--border); background: rgba(255,255,255,.03); width: 100%; }
+.chal-multi-chip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,.04); font-size: 12px; cursor: pointer; user-select: none; }
+.chal-multi-chip input { accent-color: var(--lime); margin: 0; }
+.arena-mini-standings { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(255,92,138,.28); font-size: 11.5px; }
 .arena-record-pill {
   display: inline-flex;
   align-items: center;
@@ -2443,7 +2450,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
       <div class="brand-mark">720</div>
       <div>
         <div class="brand-name">COMMAND CENTRE</div>
-        <div class="brand-sub">NEET 2027 / v2.7.2</div>
+        <div class="brand-sub">NEET 2027 / v2.8</div>
       </div>
       <button class="icon-btn sidebar-close-btn" id="closeSidebarBtn" type="button" aria-label="Close menu">✕</button>
     </div>
@@ -2740,6 +2747,8 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
                 <span class="dot"></span>
                 <span id="virtualLibraryCounter">0 focusing now</span>
               </button>
+              <button type="button" class="btn btn-small" onclick="openQuickFriendsChatPicker()" title="Quick Friends Chat">💬 Chat</button>
+              <button type="button" class="btn btn-small android-pin-only" id="studyPinBtn" style="display:none;border-color:var(--orange);color:var(--orange)" onclick="toggleAndroidScreenPin()" title="Pin NCC screen during study">🔒 Pin Screen</button>
               <button type="button" class="ambient-pill" id="topbarAmbientBtn" onclick="toggleAmbientMusic()" title="Play / Pause Soft Ambient Study Music">
                 <span>🎵</span>
                 <span id="topbarAmbientLabel">Ambient: Off</span>
@@ -2772,6 +2781,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
               <button type="button" class="btn btn-small" onclick="openArenaRulesModal()">📜 Rules</button>
               <button type="button" class="btn btn-small btn-danger" onclick="forfeitActiveArena('Forfeited duel')">🏳️ Forfeit</button>
             </div>
+            <div class="arena-mini-standings" id="arenaLiveParticipantsStrip" style="display:none"></div>
           </div>
           <div class="timer-display" id="timerDisplay">50:00</div>
           <div class="flow-hint-pill" id="flowHintPill" style="display:none">Flowmodoro: Open-ended count-up · Tap End &amp; Save when done</div>
@@ -3140,6 +3150,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
         <button type="button" class="mi-tab-btn" data-mitab="predictor" onclick="switchMockTab('predictor')">8. Score &amp; Rank Predictor</button>
         <button type="button" class="mi-tab-btn" data-mitab="planner" onclick="switchMockTab('planner')">9. Improvement Plan</button>
         <button type="button" class="mi-tab-btn" data-mitab="history" onclick="switchMockTab('history')">10. History &amp; Reports</button>
+        <button type="button" class="mi-tab-btn" data-mitab="ai" onclick="switchMockTab('ai')" style="border-color:rgba(196,243,107,.45);color:var(--lime)">11. ✨ AI Command Centre</button>
       </div>
 
       <!-- PANE 1: PERFORMANCE OVERVIEW -->
@@ -3263,6 +3274,10 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
                 <option value="Hard">Hard</option>
               </select>
             </div>
+          </div>
+          <div class="form-row">
+            <div><label class="field-label">CLASS / BATCH RANK (OPTIONAL)</label><input class="field" type="number" id="mockClassRank" min="1" placeholder="e.g. 4"></div>
+            <div><label class="field-label">TOTAL STUDENTS IN BATCH (OPTIONAL)</label><input class="field" type="number" id="mockTotalStudents" min="1" placeholder="e.g. 120"></div>
           </div>
 
           <div id="fullMockFields">
@@ -3521,6 +3536,84 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
           <div class="table-wrap" id="mockTable"></div>
         </div>
       </div>
+      <!-- PANE 11: AI COMMAND CENTRE (₹0 GOOGLE GEMINI VIA CLOUDFLARE WORKER) -->
+      <div class="mi-pane" id="miPane-ai">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow">₹0 FREE-TIER GEMINI INTELLIGENCE</div>
+              <div class="panel-title" style="margin-top:2px">✨ AI Command Centre</div>
+            </div>
+            <span class="tag lime">ON-DEMAND · CACHED · ZERO PII</span>
+          </div>
+          <p class="small muted" style="margin:0 0 10px">All math, trends, and score ranges are computed offline first. AI only receives anonymized academic stats (never email, password, or UID) when you click Generate.</p>
+
+          <details class="v27-acc" style="margin-bottom:12px">
+            <summary>⚙️ AI Connection Settings (Cloudflare Worker / Free Gemini Key)</summary>
+            <div class="v27-acc-body">
+              <div class="form-row">
+                <div>
+                  <label class="field-label" for="aiWorkerUrlInput">CLOUDFLARE WORKER URL (RECOMMENDED)</label>
+                  <input class="field" id="aiWorkerUrlInput" placeholder="https://neet-ai-proxy.yourname.workers.dev">
+                </div>
+                <div>
+                  <label class="field-label" for="aiByokKeyInput">OR OWN FREE GEMINI API KEY (LOCAL ONLY)</label>
+                  <input class="field" type="password" id="aiByokKeyInput" placeholder="AIza... (never uploaded to cloud)">
+                </div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px">
+                <span class="small muted">Uses free <code>gemini-2.5-flash</code> (reports/plans) &amp; <code>gemini-2.5-flash-lite</code> (chat). No billing card needed.</span>
+                <button type="button" class="btn btn-small btn-lime" onclick="saveAiCommandSettings()">Save AI Settings</button>
+              </div>
+            </div>
+          </details>
+
+          <div class="grid grid-2" style="gap:12px">
+            <div class="panel" style="margin:0">
+              <div class="panel-head">
+                <div>
+                  <div class="eyebrow">PERFORMANCE INTELLIGENCE</div>
+                  <div class="panel-title" style="margin-top:2px">AI Mock &amp; Trend Summary</div>
+                </div>
+                <button type="button" class="btn btn-small btn-lime" id="aiGenSummaryBtn" onclick="generateAiSummary(false)">✨ Generate</button>
+              </div>
+              <div id="aiSummaryOutput" class="small" style="line-height:1.6;white-space:pre-wrap">Tap <strong>✨ Generate</strong> to create a cached AI analysis from your real mock stats.</div>
+              <div style="margin-top:8px;display:flex;justify-content:flex-end">
+                <button type="button" class="btn btn-small" onclick="generateAiSummary(true)" title="Force refresh ignoring cache">↻ Refresh AI</button>
+              </div>
+            </div>
+
+            <div class="panel" style="margin:0">
+              <div class="panel-head">
+                <div>
+                  <div class="eyebrow">ACTIONABLE 7-DAY CHECKLIST</div>
+                  <div class="panel-title" style="margin-top:2px">AI Weekly Improvement Plan</div>
+                </div>
+                <button type="button" class="btn btn-small btn-primary" id="aiGenPlanBtn" onclick="generateAiWeeklyPlan()">✨ Build Plan</button>
+              </div>
+              <div id="aiWeeklyPlanHost" class="small muted">Tap <strong>✨ Build Plan</strong> to generate a checkable 7-day NEET action plan.</div>
+            </div>
+          </div>
+
+          <div class="panel section-gap" style="margin-bottom:0">
+            <div class="panel-head">
+              <div>
+                <div class="eyebrow">ASK YOUR MOCK DATA</div>
+                <div class="panel-title" style="margin-top:2px">💬 AI Study Analyst Chat</div>
+              </div>
+              <button type="button" class="btn btn-small" onclick="clearAiMockChat()">Clear Chat</button>
+            </div>
+            <div id="aiChatMessages" style="max-height:260px;overflow-y:auto;display:grid;gap:8px;margin-bottom:10px;padding:8px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--border)">
+              <div class="small muted">Ask anything about your real mock history — e.g. <em>"Why did my Physics score drop?"</em>, <em>"Which mistake costs me the most marks?"</em>, or <em>"Am I on track for 650+?"</em></div>
+            </div>
+            <div style="display:flex;gap:8px">
+              <input class="field" id="aiChatInput" placeholder="Ask about your mock scores, weak chapters, or strategy..." onkeydown="if(event.key==='Enter')sendAiMockChat()">
+              <button type="button" class="btn btn-primary" id="aiChatSendBtn" onclick="sendAiMockChat()">Ask</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </section>
 
     <!-- 9. CONSISTENCY -->
@@ -3669,11 +3762,18 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
               </label>
             </div>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
-            <select class="field" id="chalFriendSelect" style="flex:1;min-width:180px">
-              <option value="">Select Study Friend (or All Friends)</option>
-            </select>
-            <button type="button" class="btn btn-primary" onclick="createFriendChallenge()">⚔️ Send Challenge</button>
+          <div style="margin-bottom:12px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap">
+              <label class="field-label" style="margin:0">INVITE STUDY FRIENDS (SELECT ONE OR MULTIPLE)</label>
+              <div style="display:flex;gap:6px">
+                <button type="button" class="btn btn-small" onclick="toggleAllChallengeFriends(true)">Select All</button>
+                <button type="button" class="btn btn-small" onclick="toggleAllChallengeFriends(false)">Clear</button>
+              </div>
+            </div>
+            <div class="chal-multi-grid" id="chalFriendsPicker"><span class="small muted">Loading Study Friends...</span></div>
+            <div style="margin-top:8px;display:flex;justify-content:flex-end">
+              <button type="button" class="btn btn-primary" onclick="createFriendChallenge()">⚔️ Send Challenge</button>
+            </div>
           </div>
           <div id="challengesListHost"><div class="empty">No active challenges yet. Challenge a Study Friend to a Focus Arena or Mock Improvement duel!</div></div>
         </div>
@@ -3937,7 +4037,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
               <div style="margin-top:12px">
                 <div class="section-title">System Information</div>
           <div class="metric-line"><span>Application</span><strong>NEET COMMAND CENTRE 2027</strong></div>
-          <div class="metric-line"><span>Version</span><strong style="display:inline-flex;align-items:center;gap:8px">Version 2.7.2 <button type="button" class="btn btn-small" onclick="openChangelogModal()">Changelog</button> <button type="button" class="btn btn-small" onclick="checkAppUpdate(true)">↻ Check Update</button></strong></div>
+          <div class="metric-line"><span>Version</span><strong style="display:inline-flex;align-items:center;gap:8px">Version 2.8 <button type="button" class="btn btn-small" onclick="openChangelogModal()">Changelog</button> <button type="button" class="btn btn-small" onclick="checkAppUpdate(true)">↻ Check Update</button></strong></div>
           <div class="metric-line"><span>Active Profile</span><strong id="settingsProfilePreview">Dr. Xyz</strong></div>
               </div>
             </div>
@@ -3946,7 +4046,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
       </div>
     </section>
 
-    <p class="footer-note">NEET COMMAND CENTRE 2027 · Version 2.7.2 · Built for personal study tracking. <a href="javascript:void(0)" onclick="openPrivacyPolicyModal()" style="color:var(--cyan);margin-left:6px">Privacy &amp; Safety</a> Not affiliated with NTA.</p>
+    <p class="footer-note">NEET COMMAND CENTRE 2027 · Version 2.8 · Built for personal study tracking. <a href="javascript:void(0)" onclick="openPrivacyPolicyModal()" style="color:var(--cyan);margin-left:6px">Privacy &amp; Safety</a> Not affiliated with NTA.</p>
   </main>
 </div>
 
@@ -4104,6 +4204,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
 
 <!-- Focus Mode Overlay -->
 <div class="focus-overlay" id="focusOverlay" role="dialog" aria-modal="true">
+  <div class="tiny-corner-clock" id="focusClockTiny"></div>
   <div class="focus-shell">
     <div id="focusMainView">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
@@ -4122,6 +4223,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
           <span class="tag pink" id="focusArenaBannerStrictTag" style="display:none">🔒 Strict</span>
         </div>
         <button type="button" class="btn btn-small btn-danger" onclick="forfeitActiveArena('Forfeited duel')">🏳️ Forfeit</button>
+        <div class="arena-mini-standings" id="focusArenaParticipantsStrip" style="display:none"></div>
       </div>
       <div class="focus-time" id="focusDisplay">50:00</div>
       <div class="progress-track"><div class="progress-fill" id="focusProgress" style="width:0%"></div></div>
@@ -4132,17 +4234,20 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
         <button type="button" class="btn" id="focusTickBtn" onclick="toggleTimerTickSound()">🔇 Tick: Off</button>
         <button type="button" class="btn btn-lime" onclick="finishFocusSession()">End & Save</button>
         <button type="button" class="btn" style="border-color:var(--cyan);color:var(--cyan)" onclick="openBoxBreathingModal()">🌬 Breathe</button>
+        <button type="button" class="btn android-pin-only" id="focusPinBtn" style="display:none;border-color:var(--orange);color:var(--orange)" onclick="toggleAndroidScreenPin()">🔒 Pin</button>
         <button type="button" class="btn" onclick="openPureFullscreenTimer()" title="Pure Fullscreen Timer">⛶ Fullscreen</button>
         <button type="button" class="btn btn-danger" onclick="closeFocus()">Exit Focus</button>
       </div>
-      <div class="parking-lot-box">
-        <div class="eyebrow" style="margin-bottom:6px">THOUGHT PARKING LOT (DUMP DISTRACTIONS WITHOUT LEAVING FOCUS)</div>
-        <div style="display:flex;gap:6px">
-          <input class="field" id="focusParkingInput" placeholder="e.g. Check NCERT p. 214 Krebs ATP..." onkeydown="if(event.key==='Enter')addParkedThought()">
-          <button type="button" class="btn btn-small btn-primary" onclick="addParkedThought()">+ Park</button>
+      <details class="v27-acc" id="focusParkingAcc" style="margin-top:14px;text-align:left">
+        <summary>💭 Thought Parking Lot <span class="tag cyan" id="focusParkedCountBadge">0</span></summary>
+        <div class="v27-acc-body">
+          <div style="display:flex;gap:6px">
+            <input class="field" id="focusParkingInput" placeholder="e.g. Check NCERT p. 214 Krebs ATP..." onkeydown="if(event.key==='Enter')addParkedThought()">
+            <button type="button" class="btn btn-small btn-primary" onclick="addParkedThought()">+ Park</button>
+          </div>
+          <div id="focusParkingList" style="margin-top:6px"></div>
         </div>
-        <div id="focusParkingList" style="margin-top:6px"></div>
-      </div>
+      </details>
     </div>
     <div id="focusBreakView" style="display:none">
       <div class="eyebrow" style="color:var(--lime)">REST & RECOVERY</div>
@@ -4164,6 +4269,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
 
 <!-- Pure Fullscreen Timer Overlay (Nothing except Timer + Close) -->
 <div class="pure-fs-overlay" id="pureFullscreenTimer" role="dialog" aria-modal="true" aria-label="Fullscreen Timer">
+  <div class="tiny-corner-clock" id="pureFsClockTiny"></div>
   <button type="button" class="pure-fs-close" onclick="closePureFullscreenTimer()" aria-label="Close Fullscreen">✕</button>
   <div class="pure-fs-time" id="pureFsTimerDisplay">50:00</div>
 </div>
@@ -4350,9 +4456,10 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
       </div>
       <button type="button" class="modal-close-x" onclick="closeShareParentModal()" aria-label="Close report sharing window" title="Close">✕</button>
     </div>
-    <div style="display:flex;gap:6px;margin:10px 0">
-      <button type="button" class="btn btn-small btn-primary" id="prModeDailyBtn" onclick="setParentReportMode('daily')">Today (Daily)</button>
-      <button type="button" class="btn btn-small" id="prModeWeeklyBtn" onclick="setParentReportMode('weekly')">This Week (7-Day Chart)</button>
+    <div style="display:flex;gap:6px;margin:10px 0;flex-wrap:wrap">
+      <button type="button" class="btn btn-small btn-primary" id="prModeDailyBtn" onclick="setParentReportMode('daily')">Today</button>
+      <button type="button" class="btn btn-small" id="prModeYesterdayBtn" onclick="setParentReportMode('yesterday')">📅 Yesterday</button>
+      <button type="button" class="btn btn-small" id="prModeWeeklyBtn" onclick="setParentReportMode('weekly')">This Week (7-Day)</button>
     </div>
     <canvas id="parentReportCanvas" width="760" height="440" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block;margin-bottom:12px;"></canvas>
     <label class="field-label">PLAIN-TEXT SUMMARY</label>
@@ -5309,6 +5416,13 @@ async function initCapacitorNotifications() {
     if (perm.display !== "granted") {
       await ln.requestPermissions();
     }
+    if (!window._capNotifListenerBound && typeof ln.addListener === "function") {
+      window._capNotifListenerBound = true;
+      ln.addListener("localNotificationActionPerformed", (ev) => {
+        const tp = ev && ev.notification && ev.notification.extra && ev.notification.extra.targetPage;
+        if (tp && typeof window.handleDeepLinkTarget === "function") window.handleDeepLinkTarget(tp);
+      });
+    }
     if (typeof ln.createChannel === "function") {
       await ln.createChannel({
         id: "neet_alerts",
@@ -5377,9 +5491,16 @@ async function syncCapacitorDailyAlarms() {
   const pctToday = Math.round((loggedToday / targetMins) * 100);
   const now = new Date();
 
+  const targetForId = (id) => {
+    if (id === CAP_NOTIF_IDS.NIGHT_REPORT) return "parent_report";
+    if (id === CAP_NOTIF_IDS.MORNING_BRIEF) return "revision";
+    if (id === CAP_NOTIF_IDS.MOCK_CADENCE) return "mocks";
+    return "study";
+  };
   const pushAtTodayOrTomorrow = (id, title, body, hour, minute, repeats = true) => {
     toSchedule.push({
       id, title, body, largeBody: body, summaryText: "NEET Command Centre 2027", channelId: "neet_alerts",
+      extra: { targetPage: targetForId(id) },
       schedule: { allowWhileIdle: true, on: { hour, minute }, repeats }
     });
   };
@@ -5600,9 +5721,22 @@ window.testEssentialAlert = () => {
 
 /* Built-in Offline Web Audio Ambient Study Music Engine */
 const ambientEngine = { ctx: null, masterGain: null, comp: null, nodes: [], chordTimer: null, playing: false, step: 0, bufferCache: {} };
-function ensureAmbientCtx() {
+function rebuildAmbientCtx() {
+  clearAmbientNodes();
+  if (ambientEngine.ctx) {
+    try { ambientEngine.ctx.close(); } catch (e) {}
+    ambientEngine.ctx = null;
+    ambientEngine.comp = null;
+    ambientEngine.masterGain = null;
+    ambientEngine.bufferCache = {};
+  }
+}
+function ensureAmbientCtx(forceRebuild = false) {
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return null;
+  if (forceRebuild || (ambientEngine.ctx && (ambientEngine.ctx.state === "closed" || ambientEngine.ctx.state === "interrupted"))) {
+    rebuildAmbientCtx();
+  }
   if (!ambientEngine.ctx) {
     ambientEngine.ctx = new AC({ latencyHint: "playback" });
     ambientEngine.comp = ambientEngine.ctx.createDynamicsCompressor();
@@ -5614,12 +5748,15 @@ function ensureAmbientCtx() {
     ambientEngine.comp.connect(ambientEngine.masterGain);
     ambientEngine.masterGain.connect(ambientEngine.ctx.destination);
     ambientEngine.ctx.onstatechange = () => {
-      if (ambientEngine.playing && ambientEngine.ctx && ambientEngine.ctx.state === "suspended") {
+      if (!ambientEngine.playing || !ambientEngine.ctx) return;
+      if (ambientEngine.ctx.state === "suspended" || ambientEngine.ctx.state === "interrupted") {
         ambientEngine.ctx.resume().catch(() => {});
       }
     };
   }
-  if (ambientEngine.ctx.state === "suspended") ambientEngine.ctx.resume().catch(() => {});
+  if (ambientEngine.ctx.state === "suspended" || ambientEngine.ctx.state === "interrupted") {
+    ambientEngine.ctx.resume().catch(() => {});
+  }
   return ambientEngine.ctx;
 }
 function clearAmbientNodes() {
@@ -5765,14 +5902,27 @@ function updateAmbientUI() {
   ["studyAmbientVol","settingsAmbientVol"].forEach(id => { const el = document.getElementById(id); if (el) el.value = vol; });
   ["studyAmbientVolVal","settingsAmbientVolVal"].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = vol + "%"; });
 }
-window.startAmbientMusic = () => {
+window.startAmbientMusic = (forceRebuild = false) => {
   const vol = Math.max(0, Math.min(100, Number((data.settings.ambientVolume != null ? data.settings.ambientVolume : 35))));
   if (vol === 0) { window.stopAmbientMusic(); return notify("Volume is 0%. Increase volume to play music."); }
-  const ctx = ensureAmbientCtx();
+  const needsFresh = forceRebuild || Boolean(ambientEngine.ctx && (ambientEngine.ctx.state === "interrupted" || ambientEngine.ctx.state === "closed"));
+  const ctx = ensureAmbientCtx(needsFresh);
   if (!ctx) return notify("Audio not supported on this device.");
   ambientEngine.playing = true;
-  buildSoundscape(data.settings.ambientPreset || "lofi");
-  ambientEngine.masterGain.gain.setTargetAtTime((vol / 100) * 0.65, ctx.currentTime, 0.3);
+  const startGraph = () => {
+    if (!ambientEngine.playing || !ambientEngine.ctx) return;
+    buildSoundscape(data.settings.ambientPreset || "lofi");
+    ambientEngine.masterGain.gain.setTargetAtTime((vol / 100) * 0.65, ambientEngine.ctx.currentTime, 0.3);
+    updateAmbientUI();
+  };
+  if (ctx.state !== "running" && typeof ctx.resume === "function") {
+    ctx.resume().then(startGraph).catch(() => {
+      const fresh = ensureAmbientCtx(true);
+      if (fresh) { fresh.resume().catch(() => {}); startGraph(); }
+    });
+  } else {
+    startGraph();
+  }
   updateAmbientUI();
 };
 window.stopAmbientMusic = () => {
@@ -5794,9 +5944,18 @@ window.changeAmbientVolume = (v) => {
   if (n === 0 && ambientEngine.playing) return window.stopAmbientMusic();
   if (ambientEngine.playing && ambientEngine.ctx) ambientEngine.masterGain.gain.setTargetAtTime((n / 100) * 0.65, ambientEngine.ctx.currentTime, 0.1);
 };
+function recoverAmbientOnForeground() {
+  if (!ambientEngine.playing) return;
+  if (!ambientEngine.ctx || ambientEngine.ctx.state === "interrupted" || ambientEngine.ctx.state === "closed") {
+    window.startAmbientMusic(true);
+  } else if (ambientEngine.ctx.state === "suspended") {
+    ambientEngine.ctx.resume().catch(() => window.startAmbientMusic(true));
+  }
+}
 document.addEventListener("visibilitychange", () => {
-  if (ambientEngine.playing && ambientEngine.ctx && ambientEngine.ctx.state === "suspended") ambientEngine.ctx.resume().catch(() => {});
+  if (!document.hidden) recoverAmbientOnForeground();
 });
+window.addEventListener("pageshow", recoverAmbientOnForeground);
 
 /* Modal Helper */
 function openModal({ title, message, showInputs = false, defaultAttempted = 20, defaultCorrect = 16, confirmText = "Confirm", onConfirm }) {
@@ -6743,6 +6902,7 @@ function tickTimer() {
       const hrMark = Math.floor(flowElapsed / 3600);
       if (hrMark > 0 && hrMark !== (window._lastFlowHrChime || 0)) {
         window._lastFlowHrChime = hrMark;
+        if (typeof window.setGlobalSession === "function") window.setGlobalSession(true, 0, "", true);
         triggerAppAlert(`${hrMark * 60}m Flow Hit!`, `Take a ${hrMark * 12}m earned break or keep rolling.`, "🔔");
       }
       const eyeMark = Math.floor(flowElapsed / 1200);
@@ -6789,16 +6949,18 @@ window.startTimer = () => {
   document.getElementById("focusSubject").textContent = subj;
   document.getElementById("focusTopic").textContent = topic;
 
-  const existingSegs = (data.timer && Array.isArray(data.timer.segments) && data.timer.segments.length && (flowElapsed > 0 || timerRemaining < timerTotal))
+  const isResuming = (flowElapsed > 0 || timerRemaining < timerTotal);
+  const existingSegs = (data.timer && Array.isArray(data.timer.segments) && data.timer.segments.length && isResuming)
     ? data.timer.segments
     : [{ subject: subj, topic, startElapsedSec: 0, endElapsedSec: null }];
+  const sessionStartDate = (isResuming && data.timer && data.timer.startDate) ? data.timer.startDate : today();
   _lastTargetRingLiveMin = -1;
 
   if (timerMode === "flowmodoro") {
     timerRunning = true;
     document.getElementById("timerStatus").textContent = "FLOWING ∞";
     const startedAt = Date.now() - flowElapsed * 1000;
-    data.timer = { mode: "flowmodoro", flowElapsed, startedAt, running: true, endAt: null, remaining: timerRemaining, total: timerTotal, completedSaved: false, subject: subj, topic, segments: existingSegs };
+    data.timer = { mode: "flowmodoro", flowElapsed, startedAt, startDate: sessionStartDate, running: true, endAt: null, remaining: timerRemaining, total: timerTotal, completedSaved: false, subject: subj, topic, segments: existingSegs };
     save();
     if (window.setGlobalSession) window.setGlobalSession(true, 0);
     clearInterval(timerInterval);
@@ -6813,7 +6975,7 @@ window.startTimer = () => {
   timerRunning = true;
   document.getElementById("timerStatus").textContent = "FOCUSING";
   const endAt = Date.now() + timerRemaining * 1000;
-  data.timer = { mode: "countdown", remaining: timerRemaining, total: timerTotal, running: true, endAt, startedAt: null, flowElapsed: 0, completedSaved: false, subject: subj, topic, segments: existingSegs };
+  data.timer = { mode: "countdown", remaining: timerRemaining, total: timerTotal, running: true, endAt, startedAt: null, startDate: sessionStartDate, flowElapsed: 0, completedSaved: false, subject: subj, topic, segments: existingSegs };
   save();
   if (window.setGlobalSession) window.setGlobalSession(true, timerRemaining);
   if (typeof renderDailyTargetProgress === "function") renderDailyTargetProgress();
@@ -6852,19 +7014,30 @@ window.pauseTimer = () => {
   document.getElementById("timerStatus").textContent = "ON BREAK";
   showTimer();
 };
-window.resetTimer = () => {
+window.resetTimer = (skipConfirm = false) => {
+  const hasProgress = (timerMode === "flowmodoro" ? (Number(flowElapsed) || 0) >= 60 : ((Number(timerTotal) || 0) - (Number(timerRemaining) || 0)) >= 60);
+  if (!skipConfirm && hasProgress && !window._arenaBypassGuard) {
+    openModal({
+      title: "Reset Study Timer?",
+      message: "You have unsaved study time on the clock. Resetting will clear it without saving. Continue?",
+      confirmText: "Reset Timer",
+      onConfirm: () => window.resetTimer(true)
+    });
+    return;
+  }
   if (timerRunning) pauseTimer();
   const n = Math.max(1, Math.min(300, Number(document.getElementById("timerMinutes").value) || 50));
   document.getElementById("timerMinutesSlider").value = Math.min(180, n);
   document.getElementById("timerMinutesBadge").textContent = n + "m";
   timerTotal = n * 60; timerRemaining = timerTotal; flowElapsed = 0;
-  data.timer = { mode: timerMode, flowElapsed: 0, startedAt: null, remaining: timerRemaining, total: timerTotal, running: false, endAt: null, completedSaved: false, subject: document.getElementById("timerSubject").value, topic: document.getElementById("timerTopic").value.trim() || "Study session" };
+  data.timer = { mode: timerMode, flowElapsed: 0, startedAt: null, startDate: null, remaining: timerRemaining, total: timerTotal, running: false, endAt: null, completedSaved: false, subject: document.getElementById("timerSubject").value, topic: document.getElementById("timerTopic").value.trim() || "Study session", segments: [] };
   save(); showTimer(); document.getElementById("timerStatus").textContent = "READY";
 };
 function completeSession(minutes, sourceOverride) {
   const mins = Math.max(1, Math.round(minutes));
   const now = Date.now();
   const srcTag = sourceOverride || (timerMode === "flowmodoro" ? "flowmodoro" : "timer");
+  const logDate = (data.timer && data.timer.startDate) ? data.timer.startDate : today();
   const segs = (data.timer && Array.isArray(data.timer.segments)) ? data.timer.segments : [];
   const totalElapsedSec = Math.max(mins * 60, (timerMode === "flowmodoro" ? Number(flowElapsed) : (Number(timerTotal) - Number(timerRemaining))) || (mins * 60));
 
@@ -6890,7 +7063,7 @@ function completeSession(minutes, sourceOverride) {
       cursorMs += p.minutes * 60000;
       const ts = idx === finalParts.length - 1 ? now : cursorMs;
       data.sessions.push({
-        id: now + idx, timestamp: ts, date: today(), minutes: p.minutes,
+        id: now + idx, timestamp: ts, date: logDate, minutes: p.minutes,
         subject: p.subject, topic: p.topic,
         time: new Date(ts).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }),
         source: srcTag, createdAt: new Date(ts).toISOString()
@@ -6898,7 +7071,7 @@ function completeSession(minutes, sourceOverride) {
     });
   } else {
     data.sessions.push({
-      id: now, timestamp: now, date: today(), minutes: mins,
+      id: now, timestamp: now, date: logDate, minutes: mins,
       subject: data.timer.subject || document.getElementById("timerSubject").value,
       topic: data.timer.topic || document.getElementById("timerTopic").value.trim() || "Study session",
       time: new Date(now).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }),
@@ -6906,7 +7079,9 @@ function completeSession(minutes, sourceOverride) {
     });
   }
   data.timer.segments = [];
+  data.timer.startDate = null;
   data.timer.completedSaved = true;
+  if (typeof window.stopAndroidScreenPin === "function") window.stopAndroidScreenPin(true);
   save(); renderSessions(); renderDashboard(); renderConsistency(); renderDailyTargetProgress();
   checkDailyGoalCompletion();
   if (typeof window.onSessionCompletedCheckArena === "function") window.onSessionCompletedCheckArena(mins, sourceOverride);
@@ -6931,7 +7106,7 @@ window.finishFocusSession = () => {
     if (elapsed > 0) {
       const recBreak = Math.max(1, Math.round(elapsed / 5));
       completeSession(elapsed, "flowmodoro");
-      resetTimer();
+      resetTimer(true);
       notify(`Saved ${elapsed}m Flowmodoro session! Suggested break: ${recBreak}m.`);
     } else {
       notify("Study at least 1 minute to save.");
@@ -6939,7 +7114,7 @@ window.finishFocusSession = () => {
     return;
   }
   const elapsed = Math.floor((timerTotal - timerRemaining) / 60);
-  if (elapsed > 0) { completeSession(elapsed, "timer"); resetTimer(); notify(`Saved ${elapsed} minutes!`); }
+  if (elapsed > 0) { completeSession(elapsed, "timer"); resetTimer(true); notify(`Saved ${elapsed} minutes!`); }
   else notify("Study at least 1 minute to save.");
 };
 window.addManualSession = () => {
@@ -7143,7 +7318,8 @@ function renderDailyTargetProgress() {
   const loggedHrs = (loggedMins / 60).toFixed(1);
   const targetHrs = (targetMins / 60).toFixed(1);
   const remMins = Math.max(0, targetMins - loggedMins);
-  const remLabel = goalMet ? "Daily target achieved! 🎉" : `${formatStudyTime(remMins)} (${(remMins / 60).toFixed(1)}h) left`;
+  const bonusMins = Math.max(0, loggedMins - targetMins);
+  const remLabel = goalMet ? (bonusMins > 0 ? `Target smashed! +${formatStudyTime(bonusMins)} bonus 🔥` : "Daily target achieved! 🎉") : `${formatStudyTime(remMins)} (${(remMins / 60).toFixed(1)}h) left`;
 
   const html = `
     <div class="daily-target-inner">
@@ -7382,6 +7558,7 @@ window.dismissWeakChapterFlag = (chId) => {
   if (!data.settings.dismissedWeakChapters.includes(k)) data.settings.dismissedWeakChapters.push(k);
   save();
   if (typeof window.renderRevisions === "function") window.renderRevisions();
+  if (typeof syncCapacitorDailyAlarms === "function") syncCapacitorDailyAlarms();
   notify("Dismissed weak chapter alert.");
 };
 window.recordChapterPractice = (id) => {
@@ -7754,6 +7931,8 @@ window.rescheduleRevision = (id, days = 3) => {
 window.deleteRevision = (id) => {
   data.revisions = data.revisions.filter(x => String(x.id) !== String(id));
   save(); renderRevisions();
+  if (typeof syncCapacitorDailyAlarms === "function") syncCapacitorDailyAlarms();
+  notify("Revision cancelled.");
 };
 window.fillSmartRevision = (chapterId) => {
   const c = data.chapters.find(x => x.id === chapterId);
@@ -8016,6 +8195,7 @@ window.redoMockChange = () => {
 };
 
 window.switchMockTab = (tab) => {
+  if (tab === "ai" && typeof window.loadAiCommandSettingsUI === "function") window.loadAiCommandSettingsUI();
   _miActiveTab = tab;
   document.querySelectorAll("#miTabsBar .mi-tab-btn").forEach(b => b.classList.toggle("active", b.dataset.mitab === tab));
   document.querySelectorAll("#mocks .mi-pane").forEach(p => p.classList.toggle("active", p.id === "miPane-" + tab));
@@ -8169,6 +8349,10 @@ window.addMock = () => {
 
   const accuracy = MockCalc.accuracy(correct, attempted);
   const topics = ((document.getElementById("mockTopics") && document.getElementById("mockTopics").value) || "").trim();
+  const rankRaw = document.getElementById("mockClassRank") ? Number(document.getElementById("mockClassRank").value) : 0;
+  const totStuRaw = document.getElementById("mockTotalStudents") ? Number(document.getElementById("mockTotalStudents").value) : 0;
+  const classRank = (Number.isFinite(rankRaw) && rankRaw >= 1) ? Math.round(rankRaw) : null;
+  const totalStudents = (Number.isFinite(totStuRaw) && totStuRaw >= 1) ? Math.round(totStuRaw) : null;
 
   // Duplicate guard (same name + date + type)
   if (data.mocks.some(m => (m.name || "").toLowerCase() === name.toLowerCase() && m.date === date && (m.type || "full") === type)) {
@@ -8196,6 +8380,8 @@ window.addMock = () => {
   if (hasSubjStats === true) record.subjectStats = subjectStats;
   if (totalTimeMins !== null && totalTimeMins > 0) record.totalTimeMins = totalTimeMins;
   if (mistakes) record.mistakes = mistakes;
+  if (classRank) record.rank = classRank;
+  if (totalStudents) record.totalStudents = totalStudents;
   
 
   pushMockUndoSnapshot();
@@ -8212,7 +8398,7 @@ window.addMock = () => {
     document.getElementById(p + "Cor").value = "";
     document.getElementById(p + "Time").value = "";
   });
-  ["mockTotalTime","misConceptual","misSilly","misTime","misGuess","misNotes"].forEach(id => {
+  ["mockTotalTime","mockClassRank","mockTotalStudents","misConceptual","misSilly","misTime","misGuess","misNotes"].forEach(id => {
     const el = document.getElementById(id); if (el) el.value = "";
   });
   _miDraftQLogs = [];
@@ -8387,10 +8573,10 @@ function renderMocks() {
   document.getElementById("otherMockCount").textContent = other.length;
   document.getElementById("mockAvg").textContent = isMixedScope ? (avgPct !== null ? avgPct + "%" : "--") : (avg !== null ? avg : "--");
   document.getElementById("mockBest").textContent = isMixedScope ? (bestPct !== null ? bestPct + "%" : "--") : (best !== null ? best : "--");
-  if (document.getElementById("miBestDateSub")) document.getElementById("miBestDateSub").textContent = bestMock ? `${bestMock.name} (${bestMock.total}/${bestMock.maxMarks || 720} · ${bestMock.date})` : "No test yet";
+  if (document.getElementById("miBestDateSub")) document.getElementById("miBestDateSub").textContent = bestMock ? `${bestMock.name}${!isFullMock(bestMock) && bestMock.subject ? " · " + bestMock.subject : ""} (${bestMock.total}/${bestMock.maxMarks || 720} · ${bestMock.date})` : "No test yet";
   if (document.getElementById("miLatestScore")) document.getElementById("miLatestScore").textContent = latest ? `${latest.total}/${latestMax}` : "--";
   if (document.getElementById("miLatestDeltaSub")) {
-    let deltaTxt = latest ? `${pctOf(latest)}% · ${latest.date}` : "—";
+    let deltaTxt = latest ? `${!isFullMock(latest) && latest.subject ? latest.subject + " · " : ""}${pctOf(latest)}% · ${latest.date}` : "—";
     if (latest && prev) {
       const sameMax = (Number(latest.maxMarks) || 720) === (Number(prev.maxMarks) || 720);
       if (sameMax) {
@@ -9167,34 +9353,400 @@ function renderRankPredictorWidget(host, defaultScore) {
   } catch (e) {}
 })();
 
+/* === v2.8 DETERMINISTIC STATISTICAL PREDICTOR, SUBJECT BASELINE & MISTAKE WHAT-IF ENGINE === */
+window.computeAdvancedNeetIntelligence = (allMocks, examDateStr) => {
+  const mocks = Array.isArray(allMocks) ? allMocks.slice().sort((a, b) => (a.date || "").localeCompare(b.date || "")) : [];
+  const fulls = mocks.filter(m => !m.type || m.type === "full" || Number(m.maxMarks) === 720);
+  const subjTests = mocks.filter(m => m.type === "subject" || m.type === "part");
+
+  // 1. Combined Subject-Test Baseline: Physics % * 180 + Chemistry % * 180 + Biology % * 360 (ONLY sum if all 3 present)
+  const subjBuckets = { Physics: [], Chemistry: [], Biology: [] };
+  subjTests.forEach(m => {
+    const s = m.subject || "";
+    const mx = Math.max(1, Number(m.maxMarks) || (s === "Biology" ? 360 : 180));
+    const sc = Number(m.total != null ? m.total : m.score) || 0;
+    if (subjBuckets[s]) subjBuckets[s].push({ pct: sc / mx, score: sc, max: mx, date: m.date });
+  });
+  const subjProj = {};
+  [["Physics", 180], ["Chemistry", 180], ["Biology", 360]].forEach(([s, cap]) => {
+    const arr = subjBuckets[s].slice(-5);
+    if (!arr.length) { subjProj[s] = null; return; }
+    let wSum = 0, wTot = 0;
+    arr.forEach((x, idx) => { const w = Math.pow(1.35, idx); wSum += x.pct * w; wTot += w; });
+    const avgPct = wSum / wTot;
+    subjProj[s] = { pct: Math.round(avgPct * 10000) / 100, projected: Math.round(avgPct * cap), max: cap, count: arr.length };
+  });
+  const hasAll3Subj = Boolean(subjProj.Physics && subjProj.Chemistry && subjProj.Biology);
+  const combinedSubjBaseline = hasAll3Subj ? {
+    total: subjProj.Physics.projected + subjProj.Chemistry.projected + subjProj.Biology.projected,
+    pct: Math.round(((subjProj.Physics.projected + subjProj.Chemistry.projected + subjProj.Biology.projected) / 720) * 10000) / 100
+  } : null;
+
+  // 2. Full-Mock EMA Weighted Trend + Difficulty Adjustment + Attempt x Accuracy Decomposition (Min 3 Full Mocks)
+  const recent = fulls.slice(-8);
+  const diffAdj = (d) => d === "Hard" ? 18 : d === "Easy" ? -12 : 0;
+  let fullPred = { sufficient: false, count: fulls.length };
+  if (fulls.length >= 3) {
+    const adjScores = recent.map(m => Math.max(0, Math.min(720, (Number(m.total) || 0) + diffAdj(m.difficulty))));
+    // Exponentially weighted moving average (newer mocks weighted heavier)
+    let ema = adjScores[0];
+    const alpha = 0.42;
+    for (let i = 1; i < adjScores.length; i++) ema = alpha * adjScores[i] + (1 - alpha) * ema;
+    // Linear slope per mock
+    const n = adjScores.length;
+    let sx = 0, sy = 0, sxy = 0, sxx = 0;
+    adjScores.forEach((y, x) => { sx += x; sy += y; sxy += x * y; sxx += x * x; });
+    const slopePerMock = (n * sxx - sx * sx) !== 0 ? ((n * sxy - sx * sy) / (n * sxx - sx * sx)) : 0;
+    const mean = sy / n;
+    const variance = adjScores.reduce((a, y) => a + Math.pow(y - mean, 2), 0) / n;
+    const sd = Math.round(Math.sqrt(variance));
+    const currentEst = Math.max(0, Math.min(720, Math.round(ema)));
+    const halfBand = Math.max(12, Math.min(55, Math.round(sd * 0.85 + (fulls.length < 5 ? 10 : 0))));
+    const low = Math.max(0, currentEst - halfBand);
+    const high = Math.min(720, currentEst + halfBand);
+    const confidence = (fulls.length >= 6 && sd <= 28) ? "High" : (fulls.length >= 4 && sd <= 48) ? "Medium" : "Low";
+
+    // Attempt Rate x Accuracy Decomposition
+    const withAtt = recent.filter(m => Number(m.attempted) > 0 && Number(m.correct) >= 0);
+    let decomp = null;
+    if (withAtt.length) {
+      const avgAtt = withAtt.reduce((a, m) => a + Number(m.attempted), 0) / withAtt.length;
+      const avgCor = withAtt.reduce((a, m) => a + Number(m.correct), 0) / withAtt.length;
+      const avgWrong = Math.max(0, avgAtt - avgCor);
+      const avgAcc = avgAtt > 0 ? (avgCor / avgAtt) : 0;
+      const modeledScore = Math.round(avgAtt * avgAcc * 4 - avgWrong * 1);
+      const driver = avgAcc < 0.82 ? "Accuracy & Negative Marking" : (avgAtt < 155 ? "Attempt Rate / Speed" : "Balanced Mastery");
+      decomp = { avgAtt: Math.round(avgAtt), avgAccPct: Math.round(avgAcc * 1000) / 10, avgWrong: Math.round(avgWrong), modeledScore, driver };
+    }
+
+    // Capped Exam-Day Projection (2 May 2027)
+    const exMs = Date.parse((examDateStr || "2027-05-02") + "T14:00:00");
+    const weeksLeft = Math.max(0, Math.min(60, Math.floor((exMs - Date.now()) / (7 * 86400000))));
+    const cappedWeeklyGain = Math.max(-3, Math.min(5.5, slopePerMock * 0.65));
+    const examDayEst = Math.max(0, Math.min(720, Math.round(currentEst + cappedWeeklyGain * Math.min(weeksLeft, 20))));
+
+    fullPred = {
+      sufficient: true, count: fulls.length, analysedCount: recent.length,
+      current: currentEst, low, high, sd, confidence,
+      slopePerMock: Math.round(slopePerMock * 10) / 10,
+      decomp, examDayEst, weeksLeft,
+      usedNames: recent.map(m => `${m.name} (${m.total}${m.difficulty ? ", " + m.difficulty : ""})`)
+    };
+  }
+
+  // 3. Mistake What-If Simulator (across mocks with mistake logs)
+  const misMocks = mocks.filter(m => m.mistakes && ((m.mistakes.conceptual || 0) + (m.mistakes.silly || 0) + (m.mistakes.timePressure || 0) + (m.mistakes.guessing || 0)) > 0);
+  let mistakeWhatIf = null;
+  if (misMocks.length) {
+    const totals = { conceptual: 0, silly: 0, timePressure: 0, guessing: 0 };
+    misMocks.forEach(m => {
+      totals.conceptual += Number(m.mistakes.conceptual) || 0;
+      totals.silly += Number(m.mistakes.silly) || 0;
+      totals.timePressure += Number(m.mistakes.timePressure) || 0;
+      totals.guessing += Number(m.mistakes.guessing) || 0;
+    });
+    const avgSilly = totals.silly / misMocks.length;
+    const avgGuess = totals.guessing / misMocks.length;
+    const avgConcept = totals.conceptual / misMocks.length;
+    mistakeWhatIf = {
+      mockCount: misMocks.length,
+      halveSillyGain: Math.round((avgSilly * 0.5) * 5),
+      skipHalfGuessGain: Math.round((avgGuess * 0.5) * 1),
+      halveConceptGain: Math.round((avgConcept * 0.5) * 5),
+      totals
+    };
+  }
+
+  // 4. Class / Batch Rank Analysis
+  const ranked = mocks.filter(m => Number(m.rank) >= 1);
+  let rankStats = null;
+  if (ranked.length) {
+    const bestRank = Math.min(...ranked.map(m => Number(m.rank)));
+    const latest = ranked[ranked.length - 1];
+    const withTot = ranked.filter(m => Number(m.totalStudents) >= Number(m.rank));
+    const avgPctile = withTot.length
+      ? Math.round((withTot.reduce((a, m) => a + ((m.totalStudents - m.rank) / m.totalStudents) * 100, 0) / withTot.length) * 10) / 10
+      : null;
+    rankStats = { count: ranked.length, bestRank, latestRank: latest.rank, latestTotal: latest.totalStudents || null, avgPctile };
+  }
+
+  return { fullPred, subjProj, combinedSubjBaseline, mistakeWhatIf, rankStats, totalMocks: mocks.length };
+};
+
 function renderMockPredictor(full) {
   const host = document.getElementById("miPredictorContainer");
   const badge = document.getElementById("miPredReliability");
   if (!host) return;
-  const p = MockCalc.predictNEET(full);
+  const intel = window.computeAdvancedNeetIntelligence(data.mocks || [], data.settings && data.settings.examDate);
+  const p = intel.fullPred;
+  let blocks = [];
+
   if (!p.sufficient) {
-    if (badge) badge.textContent = "INSUFFICIENT DATA";
-    host.innerHTML = `<div class="empty">Insufficient full mock data (${p.count} / 2 full mocks logged). Log at least 2 Full NEET Mocks (720 marks) to generate a statistical estimate — meanwhile, use the Re-NEET 2026 Rank Predictor below with any score!</div>`;
-    if (typeof renderRankPredictorWidget === "function") renderRankPredictorWidget(host, full.length ? full[full.length - 1].total : (data.settings.targetScore || 650));
-    return;
+    if (badge) badge.textContent = `NEED ${Math.max(0, 3 - p.count)} MORE FULL MOCKS`;
+    blocks.push(`<div class="empty">Insufficient full mock data (${p.count} / 3 Full NEET Mocks logged). Full 720-mark prediction strictly requires at least 3 Full Mocks (subject tests are never mixed into 720 predictions).</div>`);
+  } else {
+    if (badge) badge.textContent = `${p.confidence.toUpperCase()} CONFIDENCE · ${p.count} FULL MOCKS`;
+    blocks.push(`
+      <div class="mi-pred-grid">
+        <div class="mi-stat-card" style="border-color:var(--cyan)">
+          <div class="stat-label">WEIGHTED SCORE RANGE</div>
+          <div class="mi-stat-val" style="color:var(--cyan)">${p.low} – ${p.high}</div>
+          <div class="mi-stat-sub">Center: ${p.current}/720 · ${p.confidence} Confidence</div>
+        </div>
+        <div class="mi-stat-card">
+          <div class="stat-label">EXAM-DAY PROJECTION (${esc((data.settings && data.settings.examDate) || "2027-05-02")})</div>
+          <div class="mi-stat-val" style="color:var(--lime)">${p.examDayEst} / 720</div>
+          <div class="mi-stat-sub">Capped trend (${p.slopePerMock >= 0 ? "+" : ""}${p.slopePerMock}/mock · ${p.weeksLeft}w left)</div>
+        </div>
+        <div class="mi-stat-card">
+          <div class="stat-label">CONSISTENCY (SD)</div>
+          <div class="mi-stat-val">±${p.sd}</div>
+          <div class="mi-stat-sub">Last ${p.analysedCount} full mocks (difficulty-adjusted)</div>
+        </div>
+      </div>
+    `);
+    if (p.decomp) {
+      blocks.push(`<div class="mi-report-section section-gap"><div class="eyebrow">ATTEMPT RATE × ACCURACY DECOMPOSITION</div>
+        <div class="small" style="margin-top:6px">Avg Attempted: <strong>${p.decomp.avgAtt}/180</strong> · Avg Accuracy: <strong style="color:var(--cyan)">${p.decomp.avgAccPct}%</strong> · Avg Wrong: <strong style="color:var(--pink)">${p.decomp.avgWrong}</strong> · Primary Score Driver: <strong style="color:var(--lime)">${esc(p.decomp.driver)}</strong></div>
+      </div>`);
+    }
   }
-  if (badge) badge.textContent = `${p.reliability.toUpperCase()} · ${p.count} MOCKS`;
-  host.innerHTML = `
-    <div class="mi-pred-grid">
-      <div class="mi-stat-card"><div class="stat-label">CONSERVATIVE ESTIMATE</div><div class="mi-stat-val" style="color:var(--orange)">${p.conservative} / 720</div><div class="mi-stat-sub">Lower statistical bound</div></div>
-      <div class="mi-stat-card" style="border-color:var(--cyan)"><div class="stat-label">CURRENT PERFORMANCE ESTIMATE</div><div class="mi-stat-val" style="color:var(--cyan)">${p.current} / 720</div><div class="mi-stat-sub">Weighted recent trend</div></div>
-      <div class="mi-stat-card"><div class="stat-label">OPTIMISTIC ESTIMATE</div><div class="mi-stat-val" style="color:var(--lime)">${p.optimistic} / 720</div><div class="mi-stat-sub">Upper statistical bound</div></div>
-    </div>
-    <div class="mi-stat-grid-sm section-gap">
-      <div class="mi-stat-card"><div class="stat-label">ESTIMATED RANGE</div><div class="mi-stat-val" style="font-size:18px">${p.conservative} – ${p.optimistic}</div></div>
-      <div class="mi-stat-card"><div class="stat-label">MOCKS ANALYSED</div><div class="mi-stat-val" style="font-size:18px">${p.count} Full</div></div>
-      <div class="mi-stat-card"><div class="stat-label">RELIABILITY</div><div class="mi-stat-val" style="font-size:16px">${p.reliability}</div></div>
-      <div class="mi-stat-card"><div class="stat-label">CONSISTENCY (SD)</div><div class="mi-stat-val" style="font-size:18px">±${p.sd}</div></div>
-    </div>
-    <p class="small muted section-gap">Statistical estimate based on your last 3 avg (${p.avg3}), last 5 avg (${p.avg5}), and score consistency. This is a diagnostic projection, not a guaranteed NEET exam score.</p>
-  `;
-  if (typeof renderRankPredictorWidget === "function") renderRankPredictorWidget(host, p.current);
+
+  // Subject-Test Baseline Card (Strict Separation)
+  const sp = intel.subjProj;
+  if (sp.Physics || sp.Chemistry || sp.Biology) {
+    const baseTxt = intel.combinedSubjBaseline
+      ? `<strong style="color:var(--lime)">${intel.combinedSubjBaseline.total} / 720 (${intel.combinedSubjBaseline.pct}%)</strong>`
+      : `<span class="muted">Insufficient data (need recent Physics, Chemistry &amp; Biology subject tests to sum /720)</span>`;
+    blocks.push(`<div class="mi-report-section section-gap"><div class="eyebrow">SUBJECT-TEST BASELINE (SEPARATE FROM FULL MOCKS)</div>
+      <div class="small" style="margin-top:6px">Combined Subject-Test Baseline: ${baseTxt}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+        ${["Physics","Chemistry","Biology"].map(s => sp[s] ? `<span class="tag cyan">${s}: ${sp[s].projected}/${sp[s].max} (${sp[s].pct}%)</span>` : `<span class="tag" style="opacity:.55">${s}: No test</span>`).join("")}
+      </div>
+    </div>`);
+  }
+
+  // Mistake What-If Simulator Card
+  if (intel.mistakeWhatIf) {
+    const mw = intel.mistakeWhatIf;
+    blocks.push(`<div class="whatif-box section-gap"><div class="eyebrow" style="color:var(--lime)">🎯 MISTAKE WHAT-IF LEVERS (BASED ON ${mw.mockCount} LOGGED MOCKS)</div>
+      <div class="small" style="margin-top:6px;display:grid;gap:4px">
+        ${mw.halveSillyGain > 0 ? `<div>• Halving <strong>silly mistakes</strong> adds <strong style="color:var(--lime)">+${mw.halveSillyGain} marks/mock</strong></div>` : ""}
+        ${mw.halveConceptGain > 0 ? `<div>• Fixing half of <strong>conceptual gaps</strong> adds <strong style="color:var(--cyan)">+${mw.halveConceptGain} marks/mock</strong></div>` : ""}
+        ${mw.skipHalfGuessGain > 0 ? `<div>• Skipping half of <strong>wild guesses</strong> saves <strong style="color:var(--orange)">+${mw.skipHalfGuessGain} negative marks/mock</strong></div>` : ""}
+      </div>
+    </div>`);
+  }
+
+  // Class / Batch Rank Analysis Card
+  if (intel.rankStats) {
+    const rs = intel.rankStats;
+    blocks.push(`<div class="mi-report-section section-gap"><div class="eyebrow">🏅 CLASS / BATCH RANK ANALYSIS (${rs.count} TESTS)</div>
+      <div class="small" style="margin-top:6px">Best Rank: <strong style="color:var(--lime)">#${rs.bestRank}</strong> · Latest Rank: <strong>#${rs.latestRank}${rs.latestTotal ? " / " + rs.latestTotal : ""}</strong>${rs.avgPctile !== null ? ` · Avg Batch Percentile: <strong style="color:var(--cyan)">${rs.avgPctile}%ile</strong>` : ""}</div>
+    </div>`);
+  }
+
+  host.innerHTML = blocks.join("");
+  const defaultScore = p.sufficient ? p.current : (intel.combinedSubjBaseline ? intel.combinedSubjBaseline.total : (full.length ? full[full.length - 1].total : (data.settings.mockTargetScore || 650)));
+  if (typeof renderRankPredictorWidget === "function") renderRankPredictorWidget(host, defaultScore);
 }
+
+/* === PART E: ₹0 GOOGLE GEMINI AI COMMAND CENTRE (CLOUDFLARE WORKER + OPTIONAL BYOK + CACHING) === */
+function buildAnonymizedAiPayload() {
+  const intel = window.computeAdvancedNeetIntelligence(data.mocks || [], data.settings && data.settings.examDate);
+  const weakChaps = (data.chapters || [])
+    .filter(c => c.attempted >= 5)
+    .map(c => ({ name: c.name, subject: c.subject, acc: Math.round((c.correct / c.attempted) * 100), attempted: c.attempted }))
+    .sort((a, b) => a.acc - b.acc).slice(0, 8);
+  const recentFulls = (data.mocks || []).filter(m => !m.type || m.type === "full" || Number(m.maxMarks) === 720).slice(-6).map(m => ({
+    date: m.date, name: m.name, total: m.total, phy: m.phy, chem: m.chem, bot: m.bot, zoo: m.zoo,
+    difficulty: m.difficulty || "Moderate", accuracy: m.accuracy, rank: m.rank || null
+  }));
+  return {
+    targetScore: Number(data.settings && data.settings.mockTargetScore) || 650,
+    examDate: (data.settings && data.settings.examDate) || "2027-05-02",
+    dailyStudyMinsToday: typeof minsToday === "function" ? minsToday() : 0,
+    streakDays: typeof currentStreak === "function" ? currentStreak() : 0,
+    predictor: intel.fullPred,
+    subjectBaseline: intel.combinedSubjBaseline,
+    subjectProjections: intel.subjProj,
+    mistakeWhatIf: intel.mistakeWhatIf,
+    rankStats: intel.rankStats,
+    recentFullMocks: recentFulls,
+    weakestChapters: weakChaps
+  };
+}
+function hashAiStats(obj) {
+  const s = JSON.stringify(obj);
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return String(h >>> 0);
+}
+window.loadAiCommandSettingsUI = () => {
+  const wEl = document.getElementById("aiWorkerUrlInput");
+  const kEl = document.getElementById("aiByokKeyInput");
+  if (wEl) wEl.value = (data.settings && data.settings.aiWorkerUrl) || DEFAULT_AI_WORKER_URL;
+  if (kEl) { try { kEl.value = localStorage.getItem("neet_byok_gemini_key") || ""; } catch (e) {} }
+  renderAiWeeklyPlanUI();
+};
+window.saveAiCommandSettings = () => {
+  const wEl = document.getElementById("aiWorkerUrlInput");
+  const kEl = document.getElementById("aiByokKeyInput");
+  if (wEl) { data.settings.aiWorkerUrl = wEl.value.trim(); save(); }
+  if (kEl) { try { localStorage.setItem("neet_byok_gemini_key", kEl.value.trim()); } catch (e) {} }
+  notify("AI settings saved! (BYOK key stays strictly on this device)");
+};
+const DEFAULT_AI_WORKER_URL = "https://neet-ai-proxy.bhaveshmodh.workers.dev";
+async function callFreeGeminiAI(task, stats, question = "") {
+  const workerUrl = ((data.settings && data.settings.aiWorkerUrl) || DEFAULT_AI_WORKER_URL || "").trim();
+  let byok = "";
+  try { byok = (localStorage.getItem("neet_byok_gemini_key") || "").trim(); } catch (e) {}
+  const model = task === "chat" ? "gemini-2.5-flash-lite" : "gemini-2.5-flash";
+
+  if (workerUrl) {
+    const res = await fetch(workerUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ task, model, stats, question })
+    });
+    const d = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(d.error || `Proxy error (${res.status})`);
+    return d.text || "";
+  }
+  if (byok) {
+    const sys = "You are a NEET-UG 2027 study analyst. Use ONLY the provided JSON stats. Never invent scores, tests, or chapters.";
+    const prompt = task === "chat"
+      ? `Stats JSON:
+${JSON.stringify(stats)}
+
+Question: ${question}
+Answer concisely in 3-6 bullets.`
+      : task === "plan"
+      ? `Stats JSON:
+${JSON.stringify(stats)}
+
+Return ONLY a valid JSON array of 5-7 objects with keys "title","subject","reason","action" for a 7-day NEET plan.`
+      : `Stats JSON:
+${JSON.stringify(stats)}
+
+Write a concise (<220 words) NEET performance summary covering trajectory, top 2 marks-gain levers, and next-mock strategy.`;
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(byok)}`;
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: sys }] },
+        contents: [{ role: "user", parts: [{ text: prompt }] }],
+        generationConfig: { temperature: task === "plan" ? 0.25 : 0.4, maxOutputTokens: 900 }
+      })
+    });
+    if (res.status === 429) throw new Error("Free Gemini rate limit reached — wait 30–60s and retry.");
+    const d = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error((d.error && d.error.message) || `Gemini error (${res.status})`);
+    return (d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts)
+      ? d.candidates[0].content.parts.map(p => p.text || "").join("")
+      : "";
+  }
+  throw new Error("Add your free Cloudflare Worker URL (or your own free Google AI Studio key) in AI Settings above first.");
+}
+window.generateAiSummary = async (forceRefresh = false) => {
+  const out = document.getElementById("aiSummaryOutput");
+  const btn = document.getElementById("aiGenSummaryBtn");
+  if (!out) return;
+  const stats = buildAnonymizedAiPayload();
+  const h = hashAiStats(stats);
+  if (!forceRefresh) {
+    try {
+      const cached = JSON.parse(localStorage.getItem("neet_ai_report_cache_v28") || "null");
+      if (cached && cached.hash === h && cached.text) {
+        out.textContent = cached.text + "\n\n(Loaded from local cache · 0 API calls used)";
+        return;
+      }
+    } catch (e) {}
+  }
+  if (btn) btn.disabled = true;
+  out.textContent = "Analysing your exact mock & chapter stats with Gemini...";
+  try {
+    const txt = await callFreeGeminiAI("summary", stats);
+    out.textContent = txt || "No response received.";
+    try { localStorage.setItem("neet_ai_report_cache_v28", JSON.stringify({ hash: h, text: txt, savedAt: Date.now() })); } catch (e) {}
+  } catch (e) {
+    out.textContent = "⚠ " + (e.message || "Could not reach Gemini AI.");
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+};
+function renderAiWeeklyPlanUI() {
+  const host = document.getElementById("aiWeeklyPlanHost");
+  if (!host) return;
+  let items = [];
+  try { items = JSON.parse(localStorage.getItem("neet_ai_plan_v28") || "[]") || []; } catch (e) {}
+  if (!items.length) { host.innerHTML = '<div class="small muted">Tap <strong>✨ Build Plan</strong> to generate a checkable 7-day NEET action plan.</div>'; return; }
+  host.innerHTML = items.map((it, idx) => `<label style="display:flex;align-items:flex-start;gap:8px;padding:7px 9px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,.03);margin-bottom:6px;cursor:pointer">
+    <input type="checkbox" ${it.done ? "checked" : ""} onchange="toggleAiPlanTask(${idx}, this.checked)" style="margin-top:3px;accent-color:var(--lime)">
+    <div style="flex:1;${it.done ? "opacity:.55;text-decoration:line-through" : ""}">
+      <strong>${esc(it.title || "Study Task")}</strong> ${it.subject ? `<span class="tag cyan" style="font-size:10px">${esc(it.subject)}</span>` : ""}
+      <div class="small muted" style="margin-top:2px">${esc(it.action || it.reason || "")}</div>
+    </div>
+  </label>`).join("");
+}
+window.toggleAiPlanTask = (idx, done) => {
+  try {
+    const items = JSON.parse(localStorage.getItem("neet_ai_plan_v28") || "[]") || [];
+    if (items[idx]) { items[idx].done = Boolean(done); localStorage.setItem("neet_ai_plan_v28", JSON.stringify(items)); }
+    renderAiWeeklyPlanUI();
+  } catch (e) {}
+};
+window.generateAiWeeklyPlan = async () => {
+  const host = document.getElementById("aiWeeklyPlanHost");
+  const btn = document.getElementById("aiGenPlanBtn");
+  if (!host) return;
+  if (btn) btn.disabled = true;
+  host.innerHTML = '<div class="small muted">Building your personalized 7-day plan...</div>';
+  try {
+    const raw = await callFreeGeminiAI("plan", buildAnonymizedAiPayload());
+    const cleaned = raw.replace(/```json|```/gi, "").trim();
+    const arr = JSON.parse(cleaned);
+    if (!Array.isArray(arr) || !arr.length) throw new Error("AI returned unexpected plan format.");
+    const items = arr.slice(0, 8).map(x => ({ title: x.title || "Action", subject: x.subject || "", reason: x.reason || "", action: x.action || "", done: false }));
+    localStorage.setItem("neet_ai_plan_v28", JSON.stringify(items));
+    renderAiWeeklyPlanUI();
+    notify("AI 7-day plan ready!");
+  } catch (e) {
+    host.innerHTML = `<div class="small" style="color:var(--orange)">⚠ ${esc(e.message || "Could not generate plan.")}</div>`;
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+};
+window.clearAiMockChat = () => {
+  const box = document.getElementById("aiChatMessages");
+  if (box) box.innerHTML = '<div class="small muted">Chat cleared. Ask anything about your real mock scores, chapters, or strategy!</div>';
+};
+window.sendAiMockChat = async () => {
+  const inp = document.getElementById("aiChatInput");
+  const box = document.getElementById("aiChatMessages");
+  const btn = document.getElementById("aiChatSendBtn");
+  if (!inp || !box) return;
+  const q = inp.value.trim();
+  if (!q) return;
+  inp.value = "";
+  box.innerHTML += `<div style="padding:8px 10px;border-radius:10px;background:rgba(97,217,245,.12);border:1px solid rgba(97,217,245,.3);font-size:12.5px"><strong>You:</strong> ${esc(q)}</div>`;
+  const pendingId = "aiMsg_" + Date.now();
+  box.innerHTML += `<div id="${pendingId}" style="padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--border);font-size:12.5px;white-space:pre-wrap">Thinking...</div>`;
+  box.scrollTop = box.scrollHeight;
+  if (btn) btn.disabled = true;
+  try {
+    const ans = await callFreeGeminiAI("chat", buildAnonymizedAiPayload(), q);
+    const el = document.getElementById(pendingId);
+    if (el) el.innerHTML = `<strong style="color:var(--lime)">✨ AI Analyst:</strong>\n${esc(ans || "No response.")}`;
+  } catch (e) {
+    const el = document.getElementById(pendingId);
+    if (el) el.innerHTML = `<span style="color:var(--orange)">⚠ ${esc(e.message || "Request failed.")}</span>`;
+  } finally {
+    if (btn) btn.disabled = false;
+    box.scrollTop = box.scrollHeight;
+  }
+};
 
 /* 9. Automatic Improvement Planner (Confirmation-Gated Integrations) */
 function buildImprovementRecommendations(full) {
@@ -9330,7 +9882,7 @@ window.renderMockHistory = () => {
     const t = isFullMock(m) ? "full" : (m.type || "part");
     if (typeF !== "all" && t !== typeF) return false;
     if (subjF !== "All" && !isFullMock(m) && (m.subject || "") !== subjF) return false;
-    if (q && !`${m.name || ""} ${m.provider || ""} ${m.topics || ""} ${m.date || ""}`.toLowerCase().includes(q)) return false;
+    if (q && !`${m.name || ""} ${m.subject || ""} ${m.provider || ""} ${m.topics || ""} ${m.date || ""}`.toLowerCase().includes(q)) return false;
     return true;
   });
   list.sort((a, b) => {
@@ -9344,7 +9896,7 @@ window.renderMockHistory = () => {
     const acc = MockCalc.accuracy(m.correct, m.attempted);
     const neg = MockCalc.negativeMarks(m.attempted, m.correct, MockCalc.getScheme(m));
     return `<tr>
-      <td><strong>${esc(m.name)}</strong>${m.provider ? `<div class="small muted">${esc(m.provider)} · ${esc(m.difficulty || "Moderate")}</div>` : ""}</td>
+      <td><strong>${esc(m.name)}</strong>${!isFullMock(m) && m.subject ? ` <span class="tag cyan" style="font-size:10px">${esc(m.subject)}</span>` : ""}${m.rank ? ` <span class="tag lime" style="font-size:10px">#${m.rank}${m.totalStudents ? "/" + m.totalStudents : ""}</span>` : ""}${m.provider ? `<div class="small muted">${esc(m.provider)} · ${esc(m.difficulty || "Moderate")}</div>` : ""}</td>
       <td><span class="tag ${isFullMock(m) ? "cyan" : "lime"}">${isFullMock(m) ? "FULL" : (m.type || "PART").toUpperCase()}</span></td>
       <td>${esc(m.date)}</td>
       <td><strong>${m.total}/${m.maxMarks || 720}</strong></td>
@@ -9363,7 +9915,8 @@ window.renderMockHistory = () => {
 window.openMockReportModal = (id) => {
   const m = data.mocks.find(x => x.id === id); if (!m) return;
   _miCurrentReportId = id;
-  document.getElementById("mockReportTitle").textContent = `${m.name} (${m.date})`;
+  const subjTag = isFullMock(m) ? "Full NEET (PCB)" : (m.subject || "Part Syllabus");
+  document.getElementById("mockReportTitle").textContent = `${m.name} · ${subjTag} (${m.date})`;
   const acc = MockCalc.accuracy(m.correct, m.attempted);
   const inc = MockCalc.incorrect(m.attempted, m.correct);
   const unatt = MockCalc.unattempted(m.totalQ || (isFullMock(m) ? 180 : 45), m.attempted);
@@ -9373,7 +9926,7 @@ window.openMockReportModal = (id) => {
   const prev = idx > 0 ? fulls[idx - 1] : null;
 
   let htmlParts = [];
-  htmlParts.push(`<div class="mi-report-section"><div class="eyebrow">1. OVERALL SCORECARD</div>
+  htmlParts.push(`<div class="mi-report-section"><div class="eyebrow">1. OVERALL SCORECARD · ${esc(subjTag.toUpperCase())}</div>
     <div class="mi-stat-grid-sm" style="margin-top:8px">
       <div class="mi-stat-card"><div class="stat-label">SCORE</div><div class="mi-stat-val" style="font-size:20px">${m.total}/${m.maxMarks || 720}</div></div>
       <div class="mi-stat-card"><div class="stat-label">ACCURACY</div><div class="mi-stat-val" style="font-size:20px">${acc !== null ? acc + "%" : "N/A"}</div></div>
@@ -9390,6 +9943,10 @@ window.openMockReportModal = (id) => {
           return `<div class="mi-stat-card"><div class="stat-label">${lbl.toUpperCase()}</div><div class="mi-stat-val" style="font-size:18px">${m[k] || 0}/180</div><div class="mi-stat-sub">${sAcc !== null ? "Acc: " + sAcc + "%" : ""}${ss && ss.timeMins ? " · " + ss.timeMins + "m" : ""}</div></div>`;
         }).join("")}
       </div></div>`);
+  }
+  if (m.rank) {
+    const pctile = (m.totalStudents && m.totalStudents >= m.rank) ? (((m.totalStudents - m.rank) / m.totalStudents) * 100).toFixed(1) + "%ile" : "";
+    htmlParts.push(`<div class="mi-report-section"><div class="eyebrow">CLASS / BATCH RANK</div><div class="small" style="margin-top:6px">Rank: <strong style="color:var(--lime)">#${m.rank}${m.totalStudents ? ` / ${m.totalStudents}` : ""}</strong>${pctile ? ` <span class="tag cyan" style="margin-left:6px">${pctile}</span>` : ""}</div></div>`);
   }
   if (m.topics) {
     htmlParts.push(`<div class="mi-report-section"><div class="eyebrow">3. CHAPTERS TESTED</div><div class="small" style="margin-top:6px">${esc(m.topics)}</div></div>`);
@@ -9417,38 +9974,111 @@ window.openMockReportModal = (id) => {
 };
 window.closeMockReportModal = () => document.getElementById("mockReportModal").classList.remove("open");
 
-window.exportCurrentMockReportHTML = () => {
-  const m = data.mocks.find(x => x.id === _miCurrentReportId); if (!m) return;
-  const body = document.getElementById("mockReportBody").innerHTML;
-  const docHtml = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(m.name)} Report</title><style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;color:#0f172a} .mi-report-section{border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px;margin-bottom:12px} .eyebrow{font-size:11px;font-weight:700;color:#0284c7;letter-spacing:1px} .mi-stat-grid-sm{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px} .mi-stat-card{border:1px solid #e2e8f0;border-radius:8px;padding:8px} .stat-label{font-size:10px;color:#64748b} .mi-stat-val{font-size:18px;font-weight:700}</style></head><body><h2>NEET Command Centre — ${esc(m.name)} (${esc(m.date)})</h2>${body}<script>window.print && setTimeout(()=>window.print(), 300);<\/script></body></html>`;
+async function saveTextFileNativeOrWeb(contentStr, fname, mimeType, shareTitle) {
+  const fs = typeof getCapFilesystem === "function" ? getCapFilesystem() : null;
+  if (fs) {
+    try {
+      await fs.writeFile({ path: `NEET-Command-Centre/${fname}`, data: contentStr, directory: "DOCUMENTS", encoding: "utf8", recursive: true });
+      notify(`Saved to Documents/NEET-Command-Centre/${fname}`);
+      return true;
+    } catch (e1) {
+      try {
+        const cached = await fs.writeFile({ path: fname, data: contentStr, directory: "CACHE", encoding: "utf8", recursive: true });
+        const capShare = typeof getCapShare === "function" ? getCapShare() : null;
+        if (capShare && cached && cached.uri) {
+          await capShare.share({ title: shareTitle || fname, files: [cached.uri], dialogTitle: shareTitle || "Save File" });
+          return true;
+        }
+      } catch (e2) {}
+    }
+  }
+  const url = URL.createObjectURL(new Blob([contentStr], { type: mimeType }));
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([docHtml], { type: "text/html" }));
-  a.download = `mock-report-${(m.name || "test").replace(/[^a-z0-9]+/gi, "-").toLowerCase()}.html`;
-  a.click();
-  notify("Downloaded printable Mock Report (open in browser to Save as PDF).");
+  a.href = url; a.download = fname; a.rel = "noopener"; a.style.display = "none";
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (e) {} }, 2500);
+  return true;
+}
+window.exportCurrentMockReportHTML = async () => {
+  const m = data.mocks.find(x => x.id === _miCurrentReportId); if (!m) return;
+  const acc = MockCalc.accuracy(m.correct, m.attempted);
+  const inc = MockCalc.incorrect(m.attempted, m.correct);
+  const neg = MockCalc.negativeMarks(m.attempted, m.correct, MockCalc.getScheme(m));
+  // Render crisp 2x PNG scorecard so Android APK & Web users get an instant visual report card!
+  try {
+    const dpr = 2, W = 900, H = isFullMock(m) ? 560 : 460;
+    const c = document.createElement("canvas");
+    c.width = W * dpr; c.height = H * dpr;
+    const ctx = c.getContext("2d"); ctx.scale(dpr, dpr);
+    ctx.fillStyle = "#080e1b"; ctx.fillRect(0, 0, W, H);
+    const g = ctx.createRadialGradient(W * 0.8, 50, 10, W * 0.8, 50, 380);
+    g.addColorStop(0, "rgba(97,217,245,0.22)"); g.addColorStop(1, "rgba(8,14,27,0)");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "rgba(97,217,245,0.35)"; ctx.lineWidth = 2; ctx.strokeRect(24, 24, W - 48, H - 48);
+    ctx.fillStyle = "#61d9f5"; ctx.font = "700 13px monospace";
+    ctx.fillText("NEET COMMAND CENTRE 2027 · MOCK TEST REPORT", 50, 62);
+    ctx.fillStyle = "#edf4ff"; ctx.font = "800 26px sans-serif";
+    ctx.fillText(String(m.name || "Mock Test").slice(0, 42), 50, 98);
+    ctx.fillStyle = "#94a3b8"; ctx.font = "600 14px monospace";
+    const repSubj = isFullMock(m) ? "Full NEET (PCB)" : (m.subject || "Part Syllabus");
+    ctx.fillText(`${repSubj} · ${m.date}${m.provider ? " · " + m.provider : ""}${m.difficulty ? " · " + m.difficulty : ""}${m.rank ? " · Rank #" + m.rank + (m.totalStudents ? "/" + m.totalStudents : "") : ""}`, 50, 126);
+    const pct = Math.round(((Number(m.total) || 0) / Math.max(1, Number(m.maxMarks) || 720)) * 100);
+    ctx.fillStyle = "#c4f36b"; ctx.font = "800 48px monospace";
+    ctx.fillText(`${m.total} / ${m.maxMarks || 720}`, 50, 198);
+    ctx.fillStyle = "#61d9f5"; ctx.font = "700 16px monospace";
+    ctx.fillText(`${pct}%  ·  Accuracy: ${acc !== null ? acc + "%" : "N/A"}  ·  Wrong: ${inc !== null ? inc : "--"}  ·  Neg: ${neg !== null ? "-" + neg : "N/A"}`, 50, 232);
+    if (isFullMock(m)) {
+      const subjs = [["PHYSICS", m.phy || 0], ["CHEMISTRY", m.chem || 0], ["BOTANY", m.bot || 0], ["ZOOLOGY", m.zoo || 0]];
+      subjs.forEach(([lbl, val], i) => {
+        const x = 50 + i * 204, y = 266;
+        ctx.fillStyle = "rgba(255,255,255,0.04)"; ctx.fillRect(x, y, 188, 92);
+        ctx.strokeStyle = "rgba(160,190,230,0.22)"; ctx.lineWidth = 1; ctx.strokeRect(x, y, 188, 92);
+        ctx.fillStyle = "#94a3b8"; ctx.font = "700 12px monospace"; ctx.fillText(lbl, x + 16, y + 28);
+        ctx.fillStyle = "#edf4ff"; ctx.font = "800 28px monospace"; ctx.fillText(`${val}/180`, x + 16, y + 68);
+      });
+    }
+    if (m.mistakes) {
+      ctx.fillStyle = "#ffbd69"; ctx.font = "700 13px monospace";
+      ctx.fillText(`Mistakes — Conceptual: ${m.mistakes.conceptual || 0} · Silly: ${m.mistakes.silly || 0} · Time: ${m.mistakes.timePressure || 0} · Guessing: ${m.mistakes.guessing || 0}`, 50, H - 102);
+    }
+    ctx.fillStyle = "#64748b"; ctx.font = "600 12px monospace"; ctx.textAlign = "center";
+    ctx.fillText("Generated offline · NEET Command Centre 2027 · Mission 720/720", W / 2, H - 46);
+    ctx.textAlign = "left";
+    const fname = `mock-report-${(m.name || "test").replace(/[^a-z0-9]+/gi, "-").toLowerCase()}-${m.date}.png`;
+    if (typeof window.exportCanvasAsPNG === "function") {
+      window.exportCanvasAsPNG(c, fname, `NEET Mock Report — ${m.name}`, "📄 Mock Report PNG Ready");
+      if (typeof getCapFilesystem === "function" && getCapFilesystem()) {
+        await window.downloadLastExportedPNG();
+      }
+      return;
+    }
+  } catch (e) {}
+  const body = document.getElementById("mockReportBody").innerHTML;
+  const docHtml = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(m.name)} Report</title></head><body><h2>NEET Command Centre — ${esc(m.name)} (${esc(m.date)})</h2>${body}</body></html>`;
+  await saveTextFileNativeOrWeb(docHtml, `mock-report-${(m.name || "test").replace(/[^a-z0-9]+/gi, "-").toLowerCase()}.html`, "text/html", m.name);
 };
 window.shareCurrentMockReport = async () => {
   const m = data.mocks.find(x => x.id === _miCurrentReportId); if (!m) return;
   const acc = MockCalc.accuracy(m.correct, m.attempted);
-  const txt = `NEET Mock Report — ${m.name} (${m.date})\nScore: ${m.total}/${m.maxMarks || 720}${isFullMock(m) ? `\nPhy: ${m.phy} | Chem: ${m.chem} | Bot: ${m.bot} | Zoo: ${m.zoo}` : ""}${acc !== null ? `\nAccuracy: ${acc}%` : ""}`;
+  const rankStr = m.rank ? `\nClass Rank: #${m.rank}${m.totalStudents ? "/" + m.totalStudents : ""}` : "";
+  const repSubj = isFullMock(m) ? "Full NEET (PCB)" : (m.subject || "Part Syllabus");
+  const txt = `NEET Mock Report — ${m.name} (${m.date})\nSubject: ${repSubj}\nScore: ${m.total}/${m.maxMarks || 720}${rankStr}${isFullMock(m) ? `\nPhy: ${m.phy} | Chem: ${m.chem} | Bot: ${m.bot} | Zoo: ${m.zoo}` : ""}${acc !== null ? `\nAccuracy: ${acc}%` : ""}`;
+  const capShare = typeof getCapShare === "function" ? getCapShare() : null;
+  if (capShare) { try { await capShare.share({ title: m.name, text: txt, dialogTitle: "Share Mock Report" }); return; } catch (e) {} }
   if (navigator.share) { try { await navigator.share({ title: m.name, text: txt }); return; } catch (e) {} }
-  try { await navigator.clipboard.writeText(txt); notify("Mock report summary copied to clipboard!"); } catch (e) { notify("Use Export Printable Report to save."); }
+  try { await navigator.clipboard.writeText(txt); notify("Mock report summary copied to clipboard!"); } catch (e) { notify("Use Download Report to save."); }
 };
-window.exportMocksCSV = () => {
-  const rows = [["Date","Name","Type","Provider","Difficulty","Total","Max","Phy","Chem","Bot","Zoo","Attempted","Correct","Accuracy","TimeMins","Topics"]]
-    .concat(data.mocks.map(m => [m.date, m.name, m.type || "full", m.provider || "", m.difficulty || "", m.total, m.maxMarks || 720, m.phy ?? "", m.chem ?? "", m.bot ?? "", m.zoo ?? "", m.attempted || "", m.correct || "", m.accuracy ?? "", m.totalTimeMins || "", m.topics || ""]));
+window.exportMocksCSV = async () => {
+  const rows = [["Date","Name","Type","Provider","Difficulty","Rank","TotalStudents","Total","Max","Phy","Chem","Bot","Zoo","Attempted","Correct","Accuracy","TimeMins","Topics"]]
+    .concat(data.mocks.map(m => [m.date, m.name, m.type || "full", m.provider || "", m.difficulty || "", m.rank ?? "", m.totalStudents ?? "", m.total, m.maxMarks || 720, m.phy ?? "", m.chem ?? "", m.bot ?? "", m.zoo ?? "", m.attempted || "", m.correct || "", m.accuracy ?? "", m.totalTimeMins || "", m.topics || ""]));
   const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv" }));
-  a.download = `neet-mocks-${today()}.csv`; a.click();
-  notify("Exported Mock History CSV!");
+  await saveTextFileNativeOrWeb("\ufeff" + csv, `neet-mocks-${today()}.csv`, "text/csv", "NEET Mock History CSV");
+  if (!(typeof getCapFilesystem === "function" && getCapFilesystem())) notify("Exported Mock History CSV!");
 };
-window.exportMocksBackupJSON = () => {
+window.exportMocksBackupJSON = async () => {
   const payload = { exportedAt: new Date().toISOString(), schemaVersion: 2, mocks: data.mocks, mockTargetScore: data.settings.mockTargetScore };
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }));
-  a.download = `neet-mocks-backup-${today()}.json`; a.click();
-  notify("Mock backup JSON downloaded!");
+  await saveTextFileNativeOrWeb(JSON.stringify(payload, null, 2), `neet-mocks-backup-${today()}.json`, "application/json", "NEET Mock Backup JSON");
+  if (!(typeof getCapFilesystem === "function" && getCapFilesystem())) notify("Mock backup JSON downloaded!");
 };
 window.restoreMocksBackupJSON = (evt) => {
   const file = evt.target.files && evt.target.files[0]; if (!file) return;
@@ -10103,6 +10733,13 @@ function renderDailyReflectionsList(targetId, limit = 30) {
     </div>`;
   }).join("");
 }
+window.openCloseDayPastReflections = () => {
+  const m = document.getElementById("closeDayModal");
+  if (!m) return;
+  renderDailyReflectionsList("closeDayPastList");
+  switchCloseDayTab("past");
+  m.classList.add("open");
+};
 function renderYesterdayReflectionBanner() {
   const el = document.getElementById("yesterdayReflectionBanner");
   if (!el) return;
@@ -10110,7 +10747,7 @@ function renderYesterdayReflectionBanner() {
   const latest = list[0];
   if (!latest) { el.innerHTML = ""; return; }
   const label = latest.date === today() ? "Today's Reflection" : `Last Reflection (${latest.date})`;
-  el.innerHTML = `<span class="tag cyan" style="font-size:9.5px;margin-right:5px">${esc(label)} · ${esc(latest.rating || "Good")}</span>${latest.note ? `<span>"${esc(latest.note.slice(0, 110))}${latest.note.length > 110 ? "…" : ""}"</span>` : ""}`;
+  el.innerHTML = `<div onclick="openCloseDayPastReflections()" style="cursor:pointer;display:flex;align-items:center;gap:6px;flex-wrap:wrap" title="Tap to open all past Close My Day notes"><span class="tag cyan" style="font-size:9.5px">${esc(label)} · ${esc(latest.rating || "Good")}</span>${latest.note ? `<span>"${esc(latest.note.slice(0, 110))}${latest.note.length > 110 ? "…" : ""}"</span>` : ""}<span class="small" style="color:var(--cyan);text-decoration:underline">Read all →</span></div>`;
 }
 window.deleteDailyReview = (id) => {
   data.dailyReviews = (data.dailyReviews || []).filter(r => r.id !== id);
@@ -10231,27 +10868,33 @@ window.finishOnboardingWizard = () => {
 };
 
 /* Share Report to Parent (PNG Canvas + Plain Text — NO WhatsApp button, NO app link) */
-function buildParentReportData() {
+function buildParentReportData(dayOffset = 0) {
   const name = formatDoctorName(data.settings.name);
-  const dateStr = new Date().toLocaleDateString("en-IN", { weekday: "short", day: "2-digit", month: "short", year: "numeric" });
-  const loggedMins = minsToday();
+  const refDt = studyNow();
+  refDt.setDate(refDt.getDate() + (Number(dayOffset) || 0));
+  const targetDayKey = localDateString(refDt);
+  const dateStr = refDt.toLocaleDateString("en-IN", { weekday: "short", day: "2-digit", month: "short", year: "numeric" });
+  const loggedMins = dayOffset === 0
+    ? minsToday()
+    : (data.sessions || []).filter(s => s.date === targetDayKey).reduce((a, s) => a + (Number(s.minutes) || 0), 0);
   const targetMins = Math.max(15, Math.min(1440, Number(data.settings.dailyTargetMinutes) || 360));
   const targetPct = Math.round((loggedMins / targetMins) * 100);
   const studyStr = formatStudyTime(loggedMins);
   const targetStr = formatStudyTime(targetMins);
   const streak = currentStreak();
-  const missions = getMissions(today());
+  const missions = getMissions(targetDayKey);
   const doneM = missions.filter(m => m.done).length;
   const bestBlock = getBestStudyHoursLabel().replace("Most productive: ", "");
+  const dayLbl = dayOffset === -1 ? "Yesterday's Study Time" : "Today's Study Time";
   const text = [
-    `NEET Daily Study Report — ${dateStr}`,
+    `NEET Daily Study Report — ${dateStr}${dayOffset === -1 ? " (Yesterday)" : ""}`,
     `Student: ${name}`,
-    `Today's Study Time: ${studyStr} / ${targetStr} (${targetPct}% of daily target)`,
+    `${dayLbl}: ${studyStr} / ${targetStr} (${targetPct}% of daily target)`,
     `Tasks Completed: ${doneM} / ${missions.length}`,
     `Current Streak: ${streak} day(s)`,
     `Peak Study Hours: ${bestBlock}`
   ].join("\n");
-  return { name, dateStr, studyStr, targetStr, loggedMins, targetMins, targetPct, streak, doneM, totalM: missions.length, bestBlock, text };
+  return { name, dateStr, targetDayKey, studyStr, targetStr, loggedMins, targetMins, targetPct, streak, doneM, totalM: missions.length, bestBlock, text };
 }
 function drawParentReportCanvas(info) {
   const c = document.getElementById("parentReportCanvas");
@@ -10844,7 +11487,8 @@ function checkScheduledReminders() {
   // 2. Smart revision reminders (strictly max ONCE per study day — local-only log survives cloud sync!)
   if (rem.smartRevision !== false && log.smartRevisionDate !== t) {
     const dueRevs = (data.revisions || []).filter(r => !r.done && r.date <= t).length;
-    const weakChaps = (data.chapters || []).filter(c => c.attempted >= 10 && (c.correct / c.attempted) < 0.65).length;
+    const dismissedSet = new Set((data.settings && Array.isArray(data.settings.dismissedWeakChapters)) ? data.settings.dismissedWeakChapters.map(String) : []);
+    const weakChaps = (data.chapters || []).filter(c => !dismissedSet.has(String(c.id)) && c.attempted >= 10 && (c.correct / c.attempted) < 0.65).length;
     if (dueRevs > 0 || weakChaps > 0) {
       log.smartRevisionDate = t;
       setLocalReminderLog(log);
@@ -11323,16 +11967,20 @@ window.promoteParkedToMission = (idx) => {
 /* Share Report to Parent: Daily | Weekly Toggle with 7-Day Bar Chart */
 let _parentReportMode = "daily";
 window.setParentReportMode = (mode) => {
-  _parentReportMode = mode === "weekly" ? "weekly" : "daily";
-  const db = document.getElementById("prModeDailyBtn");
-  const wb = document.getElementById("prModeWeeklyBtn");
-  if (db) db.classList.toggle("btn-primary", _parentReportMode === "daily");
-  if (wb) wb.classList.toggle("btn-primary", _parentReportMode === "weekly");
-  if (_parentReportMode === "weekly") renderWeeklyParentReport();
-  else if (typeof openShareParentModal === "function") {
-    const r = buildParentReportData();
-    document.getElementById("parentReportText").value = r.text;
-    drawParentReportCanvas(r);
+  window._parentReportMode = mode || "daily";
+  const bD = document.getElementById("prModeDailyBtn");
+  const bY = document.getElementById("prModeYesterdayBtn");
+  const bW = document.getElementById("prModeWeeklyBtn");
+  if (bD) bD.classList.toggle("btn-primary", mode === "daily");
+  if (bY) bY.classList.toggle("btn-primary", mode === "yesterday");
+  if (bW) bW.classList.toggle("btn-primary", mode === "weekly");
+  if (mode === "weekly" && typeof drawWeeklyParentReportCanvas === "function") {
+    drawWeeklyParentReportCanvas();
+  } else {
+    const info = buildParentReportData(mode === "yesterday" ? -1 : 0);
+    drawParentReportCanvas(info);
+    const tEl = document.getElementById("parentReportText");
+    if (tEl) tEl.value = info.text;
   }
 };
 function renderWeeklyParentReport() {
@@ -11494,8 +12142,10 @@ window.applyOverviewPreset = (mode) => {
 /* 5. Parked Thoughts Visible Outside Focus Mode + Convert to Mission */
 window.renderParkedThoughtsAll = () => {
   const list = Array.isArray(data.parkedThoughts) ? data.parkedThoughts : [];
-  const badge = document.getElementById("parkedCountBadge");
-  if (badge) badge.textContent = String(list.length);
+  ["parkedCountBadge", "focusParkedCountBadge"].forEach(id => {
+    const b = document.getElementById(id);
+    if (b) b.textContent = String(list.length);
+  });
   const htmlList = list.length
     ? list.map((t, i) => `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid var(--border);margin-bottom:5px;font-size:12.5px">
         <span style="flex:1">${esc(t.text || t)}</span>
@@ -11594,6 +12244,13 @@ function syncInboxBadge() {
     fCnt.textContent = String(total > 99 ? "99+" : total);
     fBell.style.display = total > 0 ? "inline-flex" : "none";
   }
+  const setDot = (id, n) => {
+    const dEl = document.getElementById(id);
+    if (dEl) { dEl.textContent = String(n > 99 ? "99+" : n); dEl.classList.toggle("show", n > 0); }
+  };
+  setDot("inboxAlertDot", unreadAlerts + unreadChats);
+  setDot("inboxReqDot", _inboxPendingReqs.length);
+  setDot("inboxChalDot", _inboxPendingChals.length);
 }
 window.recordInboxAlert = (title, message, icon = "🔔") => {
   _inboxAlerts.unshift({ id: Date.now(), title, message, icon, time: new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }), date: today(), read: false });
@@ -12137,6 +12794,7 @@ window.tickFocusArenaHooks = () => {
             cur.lastConfirmedMins = minsNow;
             window.setActiveArena(cur);
           }
+          if (typeof window.setGlobalSession === "function") window.setGlobalSession(true, 0, "", true);
           notify("Check-in confirmed! Keep flowing!");
         }
       });
@@ -12267,7 +12925,7 @@ window.computeChallengeVerdict = (c) => {
         const topM = accepted[0].mins;
         const tied = accepted.filter(x => x.mins === topM);
         if (tied.length === 1) {
-          const lead = accepted.length > 1 ? ` (+${topM - accepted[1].mins}m lead)` : "";
+          const lead = (accepted.length > 1 && topM > accepted[1].mins) ? ` (+${topM - accepted[1].mins}m lead)` : "";
           verdictType = "win"; winnerUids = [tied[0].uid];
           verdictTitle = `🏆 WINNER: ${tied[0].name}`;
           verdictSub = `Held ${topM}m${lead}`;
@@ -12684,6 +13342,111 @@ setTimeout(() => { try { window.reconcileArenaIntegrity(); } catch (e) {} }, 900
 updateNetworkBadge();
 startReminderWorker();
 initCapacitorNotifications().then(ok => { if (ok) syncCapacitorDailyAlarms(); });
+/* === v2.8: Tiny Corner Clock (Focus Mode & Fullscreen), Android-Only App Pinning, Quick Chat Picker & Notification Deep-Linking === */
+function updateTinyCornerClocks() {
+  const txt = new Date().toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", hour12: true }).toLowerCase();
+  const c1 = document.getElementById("focusClockTiny"); if (c1) c1.textContent = txt;
+  const c2 = document.getElementById("pureFsClockTiny"); if (c2) c2.textContent = txt;
+}
+updateTinyCornerClocks();
+setInterval(updateTinyCornerClocks, 15000);
+
+window._androidScreenPinned = false;
+function isNativeAndroidCapacitor() {
+  try {
+    return Boolean(window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform());
+  } catch (e) { return false; }
+}
+function syncAndroidPinButtonsUI() {
+  const isNative = isNativeAndroidCapacitor();
+  document.querySelectorAll(".android-pin-only").forEach(btn => {
+    btn.style.display = isNative ? "inline-flex" : "none";
+    btn.textContent = window._androidScreenPinned ? "🔓 Unpin" : (btn.id === "focusPinBtn" ? "🔒 Pin" : "🔒 Pin Screen");
+  });
+}
+window.toggleAndroidScreenPin = () => {
+  if (!isNativeAndroidCapacitor()) return notify("Screen Pinning is available only in the Android APK.");
+  if (window._androidScreenPinned) {
+    window.stopAndroidScreenPin(false);
+  } else {
+    try {
+      if (window.AndroidPinBridge && typeof window.AndroidPinBridge.startAppPinning === "function") {
+        window.AndroidPinBridge.startAppPinning();
+        window._androidScreenPinned = true;
+        syncAndroidPinButtonsUI();
+        notify("Screen Pinning requested — tap 'Got it / Pin' to lock NCC on screen.");
+      } else {
+        notify("Update to the v2.8 Android APK to use native Screen Pinning.");
+      }
+    } catch (e) { notify("Could not start Screen Pinning on this device."); }
+  }
+};
+window.stopAndroidScreenPin = (silent = false) => {
+  if (!window._androidScreenPinned) return;
+  try {
+    if (window.AndroidPinBridge && typeof window.AndroidPinBridge.stopAppPinning === "function") {
+      window.AndroidPinBridge.stopAppPinning();
+    }
+  } catch (e) {}
+  window._androidScreenPinned = false;
+  syncAndroidPinButtonsUI();
+  if (!silent) notify("Screen unpinned.");
+};
+setTimeout(syncAndroidPinButtonsUI, 500);
+
+window.openQuickFriendsChatPicker = () => {
+  const friends = (data && Array.isArray(data.friends)) ? data.friends : [];
+  if (!friends.length) {
+    navigate("leaderboard");
+    if (typeof switchCommunityTab === "function") switchCommunityTab("friends");
+    return notify("Add a Study Friend first to start chatting!");
+  }
+  const nm = window._friendNameMap || {};
+  if (friends.length === 1 && typeof window.openFriendChatModal === "function") {
+    window.openFriendChatModal(friends[0], nm[friends[0]] || "Study Friend");
+    return;
+  }
+  navigate("leaderboard");
+  if (typeof switchCommunityTab === "function") switchCommunityTab("friends");
+};
+
+window.syncArenaParticipantsMiniStrip = () => {
+  const ar = window.getActiveArena && window.getActiveArena();
+  const s1 = document.getElementById("arenaLiveParticipantsStrip");
+  const s2 = document.getElementById("focusArenaParticipantsStrip");
+  if (!ar || !window._lastChallengesMap || !window._lastChallengesMap[ar.challengeId]) {
+    if (s1) s1.style.display = "none";
+    if (s2) s2.style.display = "none";
+    return;
+  }
+  const c = window._lastChallengesMap[ar.challengeId];
+  const v = typeof window.computeChallengeVerdict === "function" ? window.computeChallengeVerdict(c) : null;
+  if (!v || !v.rows || !v.rows.length) return;
+  const html = v.rows.map(r => {
+    const ic = r.status === "focusing" ? `🔥 ${r.mins}m` : r.status === "completed" ? `🏆 ${r.mins}m` : r.status === "finished" ? `⏱ ${r.mins}m` : r.status === "eliminated" ? `💀 ${r.mins}m` : "⏳";
+    return `<span class="tag ${r.status === "focusing" || r.status === "completed" ? "lime" : (r.status === "eliminated" ? "pink" : "cyan")}" style="font-size:10.5px">${esc(r.name)}: ${ic}</span>`;
+  }).join("");
+  [s1, s2].forEach(el => { if (el) { el.innerHTML = html; el.style.display = "flex"; } });
+};
+
+// Notification Deep-Linking (Web Hash + Capacitor Action Listener)
+window.handleDeepLinkTarget = (targetPage) => {
+  if (!targetPage) return;
+  if (targetPage === "parent_report") {
+    if (typeof window.openShareParentModal === "function") window.openShareParentModal();
+    return;
+  }
+  if (typeof window.navigate === "function") window.navigate(targetPage);
+};
+if (window.location.hash && window.location.hash.length > 1) {
+  const hTarget = window.location.hash.slice(1).trim();
+  if (hTarget) setTimeout(() => window.handleDeepLinkTarget(hTarget), 900);
+}
+window.addEventListener("hashchange", () => {
+  const hTarget = (window.location.hash || "").slice(1).trim();
+  if (hTarget) window.handleDeepLinkTarget(hTarget);
+});
+
 window.hideAppLoadingScreen = () => {
   const el = document.getElementById("appLoadingScreen");
   if (el) el.classList.add("hidden");
@@ -12899,7 +13662,7 @@ function setCloudStatus(msg) {
     try {
       const now = Date.now();
       const rawRem = Number(remainingSec);
-      const ttlSec = (rawRem === 0) ? 14400 : Math.max(60, Math.min(18000, rawRem || 3000));
+      const ttlSec = (rawRem === 0) ? 28800 : Math.max(60, Math.min(28800, rawRem || 3000));
       const ttlMs = ttlSec * 1000;
       const d = window.appDataRef ? window.appDataRef() : null;
       const dispName = (d && d.settings && d.settings.name && d.settings.name.trim()) ? d.settings.name.trim() : (currentUser.displayName || "NEET Aspirant");
@@ -12945,10 +13708,10 @@ function setCloudStatus(msg) {
       if (!gd || !gd.uid || !gd.running) return;
       const alive = (typeof gd.expiresAt === "number" && gd.expiresAt > 0)
         ? gd.expiresAt > now
-        : (Number(gd.updatedAt) || 0) > (now - 4 * 3600 * 1000);
+        : (Number(gd.updatedAt) || 0) > (now - 8 * 3600 * 1000);
       if (!alive) return;
       const liveStart = Number(gd.startedAt || gd.updatedAt) || 0;
-      const liveMins = liveStart > 0 ? Math.max(0, Math.min(360, Math.floor((now - liveStart) / 60000))) : 0;
+      const liveMins = liveStart > 0 ? Math.max(0, Math.min(720, Math.floor((now - liveStart) / 60000))) : 0;
       map[gd.uid] = { doc: gd, liveMins };
     });
     return map;
@@ -12964,7 +13727,7 @@ function setCloudStatus(msg) {
     var activeDocs = _lastGlobalDocs.filter(function(d) {
       if (!d || !d.running) return false;
       if (typeof d.expiresAt === "number" && d.expiresAt > 0) return d.expiresAt > now;
-      return (Number(d.updatedAt) || 0) > (now - 4 * 3600 * 1000);
+      return (Number(d.updatedAt) || 0) > (now - 8 * 3600 * 1000);
     });
     var appD = window.appDataRef ? window.appDataRef() : null;
     var friendSet = {};
@@ -13037,7 +13800,7 @@ function setCloudStatus(msg) {
       var pMins = (p.todayDate === todayStr && typeof p.todayMinutes === "number") ? p.todayMinutes : 0;
       var localMeMins = (isMe && window.getValidatedTodayMinutes) ? window.getValidatedTodayMinutes() : 0;
       var liveStart = Number(d.startedAt || d.updatedAt) || 0;
-      var liveMins = liveStart > 0 ? Math.max(0, Math.min(360, Math.floor((now - liveStart) / 60000))) : 0;
+      var liveMins = liveStart > 0 ? Math.max(0, Math.min(720, Math.floor((now - liveStart) / 60000))) : 0;
       var totalLiveMins = Math.min(1080, Math.max(gMins, pMins, localMeMins) + liveMins);
       var displayName = d.displayName || p.displayName || "NEET Aspirant";
       if (dailyById[d.uid]) {
@@ -13063,7 +13826,7 @@ function setCloudStatus(msg) {
       var localMeMins = (isMe && window.getValidatedTodayMinutes) ? window.getValidatedTodayMinutes() : 0;
       var minsToday = Math.max(gMins, pMins, localMeMins);
       var liveStart = Number(d.startedAt || d.updatedAt) || 0;
-      var liveMins = liveStart > 0 ? Math.max(0, Math.min(360, Math.floor((now - liveStart) / 60000))) : 0;
+      var liveMins = liveStart > 0 ? Math.max(0, Math.min(720, Math.floor((now - liveStart) / 60000))) : 0;
       var totalLiveMins = minsToday + liveMins;
       var metaParts = [];
       if (d.activity === "Filling OMR") metaParts.push("📝 Filling OMR");
@@ -13075,7 +13838,10 @@ function setCloudStatus(msg) {
         + '<div class="item-main"><strong>' + esc(name) + (isMe ? " (You)" : "") + (isFr ? ' <span class="tag cyan" style="margin-left:4px;font-size:10px">Friend</span>' : '') + '</strong>'
         + (metaParts.length ? '<small class="muted">' + esc(metaParts.join(" · ")) + '</small>' : '')
         + '</div>'
+        + '<div style="display:flex;align-items:center;gap:6px">'
+        + (isFr && !isMe ? '<button type="button" class="btn btn-small" onclick="closeFocusingNowModal();openFriendChatModal(\'' + esc(d.uid) + '\',\'' + esc(name).replace(/\'/g, "\\\'") + '\')" title="Chat with friend">💬</button>' : '')
         + '<strong style="color:var(--lime);font-family:\'DM Mono\',monospace">' + formatStudyTime(totalLiveMins) + '</strong>'
+        + '</div>'
         + '</div>';
     }
 
@@ -13122,7 +13888,7 @@ function setCloudStatus(msg) {
     const activeCount = _lastGlobalDocs.filter(d => {
       if (!d || !d.running) return false;
       if (typeof d.expiresAt === "number" && d.expiresAt > 0) return d.expiresAt > now;
-      return (Number(d.updatedAt) || 0) > (now - 4 * 3600 * 1000);
+      return (Number(d.updatedAt) || 0) > (now - 8 * 3600 * 1000);
     }).length;
     el.textContent = `${activeCount} focusing now`;
   }
@@ -13155,11 +13921,22 @@ function setCloudStatus(msg) {
     notify("Study Friend added!");
   };
 
-  window.removeStudyFriend = (uid) => {
+  window.removeStudyFriend = (uid, skipConfirm = false) => {
+    const fname = (window._friendNameMap && window._friendNameMap[uid]) || "this Study Friend";
+    if (!skipConfirm && typeof openModal === "function") {
+      openModal({
+        title: "Unfriend Study Friend?",
+        message: `Remove ${fname} from your Study Friends list?`,
+        confirmText: "Unfriend",
+        onConfirm: () => window.removeStudyFriend(uid, true)
+      });
+      return;
+    }
     const d = window.appDataRef();
     d.friends = d.friends.filter(x => x !== uid);
     save(true);
     window.refreshFriendsLeaderboard();
+    notify(`Removed ${fname}.`);
   };
 
   let _incomingRequests = [];
@@ -13653,12 +14430,16 @@ function setCloudStatus(msg) {
     const myP = c && c.scores && c.scores[currentUser.uid];
     const mySt = myP && (myP.status || myP.state);
     const isFocusing = mySt === "focusing";
+    const isFlowArena = Boolean(c && c.type === "focus_arena" && (Number(c.durationMins) || 0) === 0);
+    const lockFlow = isFocusing && isFlowArena;
     openModal({
-      title: isFocusing ? "🏳 Give Up This Duel?" : "🚪 Leave This Challenge?",
-      message: isFocusing
-        ? "This will mark only your entry as given up and stop your duel timer. Other participants can continue."
-        : "Leave this challenge? Other participants will not be affected.",
-      confirmText: isFocusing ? "Give Up" : "Leave",
+      title: lockFlow ? "⏱ Lock In Flowmodoro Score?" : (isFocusing ? "🏳 Give Up This Duel?" : "🚪 Leave This Challenge?"),
+      message: lockFlow
+        ? "Lock in your current Flowmodoro minutes as your official score for this duel and stop your timer?"
+        : (isFocusing
+          ? "This will mark only your entry as given up and stop your duel timer. Other participants can continue."
+          : "Leave this challenge? Other participants will not be affected."),
+      confirmText: lockFlow ? "Lock Score" : (isFocusing ? "Give Up" : "Leave"),
       onConfirm: async () => {
         const ar = window.getActiveArena && window.getActiveArena();
         let survived = 0;
@@ -13673,10 +14454,11 @@ function setCloudStatus(msg) {
           survived = Math.max(0, Math.floor((Date.now() - Number(myP.startedAt)) / 60000));
         }
         try {
-          await window.updateArenaParticipantStatus(cid, {
-            status: "eliminated", state: "eliminated", endedAt: Date.now(), survivedMins: survived, reason: isFocusing ? "Gave up" : "Left challenge"
-          });
-          notify(isFocusing ? `Gave up duel at ${survived}m.` : "Left challenge.");
+          const patch = lockFlow
+            ? { status: "finished", state: "finished", endedAt: Date.now(), survivedMins: survived, reason: "Locked run" }
+            : { status: "eliminated", state: "eliminated", endedAt: Date.now(), survivedMins: survived, reason: isFocusing ? "Gave up" : "Left challenge" };
+          await window.updateArenaParticipantStatus(cid, patch);
+          notify(lockFlow ? `⏱ Locked Flowmodoro score at ${survived}m!` : (isFocusing ? `Gave up duel at ${survived}m.` : "Left challenge."));
           window.refreshChallenges();
         } catch (e) { notify("Could not update challenge."); }
       }
@@ -13704,8 +14486,8 @@ function setCloudStatus(msg) {
       if (window.getActiveArena && window.getActiveArena()) return notify("Finish or forfeit your current Focus Arena duel first.");
       if (typeof timerRunning !== "undefined" && timerRunning) return notify("End your current Study Timer session before starting a Focus Arena duel.");
     }
-    const selUid = (document.getElementById("chalFriendSelect") && document.getElementById("chalFriendSelect").value) || "";
-    const targetUids = selUid ? [selUid] : friends.slice(0, 5);
+    const checkedBoxes = Array.from(document.querySelectorAll('#chalFriendsPicker input[type="checkbox"]:checked')).map(cb => cb.value).filter(Boolean);
+    const targetUids = checkedBoxes.length ? checkedBoxes.slice(0, 10) : friends.slice(0, 5);
     const durMins = Number(document.getElementById("chalDurationSelect") && document.getElementById("chalDurationSelect").value) || 0;
     const strictScreen = Boolean(document.getElementById("chalStrictScreen") && document.getElementById("chalStrictScreen").checked);
     const myName = (appD && appD.settings && appD.settings.name) || currentUser.displayName || "Aspirant";
@@ -13786,12 +14568,15 @@ function setCloudStatus(msg) {
       window.refreshChallenges();
     } catch (e) { notify("Could not accept challenge."); }
   };
+  window.toggleAllChallengeFriends = (checked) => {
+    document.querySelectorAll('#chalFriendsPicker input[type="checkbox"]').forEach(cb => { cb.checked = Boolean(checked); });
+  };
   window.refreshChallenges = async () => {
     const host = document.getElementById("challengesListHost");
-    const sel = document.getElementById("chalFriendSelect");
+    const picker = document.getElementById("chalFriendsPicker");
     const appD = window.appDataRef ? window.appDataRef() : null;
-    if (sel && appD && Array.isArray(appD.friends)) {
-      const cur = sel.value;
+    if (picker && appD && Array.isArray(appD.friends)) {
+      const prevChecked = new Set(Array.from(picker.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value));
       window._friendNameMap = window._friendNameMap || {};
       const missingUids = appD.friends.filter(uid => !window._friendNameMap[uid]);
       if (missingUids.length && navigator.onLine && currentUser) {
@@ -13802,9 +14587,15 @@ function setCloudStatus(msg) {
           } catch (e) {}
         }));
       }
-      sel.innerHTML = `<option value="">All Study Friends (Group Duel)</option>` +
-        appD.friends.map(uid => `<option value="${esc(uid)}">${esc(window._friendNameMap[uid] || ("Friend (" + uid.slice(0, 6) + ")"))}</option>`).join("");
-      sel.value = cur;
+      if (!appD.friends.length) {
+        picker.innerHTML = '<span class="small muted">Add Study Friends first to launch a duel.</span>';
+      } else {
+        picker.innerHTML = appD.friends.map(uid => {
+          const nm = window._friendNameMap[uid] || ("Friend (" + uid.slice(0, 6) + ")");
+          const isChk = prevChecked.size ? prevChecked.has(uid) : true;
+          return `<label class="chal-multi-chip"><input type="checkbox" value="${esc(uid)}" ${isChk ? "checked" : ""}><span>${esc(nm)}</span></label>`;
+        }).join("");
+      }
     }
     if (!host) return;
     if (!navigator.onLine || !currentUser) {
@@ -13863,6 +14654,38 @@ function setCloudStatus(msg) {
       const recBadge = document.getElementById("arenaRecordBadge");
       if (recBadge) recBadge.textContent = `⚔️ Arena Record: ${wins}W · ${losses}L · ${cosurv} Co-Surv`;
 
+      // v2.8 Defeat & Victory status-transition alerts (Spark-plan safe, local snapshot diff)
+      try {
+        const snapKey = "neet_chal_status_snap_v28";
+        const prevSnap = JSON.parse(localStorage.getItem(snapKey) || "{}") || {};
+        const nextSnap = {};
+        list.slice(0, 12).forEach(c => {
+          if (c.type !== "focus_arena" || !c._verdict) return;
+          const prevC = prevSnap[c.id] || {};
+          const curPMap = {};
+          (c._verdict.rows || []).forEach(r => {
+            curPMap[r.uid] = r.status;
+            if (Object.keys(prevSnap).length && r.uid !== currentUser.uid && prevC.p && prevC.p[r.uid] === "focusing" && r.status === "eliminated") {
+              if (typeof window.recordInboxAlert === "function") {
+                window.recordInboxAlert("Focus Arena Update ⚔️", `${r.name} gave up / broke at ${r.mins}m!`, "⚔️");
+              }
+              notify(`⚔️ ${r.name} gave up at ${r.mins}m!`);
+            }
+          });
+          if (Object.keys(prevSnap).length && !prevC.resolved && c._verdict.resolved) {
+            const iWon = (c._verdict.winnerUids || []).includes(currentUser.uid);
+            const msg = iWon
+              ? (c._verdict.verdictType === "cosurv" ? `🤝 Co-Survivors! ${c._verdict.verdictSub}` : `🏆 You won this Focus Arena duel! (${c._verdict.verdictSub})`)
+              : `${c._verdict.verdictTitle} (${c._verdict.verdictSub})`;
+            if (typeof window.recordInboxAlert === "function") window.recordInboxAlert("Focus Arena Result 🏆", msg, "🏆");
+            notify(msg);
+          }
+          nextSnap[c.id] = { resolved: Boolean(c._verdict.resolved), p: curPMap };
+        });
+        localStorage.setItem(snapKey, JSON.stringify(nextSnap));
+      } catch (e) {}
+      if (typeof window.syncArenaParticipantsMiniStrip === "function") window.syncArenaParticipantsMiniStrip();
+
       const renderChalCard = (c) => {
         const v = c._verdict;
         const isArena = c.type === "focus_arena";
@@ -13899,7 +14722,7 @@ function setCloudStatus(msg) {
             <div style="display:flex;gap:6px;flex-wrap:wrap">
               ${isPendingMe ? `<button type="button" class="btn btn-small btn-lime" onclick="joinFriendChallenge('${esc(c.id)}')">${isArena ? "⚔️ Accept & Start Timer" : "Accept Duel"}</button>` : ""}
               ${canDownload ? `<button type="button" class="btn btn-small" onclick="downloadChallengeResultPNG('${esc(c.id)}')">${dlLabel}</button>` : ""}
-              ${(!v.resolved && !["completed","finished","eliminated"].includes(mySt)) ? `<button type="button" class="btn btn-small btn-danger" onclick="endOrLeaveChallenge('${esc(c.id)}')" title="${mySt === "focusing" ? "Give up this duel" : "Leave this challenge"}">${mySt === "focusing" ? "🏳 Give Up" : "🚪 Leave"}</button>` : ""}
+              ${(!v.resolved && !["completed","finished","eliminated"].includes(mySt)) ? `<button type="button" class="btn btn-small ${(mySt === "focusing" && isArena && targetMins === 0) ? "btn-primary" : "btn-danger"}" onclick="endOrLeaveChallenge('${esc(c.id)}')" title="${mySt === "focusing" ? (isArena && targetMins === 0 ? "Lock in your Flowmodoro score" : "Give up this duel") : "Leave this challenge"}">${mySt === "focusing" ? (isArena && targetMins === 0 ? "⏱ Lock Score" : "🏳 Give Up") : "🚪 Leave"}</button>` : ""}
             </div>
           </div>
           <div class="chal-verdict-bar" style="border:1px solid ${v.color};background:rgba(255,255,255,.03);color:${v.color}">
@@ -13992,6 +14815,9 @@ function setCloudStatus(msg) {
             if (currentUser && navigator.onLine && !document.hidden) {
               window._lastChatPollAt = Date.now();
               window.checkUnreadFriendChats();
+              if (window.getActiveArena && window.getActiveArena() && typeof window.refreshChallenges === "function") {
+                window.refreshChallenges();
+              }
             }
           }, 180000);
           document.addEventListener("visibilitychange", () => {
@@ -14038,9 +14864,9 @@ function setCloudStatus(msg) {
       <button type="button" class="modal-close-x" onclick="closeInboxModal()" aria-label="Close">✕</button>
     </div>
     <div class="comm-tabs-bar" style="margin:10px 0">
-      <button type="button" class="comm-tab-btn active" data-inboxtab="alerts" onclick="switchInboxTab('alerts')">🔔 Alerts</button>
-      <button type="button" class="comm-tab-btn" data-inboxtab="requests" onclick="switchInboxTab('requests')">🤝 Requests</button>
-      <button type="button" class="comm-tab-btn" data-inboxtab="challenges" onclick="switchInboxTab('challenges')">⚔️ Challenges</button>
+      <button type="button" class="comm-tab-btn active" data-inboxtab="alerts" onclick="switchInboxTab('alerts')">🔔 Alerts<span class="inbox-tab-dot" id="inboxAlertDot"></span></button>
+      <button type="button" class="comm-tab-btn" data-inboxtab="requests" onclick="switchInboxTab('requests')">🤝 Requests<span class="inbox-tab-dot" id="inboxReqDot"></span></button>
+      <button type="button" class="comm-tab-btn" data-inboxtab="challenges" onclick="switchInboxTab('challenges')">⚔️ Challenges<span class="inbox-tab-dot" id="inboxChalDot"></span></button>
     </div>
     <div id="inboxTab-alerts" class="comm-panel active">
       <div style="display:flex;justify-content:flex-end;margin-bottom:8px">
@@ -14224,14 +15050,23 @@ function setCloudStatus(msg) {
     <div class="panel-head" style="margin-bottom:10px">
       <div>
         <div class="eyebrow">RELEASE NOTES</div>
-        <h2 id="changelogModalTitle" style="margin:4px 0 0;font-size:20px">What's New in v2.7.2</h2>
+        <h2 id="changelogModalTitle" style="margin:4px 0 0;font-size:20px">What's New in v2.8</h2>
       </div>
       <button type="button" class="icon-btn" onclick="closeChangelogModal()" aria-label="Close">✕</button>
     </div>
     <div id="changelogModalBody" style="max-height:60vh;overflow-y:auto;line-height:1.55;font-size:13.5px">
       <div id="liveGitHubReleaseBox" style="display:none;margin-bottom:12px;padding:10px 12px;border-radius:12px;background:rgba(196,243,107,.12);border:1px solid var(--lime)"></div>
       <div style="margin-bottom:12px;padding:10px 12px;border-radius:12px;background:rgba(196,243,107,.08);border:1px solid var(--line)">
-        <strong style="color:var(--lime);display:block;margin-bottom:6px">✨ New in Version 2.7.2</strong>
+        <strong style="color:var(--lime);display:block;margin-bottom:6px">✨ New in Version 2.8</strong>
+        <ul style="margin:0;padding-left:18px;display:grid;gap:6px">
+          <li><strong>AI Command Centre (₹0 Gemini Free Tier):</strong> On-demand cached AI Mock Summaries, checkable 7-day AI Improvement Plans, and <em>Ask Your Mock Data</em> chat via your own free Cloudflare Worker or local Gemini key (zero private data sent).</li>
+          <li><strong>Upgraded Statistical Mock Predictor, Subject Tags &amp; Rank Tracker:</strong> Strict full-mock vs. subject-test baseline (<code>Phy×180 + Chem×180 + Bio×360</code>), EMA weighted trend, Attempt × Accuracy breakdown, confidence range (min 3 full mocks), Mistake What-If levers, optional Class/Batch Rank + Total Students percentile, Subject labels across Mock Analysis &amp; Reports, and native Android PNG Mock Report export.</li>
+          <li><strong>Focus Arena &amp; Study Timer Upgrades:</strong> Multi-friend challenge selector, live duel participants strip &amp; direct 💬 Chat shortcuts right inside Study Timer / Focusing Now, defeat &amp; victory alerts, 8-hour auto-renewing Flowmodoro live presence, tiny current clock in Focus &amp; Fullscreen modes, collapsible Parked Thoughts dropdown, and Android-only <strong>🔒 Pin Screen</strong> lock.</li>
+          <li><strong>Reliability &amp; Quality-of-Life Fixes:</strong> Sessions crossing Day Reset log under their start day, Yesterday's Parent Report toggle, <code>&gt;100%</code> Daily Target bonus display, red unread dots on Inbox Requests &amp; Challenges pills, notification tap deep-linking, confirmation popups for Timer Reset &amp; Unfriend, iPad Ambient Music resume fix, cancelled revision reminder fix, and clickable past Close My Day notes.</li>
+        </ul>
+      </div>
+      <div style="margin-bottom:12px;padding:10px 12px;border-radius:12px;background:rgba(97,217,245,.08);border:1px solid var(--line)">
+        <strong style="color:var(--cyan);display:block;margin-bottom:6px">Version 2.7.2</strong>
         <ul style="margin:0;padding-left:18px;display:grid;gap:6px">
           <li><strong>Real Timer-Enforced Focus Arena:</strong> Duels now start and lock your Study Timer automatically, ask for your Subject &amp; Topic before starting, show a Rules confirmation popup (with a <em>Don't show again</em> option), use clean Leave / Give Up controls instead of ending duels for everyone, and export downloadable PNG Result Scorecards.</li>
           <li><strong>Mid-Session Subject &amp; Topic Switching:</strong> Switch Subject or Topic anytime while your timer is running without stopping — Study History automatically splits and logs each subject's exact minutes separately.</li>
@@ -14330,7 +15165,7 @@ window.closeChangelogModal = () => {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") window.closeChangelogModal();
 });
-const APP_VERSION = "2.7.2";
+const APP_VERSION = "2.8";
 const APP_GITHUB_REPO = "Pokemasterim/neet-command-centre-2027";
 function parseVerParts(v) {
   return String(v || "").replace(/^v/i, "").split(".").map(n => parseInt(n, 10) || 0);
