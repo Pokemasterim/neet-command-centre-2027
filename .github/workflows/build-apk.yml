@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: 'Release version tag (e.g. v2.7.1)'
+        description: 'Release version tag (e.g. v2.8)'
         required: true
-        default: 'v2.7.1'
+        default: 'v2.8'
 
 permissions:
   contents: write
@@ -37,7 +37,7 @@ jobs:
         run: |
           TAG="${{ github.event.inputs.release_tag }}"
           if [ -z "$TAG" ]; then
-            TAG="v2.7.1"
+            TAG="v2.8"
           fi
           VER_NAME="${TAG#v}"
           echo "value=$TAG" >> $GITHUB_OUTPUT
@@ -108,6 +108,44 @@ jobs:
           bf.write_text(txt, encoding="utf-8")
           print(f"Configured explicit fixed signingConfig + versionCode={vcode}, versionName={vname}")
           '
+
+
+      - name: Inject Android Native Screen Pinning Bridge into MainActivity
+        run: |
+          python3 - << 'PYEOF'
+          import pathlib
+          for ma in pathlib.Path('android/app/src/main/java').rglob('MainActivity.java'):
+              txt = ma.read_text(encoding='utf-8')
+              if 'AndroidPinBridge' in txt:
+                  continue
+              imports = 'import android.os.Bundle;\nimport android.webkit.JavascriptInterface;\n'
+              txt = txt.replace('import com.getcapacitor.BridgeActivity;', imports + 'import com.getcapacitor.BridgeActivity;', 1)
+              bridge_code = (
+                  '\n    public class PinBridge {\n'
+                  '        @JavascriptInterface\n'
+                  '        public void startAppPinning() {\n'
+                  '            runOnUiThread(() -> { try { startLockTask(); } catch (Exception ignored) {} });\n'
+                  '        }\n'
+                  '        @JavascriptInterface\n'
+                  '        public void stopAppPinning() {\n'
+                  '            runOnUiThread(() -> { try { stopLockTask(); } catch (Exception ignored) {} });\n'
+                  '        }\n'
+                  '    }\n'
+                  '    @Override\n'
+                  '    public void onCreate(Bundle savedInstanceState) {\n'
+                  '        super.onCreate(savedInstanceState);\n'
+                  '        try {\n'
+                  '            if (this.bridge != null && this.bridge.getWebView() != null) {\n'
+                  '                this.bridge.getWebView().addJavascriptInterface(new PinBridge(), "AndroidPinBridge");\n'
+                  '            }\n'
+                  '        } catch (Exception ignored) {}\n'
+                  '    }\n'
+              )
+              idx = txt.rfind('}')
+              txt = txt[:idx] + bridge_code + '}'
+              ma.write_text(txt, encoding='utf-8')
+              print('Injected AndroidPinBridge into', ma)
+          PYEOF
 
       - name: Add Android Notification & Exact Alarm permissions
         run: |
