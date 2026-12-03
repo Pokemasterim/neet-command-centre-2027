@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("neet-command-theme")||"dark";}catch(e){document.documentElement.dataset.theme="dark";}</script>
-<title>NEET COMMAND CENTRE 2027 — v2.8</title>
+<title>NEET COMMAND CENTRE 2027 — v2.8.1</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <style>
 
@@ -1814,6 +1814,8 @@ td { padding: 11px 10px; border-bottom: 1px solid var(--line); }
   padding: 6px 10px;
   border-radius: 9px;
   border: 1px solid var(--border);
+  background: var(--panel-2, rgba(255, 255, 255, .04));
+  color: var(--text);
   font-size: 12px;
   cursor: pointer;
 }
@@ -2461,7 +2463,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
       <div class="brand-mark">720</div>
       <div>
         <div class="brand-name">COMMAND CENTRE</div>
-        <div class="brand-sub">NEET 2027 / v2.8</div>
+        <div class="brand-sub">NEET 2027 / v2.8.1</div>
       </div>
       <button class="icon-btn sidebar-close-btn" id="closeSidebarBtn" type="button" aria-label="Close menu">✕</button>
     </div>
@@ -2504,6 +2506,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
         </div>
       </div>
       <div class="top-right">
+        <button type="button" class="net-pill" id="topbarLivePill" style="display:none;cursor:pointer;border-color:var(--cyan);color:var(--cyan);background:rgba(97,217,245,.12)" onclick="navigate('study')" title="Jump to active Timer / Break">⏱ --:--</button>
         <span class="net-pill online" id="netStatusBadge" title="Connection status">● Online</span>
         <button class="icon-btn inbox-btn" id="openInboxBtn" type="button" onclick="openInboxModal()" title="Inbox: Alerts, Friend Requests & Challenges">
           🔔 <span class="inbox-badge" id="inboxUnreadBadge">0</span>
@@ -2736,6 +2739,10 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
           <div style="min-width:0">
             <div class="eyebrow">DAILY ACCOUNTABILITY</div>
             <strong style="font-size:13.5px;display:block;margin-top:3px">Wrap up your missions & share progress</strong>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px;margin-top:10px">
+              <div id="dailyMcqCounterCard_missions" style="padding:10px 12px;border-radius:12px;background:rgba(97,217,245,.07);border:1px solid rgba(97,217,245,.25)"></div>
+              <div id="upcomingTestCard_missions" style="padding:10px 12px;border-radius:12px;background:rgba(196,243,107,.07);border:1px solid rgba(196,243,107,.25)"></div>
+            </div>
           </div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -2762,7 +2769,6 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
                 <span class="dot"></span>
                 <span id="virtualLibraryCounter">0 focusing now</span>
               </button>
-              <span class="tag" id="studyTimerClockPill" style="font-family:'DM Mono',monospace;font-size:11px;opacity:.85" title="Current Time">--:--</span>
               <button type="button" class="btn btn-small" id="studyConstantsBtn" onclick="openConstantsDrawer()" title="Offline NEET Constants & Logs (locked during Exam Sim / Arena)">ƒx Constants</button>
               <button type="button" class="btn btn-small" onclick="openQuickFriendsChatPicker()" title="Quick Friends Chat">💬 Chat</button>
               <button type="button" class="btn btn-small android-pin-only" id="studyPinBtn" style="display:none;border-color:var(--orange);color:var(--orange)" onclick="toggleAndroidScreenPin()" title="Pin NCC screen during study">🔒 Pin Screen</button>
@@ -2800,6 +2806,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
             </div>
             <div class="arena-mini-standings" id="arenaLiveParticipantsStrip" style="display:none"></div>
           </div>
+          <div style="text-align:center;margin-top:6px"><span class="tag" id="studyTimerClockPill" style="font-family:'DM Mono',monospace;font-size:11.5px;opacity:.88;letter-spacing:.04em" title="Current Time">--:--</span></div>
           <div class="timer-display" id="timerDisplay">50:00</div>
           <div class="ends-at-pill" id="timerEndsAtLabel"></div>
           <div id="timerExtendRow" style="display:flex;justify-content:center;gap:6px;margin-bottom:8px;flex-wrap:wrap">
@@ -2810,6 +2817,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
             <button type="button" class="btn btn-small btn-primary sess-cat-btn" data-cat="Self-Study" onclick="setSessionCategory('Self-Study')">📖 Self-Study</button>
             <button type="button" class="btn btn-small sess-cat-btn" data-cat="MCQ Practice" onclick="setSessionCategory('MCQ Practice')">🎯 MCQ Practice</button>
             <button type="button" class="btn btn-small sess-cat-btn" data-cat="Lecture" onclick="setSessionCategory('Lecture')">🎧 Lecture / Class</button>
+            <button type="button" class="btn btn-small sess-cat-btn" data-cat="Test" onclick="setSessionCategory('Test')">📝 Test</button>
           </div>
           <label style="display:flex;justify-content:center;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);margin-bottom:8px;cursor:pointer">
             <input type="checkbox" id="excludeLecturesChk" onchange="toggleExcludeLecturesFromTarget(this.checked)">
@@ -2846,7 +2854,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
             </div>
             <div>
               <label class="field-label" for="timerSubject">SUBJECT</label>
-              <select class="field" id="timerSubject"><option>Biology</option><option>Physics</option><option>Chemistry</option><option>Revision</option></select>
+              <select class="field" id="timerSubject"><option>Biology</option><option>Physics</option><option>Chemistry</option><option>Revision</option><option>General</option></select>
             </div>
           </div>
           <label class="field-label" for="timerTopic">WHAT ARE YOU STUDYING?</label>
@@ -2975,6 +2983,10 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
             <select class="field" id="manualSubject"><option>Biology</option><option>Physics</option><option>Chemistry</option><option>Revision</option><option>General</option></select>
           </div>
           <div>
+            <label class="field-label" for="manualCategory">CATEGORY</label>
+            <select class="field" id="manualCategory"><option value="Self-Study">📖 Self-Study</option><option value="MCQ Practice">🎯 MCQ Practice</option><option value="Lecture">🎧 Lecture / Class</option><option value="Test">📝 Test</option></select>
+          </div>
+          <div>
             <label class="field-label" for="manualTopic">TOPIC / CHAPTER</label>
             <input class="field" id="manualTopic" list="chapterSuggestions" placeholder="e.g. Organic Chemistry">
           </div>
@@ -3022,6 +3034,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
           <div><label class="field-label">VIEW</label><select class="field" id="historyMode" onchange="renderStudyHistory()"><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option><option value="all">All records</option></select></div>
           <div><label class="field-label">DATE</label><input class="field" type="date" id="historyDate" onchange="renderStudyHistory()"></div>
           <div><label class="field-label">SUBJECT</label><select class="field" id="historySubject" onchange="renderStudyHistory()"><option value="All">All subjects</option><option>Biology</option><option>Physics</option><option>Chemistry</option><option>Revision</option><option>General</option></select></div>
+          <div><label class="field-label">CATEGORY</label><select class="field" id="historyCategory" onchange="renderStudyHistory()"><option value="All">All categories</option><option value="Self-Study">Self-Study</option><option value="MCQ Practice">MCQ Practice</option><option value="Lecture">Lecture / Class</option><option value="Test">Test</option></select></div>
           <div><label class="field-label">SEARCH</label><input class="field" id="historySearch" placeholder="Search topic..." oninput="debouncedHistorySearch()"></div>
         </div>
       </div>
@@ -3099,6 +3112,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
             <input class="field" id="chapterSearch" style="width:160px" placeholder="Search..." oninput="debouncedChapterSearch()">
           </div>
         </div>
+        <div id="chapterDailyMcqMirror" style="margin-bottom:10px;padding:10px 12px;border-radius:12px;background:rgba(97,217,245,.07);border:1px solid rgba(97,217,245,.25)"></div>
         <div id="chapterList"></div>
       </div>
     </section>
@@ -3196,6 +3210,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
 
       <!-- PANE 1: PERFORMANCE OVERVIEW -->
       <div class="mi-pane active" id="miPane-overview">
+        <div id="mocksUpcomingTestMirror" style="margin-bottom:10px;padding:10px 12px;border-radius:12px;background:rgba(196,243,107,.07);border:1px solid rgba(196,243,107,.25)"></div>
         <div class="mi-filter-bar">
           <div class="mi-chip-group" id="miRangeChips">
             <button type="button" class="btn btn-small btn-primary" data-mirange="all" onclick="setMockRangeFilter('all')">All Time</button>
@@ -3318,7 +3333,8 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
           </div>
           <div class="form-row">
             <div><label class="field-label">CLASS / BATCH RANK (OPTIONAL)</label><input class="field" type="number" id="mockClassRank" min="1" placeholder="e.g. 4"></div>
-            <div><label class="field-label">TOTAL STUDENTS IN BATCH (OPTIONAL)</label><input class="field" type="number" id="mockTotalStudents" min="1" placeholder="e.g. 120"></div>
+            <div><label class="field-label">TOTAL STUDENTS (OPTIONAL)</label><input class="field" type="number" id="mockTotalStudents" min="1" placeholder="e.g. 120"></div>
+            <div><label class="field-label">HIGHEST MARKS IN BATCH (OPT.)</label><input class="field" type="number" id="mockBatchHighest" min="0" max="720" placeholder="e.g. 685"></div>
           </div>
 
           <div id="fullMockFields">
@@ -4082,7 +4098,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
               <div style="margin-top:12px">
                 <div class="section-title">System Information</div>
           <div class="metric-line"><span>Application</span><strong>NEET COMMAND CENTRE 2027</strong></div>
-          <div class="metric-line"><span>Version</span><strong style="display:inline-flex;align-items:center;gap:8px">Version 2.8 <button type="button" class="btn btn-small" onclick="openChangelogModal()">Changelog</button> <button type="button" class="btn btn-small" onclick="checkAppUpdate(true)">↻ Check Update</button></strong></div>
+          <div class="metric-line"><span>Version</span><strong style="display:inline-flex;align-items:center;gap:8px">Version 2.8.1 <button type="button" class="btn btn-small" onclick="openChangelogModal()">Changelog</button> <button type="button" class="btn btn-small" onclick="checkAppUpdate(true)">↻ Check Update</button></strong></div>
           <div class="metric-line"><span>Active Profile</span><strong id="settingsProfilePreview">Dr. Xyz</strong></div>
               </div>
             </div>
@@ -4091,7 +4107,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
       </div>
     </section>
 
-    <p class="footer-note">NEET COMMAND CENTRE 2027 · Version 2.8 · Built for personal study tracking. <a href="javascript:void(0)" onclick="openPrivacyPolicyModal()" style="color:var(--cyan);margin-left:6px">Privacy &amp; Safety</a> Not affiliated with NTA.</p>
+    <p class="footer-note">NEET COMMAND CENTRE 2027 · Version 2.8.1 · Built for personal study tracking. <a href="javascript:void(0)" onclick="openPrivacyPolicyModal()" style="color:var(--cyan);margin-left:6px">Privacy &amp; Safety</a> Not affiliated with NTA.</p>
   </main>
 </div>
 
@@ -4252,7 +4268,6 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
 
 <!-- Focus Mode Overlay -->
 <div class="focus-overlay" id="focusOverlay" role="dialog" aria-modal="true">
-  <div class="tiny-corner-clock" id="focusClockTiny"></div>
   <div class="focus-shell">
     <div id="focusMainView">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
@@ -4273,7 +4288,9 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
         <button type="button" class="btn btn-small btn-danger" onclick="forfeitActiveArena('Forfeited duel')">🏳️ Forfeit</button>
         <div class="arena-mini-standings" id="focusArenaParticipantsStrip" style="display:none"></div>
       </div>
+      <div id="focusClockTiny" style="font:600 12px 'DM Mono',monospace;color:var(--muted);letter-spacing:.05em;margin:10px 0 -4px;text-align:center;opacity:.88">--:--</div>
       <div class="focus-time" id="focusDisplay">50:00</div>
+      <div class="ends-at-pill" id="focusEndsAtLabel" style="margin-top:-4px;margin-bottom:6px"></div>
       <div class="progress-track"><div class="progress-fill" id="focusProgress" style="width:0%"></div></div>
       <div class="timer-controls" style="margin-top:20px">
         <button type="button" class="btn btn-primary" onclick="startTimer()">Start / Resume</button>
@@ -4318,9 +4335,9 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
 </div>
 
 <!-- Pure Fullscreen Timer Overlay (Nothing except Timer + Close) -->
-<div class="pure-fs-overlay" id="pureFullscreenTimer" role="dialog" aria-modal="true" aria-label="Fullscreen Timer">
-  <div class="tiny-corner-clock" id="pureFsClockTiny"></div>
+<div class="pure-fs-overlay" id="pureFullscreenTimer" role="dialog" aria-modal="true" aria-label="Fullscreen Timer" style="flex-direction:column;gap:8px">
   <button type="button" class="pure-fs-close" onclick="closePureFullscreenTimer()" aria-label="Close Fullscreen">✕</button>
+  <div id="pureFsClockTiny" style="font:600 14px 'DM Mono',monospace;color:rgba(255,255,255,.68);letter-spacing:.06em">--:--</div>
   <div class="pure-fs-time" id="pureFsTimerDisplay">50:00</div>
 </div>
 
@@ -4373,6 +4390,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
     <div class="form-row" style="margin-top:8px">
       <div><label class="field-label">TEST NAME</label><input class="field" id="upTestNameInput" placeholder="e.g. Allen Minor Test 06"></div>
       <div><label class="field-label">TEST DATE</label><input class="field" type="date" id="upTestDateInput"></div>
+      <div><label class="field-label">TEST TIME (OPT.)</label><input class="field" type="time" id="upTestTimeInput"></div>
     </div>
     <label class="field-label" style="margin-top:10px">SELECT SYLLABUS CHAPTERS (AUTO-TRACKS COMPLETION)</label>
     <input class="field" id="upTestChSearch" placeholder="Filter chapters..." oninput="renderUpcomingTestChapterPicker(this.value)" style="margin-bottom:6px">
@@ -4645,8 +4663,10 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
       <div><label class="field-label" for="editSessionDate">DATE</label><input class="field" type="date" id="editSessionDate"></div>
       <div><label class="field-label" for="editSessionMinutes">DURATION (MIN)</label><input class="field" type="number" id="editSessionMinutes" min="1" max="960"></div>
     </div>
-    <label class="field-label" for="editSessionSubject">SUBJECT</label>
-    <select class="field" id="editSessionSubject"><option>Biology</option><option>Physics</option><option>Chemistry</option><option>Revision</option><option>General</option></select>
+    <div class="form-row">
+      <div><label class="field-label" for="editSessionSubject">SUBJECT</label><select class="field" id="editSessionSubject"><option>Biology</option><option>Physics</option><option>Chemistry</option><option>Revision</option><option>General</option></select></div>
+      <div><label class="field-label" for="editSessionCategory">CATEGORY</label><select class="field" id="editSessionCategory"><option value="Self-Study">📖 Self-Study</option><option value="MCQ Practice">🎯 MCQ Practice</option><option value="Lecture">🎧 Lecture / Class</option><option value="Test">📝 Test</option></select></div>
+    </div>
     <label class="field-label" for="editSessionTopic">TOPIC / CHAPTER</label>
     <input class="field" id="editSessionTopic" list="chapterSuggestions">
     <label class="field-label" for="editSessionNotes">SESSION NOTES (OPTIONAL)</label>
@@ -4776,6 +4796,16 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
     <div class="form-row">
       <div><label class="field-label">ATTEMPTED Qs</label><input class="field" type="number" id="editMockAttempted" min="0" max="200" oninput="updateEditMockPreview()"></div>
       <div><label class="field-label">CORRECT Qs</label><input class="field" type="number" id="editMockCorrect" min="0" max="200" oninput="updateEditMockPreview()"></div>
+      <div><label class="field-label">TIME (MIN)</label><input class="field" type="number" id="editMockTime" min="0" max="360" placeholder="e.g. 180"></div>
+    </div>
+    <div class="form-row">
+      <div><label class="field-label">CLASS / BATCH RANK</label><input class="field" type="number" id="editMockRank" min="1" placeholder="e.g. 4"></div>
+      <div><label class="field-label">TOTAL STUDENTS</label><input class="field" type="number" id="editMockTotalStudents" min="1" placeholder="e.g. 120"></div>
+      <div><label class="field-label">BATCH HIGHEST</label><input class="field" type="number" id="editMockBatchHighest" min="0" max="720" placeholder="e.g. 685"></div>
+    </div>
+    <div class="form-row">
+      <div><label class="field-label">PROVIDER / COACHING</label><input class="field" id="editMockProvider" placeholder="e.g. Allen, Aakash, PW"></div>
+      <div><label class="field-label">DIFFICULTY</label><select class="field" id="editMockDifficulty"><option value="Moderate">Moderate</option><option value="Easy">Easy</option><option value="Hard">Hard</option></select></div>
     </div>
     <label class="field-label">CHAPTERS / TOPICS</label>
     <div class="syllabus-row">
@@ -5252,10 +5282,18 @@ window.mergeAppData = (localRaw, cloudRaw) => {
   const primary = localNewer ? loc : cld;
   const secondary = localNewer ? cld : loc;
 
-  const mergeById = (a = [], b = []) => {
+  const delPrimary = (primary.deletedIds && typeof primary.deletedIds === "object") ? primary.deletedIds : {};
+  const delSecondary = (secondary.deletedIds && typeof secondary.deletedIds === "object") ? secondary.deletedIds : {};
+  const mergedDeleted = {
+    sessions: Array.from(new Set([...(delSecondary.sessions || []), ...(delPrimary.sessions || [])])).slice(-300),
+    mocks: Array.from(new Set([...(delSecondary.mocks || []), ...(delPrimary.mocks || [])])).slice(-200),
+    chapters: Array.from(new Set([...(delSecondary.chapters || []), ...(delPrimary.chapters || [])])).slice(-200)
+  };
+  const mergeById = (a = [], b = [], delList = []) => {
+    const delSet = new Set((delList || []).map(String));
     const map = new Map();
-    b.forEach(item => { if (item && item.id != null) map.set(String(item.id), item); });
-    a.forEach(item => { if (item && item.id != null) map.set(String(item.id), item); });
+    b.forEach(item => { if (item && item.id != null && !delSet.has(String(item.id))) map.set(String(item.id), item); });
+    a.forEach(item => { if (item && item.id != null && !delSet.has(String(item.id))) map.set(String(item.id), item); });
     return Array.from(map.values());
   };
 
@@ -5285,6 +5323,7 @@ window.mergeAppData = (localRaw, cloudRaw) => {
       revisionCount: Math.max(Number(prev.revisionCount) || 0, Number(c.revisionCount) || 0),
       solvedCount: Math.max(Number(prev.solvedCount) || 0, Number(c.solvedCount) || 0),
       lastRevised: (c.lastRevised || "") >= (prev.lastRevised || "") ? (c.lastRevised || prev.lastRevised) : prev.lastRevised,
+      practiceLogs: mergeById(c.practiceLogs || [], prev.practiceLogs || []),
       notes: c.notes || prev.notes || "",
       revisionHistory: revHist
     });
@@ -5316,7 +5355,9 @@ window.mergeAppData = (localRaw, cloudRaw) => {
     settings: mergedSettings,
     chatSeen: mergedChatSeen,
     missions: mergedMissions,
-    sessions: mergeById(primary.sessions, secondary.sessions),
+    sessions: mergeById(primary.sessions, secondary.sessions, mergedDeleted.sessions),
+    deletedIds: mergedDeleted,
+    dailyMcqs: (() => { const m = Object.assign({}, secondary.dailyMcqs || {}); Object.entries(primary.dailyMcqs || {}).forEach(([k, v]) => { m[k] = Math.max(Number(m[k]) || 0, Number(v) || 0); }); return m; })(),
     breaks: mergeById(primary.breaks, secondary.breaks),
     mocks: mergeById(primary.mocks, secondary.mocks),
     revisions: mergeById(primary.revisions, secondary.revisions),
@@ -5565,7 +5606,19 @@ async function initCapacitorNotifications() {
     return false;
   }
 }
-async function capScheduleNotification({ id, title, body, at, on, repeats = false }) {
+function inferNotificationTarget(title = "", body = "") {
+  const txt = `${title} ${body}`.toLowerCase();
+  if (txt.includes("weekly audit") || txt.includes("weekly parent")) return "weekly_report";
+  if (txt.includes("parent report") || txt.includes("close your day")) return "parent_report";
+  if (txt.includes("revision") || txt.includes("morning brief")) return "revision";
+  if (txt.includes("mock") || txt.includes("omr")) return "mocks";
+  if (txt.includes("arena") || txt.includes("strict mode") || txt.includes("eliminated") || txt.includes("challenge")) return "leaderboard";
+  if (txt.includes("milestone") || txt.includes("days to neet") || txt.includes("target achieved")) return "dashboard";
+  if (txt.includes("essential alerts")) return "settings";
+  if (txt.includes("session") || txt.includes("break") || txt.includes("flow") || txt.includes("exam bell") || txt.includes("bio-clock") || txt.includes("5:00 pm") || txt.includes("almost there") || txt.includes("streak rescue")) return "study";
+  return "dashboard";
+}
+async function capScheduleNotification({ id, title, body, at, on, repeats = false, targetPage = "" }) {
   const ln = getCapLocalNotif();
   if (!ln) return;
   try {
@@ -5573,6 +5626,7 @@ async function capScheduleNotification({ id, title, body, at, on, repeats = fals
     const schedule = { allowWhileIdle: true };
     if (at) schedule.at = at;
     if (on) { schedule.on = on; schedule.repeats = repeats; }
+    const resolvedTarget = targetPage || inferNotificationTarget(title, body);
     await ln.schedule({
       notifications: [{
         id: Number(id),
@@ -5581,7 +5635,7 @@ async function capScheduleNotification({ id, title, body, at, on, repeats = fals
         largeBody: body,
         summaryText: "NEET Command Centre 2027",
         channelId: "neet_alerts",
-        extra: { title, body },
+        extra: { title, body, targetPage: resolvedTarget },
         schedule
       }]
     });
@@ -5612,14 +5666,16 @@ async function syncCapacitorDailyAlarms() {
 
   const toSchedule = [];
   const targetMins = Math.max(15, Number(data.settings.dailyTargetMinutes) || 360);
-  const loggedToday = typeof minsToday === "function" ? minsToday() : 0;
+  const loggedToday = typeof window.getTargetEligibleMinutesToday === "function" ? window.getTargetEligibleMinutesToday().baseMins : (typeof minsToday === "function" ? minsToday() : 0);
   const pctToday = Math.round((loggedToday / targetMins) * 100);
   const now = new Date();
 
   const targetForId = (id) => {
     if (id === CAP_NOTIF_IDS.NIGHT_REPORT) return "parent_report";
+    if (id === CAP_NOTIF_IDS.WEEKLY_AUDIT) return "weekly_report";
     if (id === CAP_NOTIF_IDS.MORNING_BRIEF) return "revision";
     if (id === CAP_NOTIF_IDS.MOCK_CADENCE) return "mocks";
+    if (id === CAP_NOTIF_IDS.MILESTONE) return "dashboard";
     return "study";
   };
   const pushAtTodayOrTomorrow = (id, title, body, hour, minute, repeats = true) => {
@@ -5758,15 +5814,21 @@ async function syncCapacitorDailyAlarms() {
     }
   }
 
+  toSchedule.forEach(item => {
+    if (!item.extra || !item.extra.targetPage) {
+      item.extra = Object.assign({}, item.extra || {}, { targetPage: targetForId(item.id) });
+    }
+  });
   try {
     if (toSchedule.length) await ln.schedule({ notifications: toSchedule });
   } catch (e) {}
 }
 
-function dispatchSystemNotification(title, message) {
+function dispatchSystemNotification(title, message, targetPage = "") {
+  const resolvedTarget = targetPage || inferNotificationTarget(title, message);
   const capLn = getCapLocalNotif();
   if (capLn) {
-    capScheduleNotification({ id: Math.floor(2000 + (Date.now() % 80000)), title, body: message, at: new Date(Date.now() + 250) });
+    capScheduleNotification({ id: Math.floor(2000 + (Date.now() % 80000)), title, body: message, at: new Date(Date.now() + 250), targetPage: resolvedTarget });
     return;
   }
   try {
@@ -5787,7 +5849,8 @@ function dispatchSystemNotification(title, message) {
     tag: "neet-cmd-alert-" + Date.now(),
     renotify: true,
     requireInteraction: true,
-    silent: false
+    silent: false,
+    data: { targetPage: resolvedTarget }
   };
   try {
     if ("serviceWorker" in navigator && navigator.serviceWorker.controller) {
@@ -5795,19 +5858,23 @@ function dispatchSystemNotification(title, message) {
         if (reg && typeof reg.showNotification === "function") {
           return reg.showNotification(title, opts);
         }
-        new Notification(title, opts);
+        const n = new Notification(title, opts);
+        n.onclick = () => { try { window.focus(); n.close(); if (typeof window.handleDeepLinkTarget === "function") window.handleDeepLinkTarget(resolvedTarget); } catch (e) {} };
       }).catch(() => {
-        try { new Notification(title, opts); } catch (e) {}
+        try {
+          const n = new Notification(title, opts);
+          n.onclick = () => { try { window.focus(); n.close(); if (typeof window.handleDeepLinkTarget === "function") window.handleDeepLinkTarget(resolvedTarget); } catch (e) {} };
+        } catch (e) {}
       });
       return;
     }
   } catch (e) {}
   try {
     const n = new Notification(title, opts);
-    n.onclick = () => { try { window.focus(); n.close(); } catch (e) {} };
+    n.onclick = () => { try { window.focus(); n.close(); if (typeof window.handleDeepLinkTarget === "function") window.handleDeepLinkTarget(resolvedTarget); } catch (e) {} };
   } catch (e) {}
 }
-function triggerAppAlert(title, message, icon = "🔔") {
+function triggerAppAlert(title, message, icon = "🔔", targetPage = "") {
   playAlertChime();
   try { if (navigator.vibrate) navigator.vibrate([200, 90, 200, 90, 200]); } catch (e) {}
   const b = document.getElementById("alertBanner");
@@ -5820,7 +5887,7 @@ function triggerAppAlert(title, message, icon = "🔔") {
     triggerAppAlert._t = setTimeout(() => b.classList.remove("show"), 7500);
   }
   if (typeof window.recordInboxAlert === "function") window.recordInboxAlert(title, message, icon);
-  dispatchSystemNotification(title, message);
+  dispatchSystemNotification(title, message, targetPage);
 }
 window.requestAlertPermission = (showToast = true) => {
   const statusEl = document.getElementById("alertPermStatus");
@@ -6469,7 +6536,13 @@ window.validateIncomingLbMinutes = (val, maxCap) => {
 };
 
 function currentStreak() {
-  const days = new Set(data.sessions.map(s => s.date));
+  const td = today();
+  const byDay = {};
+  (data.sessions || []).forEach(s => {
+    if (!s || !s.date || s.date > td) return;
+    byDay[s.date] = (byDay[s.date] || 0) + (Number(s.minutes) || 0);
+  });
+  const days = new Set(Object.keys(byDay).filter(k => byDay[k] >= 15));
   let d = studyNow(), streak = 0;
   if (!days.has(dateKey(d))) d.setDate(d.getDate() - 1);
   while (days.has(dateKey(d))) { streak++; d.setDate(d.getDate() - 1); }
@@ -7183,7 +7256,7 @@ function completeSession(minutes, sourceOverride) {
     const rawParts = segs.map((s, idx) => {
       const st = Number(s.startElapsedSec) || 0;
       const en = (idx === segs.length - 1 || s.endElapsedSec == null) ? totalElapsedSec : Number(s.endElapsedSec);
-      return { subject: s.subject || "Biology", topic: s.topic || "Study session", secs: Math.max(0, en - st) };
+      return { subject: s.subject || "Biology", topic: s.topic || "Study session", category: s.category || window._activeSessionCategory || "Self-Study", secs: Math.max(0, en - st) };
     }).filter(p => p.secs > 0);
     const sumSecs = rawParts.reduce((a, b) => a + b.secs, 0) || 1;
     let allocated = 0;
@@ -7202,7 +7275,7 @@ function completeSession(minutes, sourceOverride) {
       const ts = idx === finalParts.length - 1 ? now : cursorMs;
       data.sessions.push({
         id: now + idx, timestamp: ts, date: logDate, minutes: p.minutes,
-        subject: p.subject, topic: p.topic, category: window._activeSessionCategory || "Self-Study",
+        subject: p.subject, topic: p.topic, category: p.category || window._activeSessionCategory || "Self-Study",
         time: new Date(ts).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }),
         source: srcTag, createdAt: new Date(ts).toISOString()
       });
@@ -7259,11 +7332,14 @@ window.finishFocusSession = () => {
 window.addManualSession = () => {
   const minutes = Number(document.getElementById("manualMinutes").value);
   const date = document.getElementById("manualDate").value || today();
+  if (date > today()) return notify("Cannot log study sessions for a future date.");
   if (!Number.isFinite(minutes) || minutes < 1 || minutes > 1440) return notify("Enter 1–1440 minutes.");
+  const cat = (document.getElementById("manualCategory") && document.getElementById("manualCategory").value) || "Self-Study";
   const now = Date.now();
   data.sessions.push({
     id: now, timestamp: now, date, minutes: Math.round(minutes),
     subject: document.getElementById("manualSubject").value,
+    category: cat,
     topic: document.getElementById("manualTopic").value.trim() || "Manual study entry",
     time: "Manual", manual: true, source: "manual", createdAt: new Date(now).toISOString()
   });
@@ -7272,8 +7348,20 @@ window.addManualSession = () => {
   if (date === today()) checkDailyGoalCompletion();
 };
 window.deleteStudySession = (id) => {
-  data.sessions = data.sessions.filter(s => String(s.id) !== String(id));
-  save(); renderSessions(); renderStudyHistory(); renderDashboard(); renderConsistency(); renderDailyTargetProgress(); notify("Session removed.");
+  const target = (data.sessions || []).find(s => String(s.id) === String(id));
+  const label = target ? `${target.minutes}m · ${target.subject} (${target.topic})` : "this study session";
+  openModal({
+    title: "Delete Study Session?",
+    message: `Remove ${label} from your study log?`,
+    confirmText: "Delete",
+    onConfirm: () => {
+      if (!data.deletedIds || typeof data.deletedIds !== "object") data.deletedIds = {};
+      if (!Array.isArray(data.deletedIds.sessions)) data.deletedIds.sessions = [];
+      if (!data.deletedIds.sessions.includes(String(id))) data.deletedIds.sessions.push(String(id));
+      data.sessions = data.sessions.filter(s => String(s.id) !== String(id));
+      save(); renderSessions(); renderStudyHistory(); renderDashboard(); renderConsistency(); renderDailyTargetProgress(); notify("Session removed.");
+    }
+  });
 };
 
 /* Break Stopwatch (Synced in Both Normal & Focus Mode + Background Accurate) */
@@ -7291,6 +7379,7 @@ function checkBreak15Alert() {
   const elapsed = Math.floor((Date.now() - breakStartAt) / 1000);
   if (elapsed >= 900) {
     breakAlert15Sent = true;
+    if (data.activeBreak) { data.activeBreak.alert15Sent = true; save(); }
     triggerAppAlert("15-Minute Break Check-In", "Your break has reached 15 minutes. Ready to resume studying?", "☕");
   }
 }
@@ -7298,6 +7387,7 @@ window.startBreakStopwatch = () => {
   if (window.getActiveArena && window.getActiveArena() && !window._arenaBypassGuard) { window.forfeitActiveArena("Took a break", () => { window._arenaBypassGuard = true; try { startBreakStopwatch(); } finally { window._arenaBypassGuard = false; } }); return; }
   if (timerRunning) pauseTimer();
   breakSeconds = 0; breakStartAt = Date.now(); breakAlert15Sent = false;
+  data.activeBreak = { startAt: breakStartAt, alert15Sent: false }; save();
   document.getElementById("focusTimerPanel").style.display = "none";
   document.getElementById("breakStopwatchPanel").style.display = "flex";
   const fm = document.getElementById("focusMainView"); if (fm) fm.style.display = "none";
@@ -7322,6 +7412,7 @@ function hideBreakViews() {
   clearTimeout(break15Timeout); break15Timeout = null;
   capCancelNotifications([CAP_NOTIF_IDS.BREAK]);
   breakStartAt = null;
+  data.activeBreak = null; save();
   document.getElementById("breakStopwatchPanel").style.display = "none";
   document.getElementById("focusTimerPanel").style.display = "block";
   const fm = document.getElementById("focusMainView"); if (fm) fm.style.display = "block";
@@ -7539,7 +7630,8 @@ window.syncDailyTargetPreview = () => {
   const h = Math.max(0, Math.min(24, Number(document.getElementById("dailyTargetHoursInput").value) || 0));
   const m = Math.max(0, Math.min(59, Number(document.getElementById("dailyTargetMinsInput").value) || 0));
   const total = Math.max(15, Math.min(1440, h * 60 + m));
-  const pct = Math.round((minsToday() / total) * 100);
+  const eligM = typeof window.getTargetEligibleMinutesToday === "function" ? window.getTargetEligibleMinutesToday().baseMins : minsToday();
+  const pct = Math.round((eligM / total) * 100);
   const badge = document.getElementById("dailyTargetSliderBadge");
   if (badge) badge.textContent = (total / 60).toFixed(1) + "h";
   const prev = document.getElementById("dailyTargetModalPreview");
@@ -7564,6 +7656,7 @@ window.openEditSessionModal = (id) => {
   document.getElementById("editSessionDate").value = sItem.date || today();
   document.getElementById("editSessionMinutes").value = Number(sItem.minutes) || 1;
   document.getElementById("editSessionSubject").value = sItem.subject || "Biology";
+  if (document.getElementById("editSessionCategory")) document.getElementById("editSessionCategory").value = sItem.category || "Self-Study";
   document.getElementById("editSessionTopic").value = sItem.topic || "";
   document.getElementById("editSessionNotes").value = sItem.notes || "";
   document.getElementById("editSessionModal").classList.add("open");
@@ -7579,6 +7672,7 @@ window.saveEditedSession = () => {
   sItem.date = dt;
   sItem.minutes = Math.round(mins);
   sItem.subject = document.getElementById("editSessionSubject").value;
+  if (document.getElementById("editSessionCategory")) sItem.category = document.getElementById("editSessionCategory").value || "Self-Study";
   sItem.topic = document.getElementById("editSessionTopic").value.trim() || "Study session";
   sItem.notes = document.getElementById("editSessionNotes").value.trim();
   save(); closeEditSessionModal();
@@ -7730,9 +7824,31 @@ window.cycleChapterPriority = (id) => {
   c.priority = next;
   save(); renderChapters();
 };
+function isDefaultNcertChapter(ch) {
+  if (!ch || typeof DEFAULT_CHAPTERS === "undefined") return false;
+  const k = `${(ch.subject || "").toLowerCase()}::${(ch.name || "").toLowerCase()}`;
+  if (!window._defaultChapterKeySet) {
+    window._defaultChapterKeySet = new Set(DEFAULT_CHAPTERS.map(d => `${(d.subject || "").toLowerCase()}::${(d.name || "").toLowerCase()}`));
+  }
+  return window._defaultChapterKeySet.has(k);
+}
 window.removeChapter = (id) => {
-  data.chapters = data.chapters.filter(x => x.id !== id);
-  save(); renderChapters(); renderDashboard();
+  const ch = (data.chapters || []).find(x => x.id === id);
+  if (!ch) return;
+  if (isDefaultNcertChapter(ch)) return notify("Built-in NCERT syllabus chapters cannot be deleted (to protect your practice logs).");
+  openModal({
+    title: "Delete Custom Chapter?",
+    message: `Delete "${ch.name}" and its practice logs?`,
+    confirmText: "Delete",
+    onConfirm: () => {
+      if (!data.deletedIds || typeof data.deletedIds !== "object") data.deletedIds = {};
+      if (!Array.isArray(data.deletedIds.chapters)) data.deletedIds.chapters = [];
+      if (!data.deletedIds.chapters.includes(String(id))) data.deletedIds.chapters.push(String(id));
+      data.chapters = data.chapters.filter(x => x.id !== id);
+      save(); renderChapters(); renderDashboard();
+      notify("Custom chapter removed.");
+    }
+  });
 };
 /* ALLEN NEET 2027 Chapter-wise Weightage Lookup (keyed by "subject::chapter name") */
 const CHAPTER_WEIGHTAGE_MAP = {
@@ -7944,7 +8060,7 @@ function renderChapters() {
       </div>
       <button type="button" class="btn btn-small" onclick="openChapterDetailModal(${c.id})" title="Details & Notes">📝 Details</button>
       <button type="button" class="btn btn-small" onclick="recordChapterPractice(${c.id})">Log Qs</button>
-      <button type="button" class="icon-btn btn-small" onclick="removeChapter(${c.id})">×</button>
+      ${isDefaultNcertChapter(c) ? "" : `<button type="button" class="icon-btn btn-small" onclick="removeChapter(${c.id})" title="Delete custom chapter">×</button>`}
     </div>`;
   }).join("") : '<div class="empty">No chapters match filter.</div>';
 }
@@ -8217,21 +8333,42 @@ const MockCalc = {
     if (acc >= 45) return "Weak";
     return "Critical";
   },
-  subjectStats(fullMocks, key) {
-    const marksArr = fullMocks.map(m => Number(m[key])).filter(v => Number.isFinite(v));
-    if (!marksArr.length) return { hasData: false };
+  subjectStats(mocksList, key, subjNameOverride = "") {
+    const subjMap = { phy: "Physics", chem: "Chemistry", bot: "Botany", zoo: "Zoology", bio: "Biology" };
+    const targetSubj = subjNameOverride || subjMap[key] || "";
+    const entries = [];
+    (mocksList || []).forEach(m => {
+      if (!m) return;
+      if (Number.isFinite(Number(m[key]))) {
+        entries.push({ m, marks: Number(m[key]), max: 180, ss: (m.subjectStats && m.subjectStats[key]) || null });
+      } else if (m.type !== "full" && targetSubj && (m.subject || "").toLowerCase() === targetSubj.toLowerCase()) {
+        const mx = Math.max(1, Number(m.maxMarks) || (targetSubj === "Biology" ? 360 : 180));
+        const sc = Number(m.total != null ? m.total : m.score);
+        if (Number.isFinite(sc)) {
+          entries.push({
+            m,
+            marks: sc,
+            max: mx,
+            ss: { attempted: m.attempted, correct: m.correct, totalQ: m.totalQ || (targetSubj === "Biology" ? 90 : 45), timeMins: m.totalTimeMins }
+          });
+        }
+      }
+    });
+    if (!entries.length) return { hasData: false };
+    const maxCap = entries[entries.length - 1].max || 180;
+    const marksArr = entries.map(e => e.marks);
+    const pctArr = entries.map(e => (e.marks / Math.max(1, e.max)) * 100);
     const avg = Number((marksArr.reduce((a, b) => a + b, 0) / marksArr.length).toFixed(1));
+    const avgPct = Math.round(pctArr.reduce((a, b) => a + b, 0) / pctArr.length);
     const highest = Math.max(...marksArr);
     const latest = marksArr[marksArr.length - 1];
     const prev = marksArr.length >= 2 ? marksArr[marksArr.length - 2] : null;
-    const delta = prev !== null ? latest - prev : null;
+    const delta = prev !== null ? Number((latest - prev).toFixed(1)) : null;
     const last5 = marksArr.slice(-5);
     const last5Avg = Number((last5.reduce((a, b) => a + b, 0) / last5.length).toFixed(1));
 
-    // Strictly use actual subject-level stats where provided (NEVER estimate from total test accuracy)
     let totQ = 0, totAtt = 0, totCor = 0, totInc = 0, totNeg = 0, totTime = 0, timeQ = 0, hasAcc = false, hasTime = false;
-    fullMocks.forEach(m => {
-      const ss = m.subjectStats && m.subjectStats[key];
+    entries.forEach(({ m, ss }) => {
       if (!ss) return;
       const a = Number(ss.attempted) || 0;
       const c = Number(ss.correct) || 0;
@@ -8253,7 +8390,7 @@ const MockCalc = {
       ? (marksArr.slice(-2).reduce((a, b) => a + b, 0) / 2) - (marksArr.slice(0, -2).reduce((a, b) => a + b, 0) / Math.max(1, marksArr.length - 2))
       : delta;
     return {
-      hasData: true, count: marksArr.length, avg, highest, latest, delta, last5Avg,
+      hasData: true, count: entries.length, maxCap, avg, avgPct, highest, latest, delta, last5Avg,
       accuracy: hasAcc ? this.accuracy(totCor, totAtt) : null,
       attemptRate: hasAcc && totQ > 0 ? this.attemptRate(totAtt, totQ) : null,
       incorrect: hasAcc ? totInc : null,
@@ -8411,24 +8548,41 @@ window.updateDetailedPreview = () => {
   });
 };
 window.syncDetailedToQuick = () => {
-  let sumAtt = 0, sumCor = 0, sumTime = 0, anyDet = false;
+  const mType = (document.getElementById("mockType") && document.getElementById("mockType").value) || "full";
+  let sumAtt = 0, sumCor = 0, sumScore = 0, sumTime = 0, anyDet = false;
   [["mockPhy","detPhy"],["mockChem","detChem"],["mockBot","detBot"],["mockZoo","detZoo"]].forEach(([mId, pref]) => {
     const att = Number(document.getElementById(pref + "Att").value) || 0;
     const cor = Number(document.getElementById(pref + "Cor").value) || 0;
     const tm = Number(document.getElementById(pref + "Time").value) || 0;
     if (att > 0 && cor >= 0 && cor <= att) {
       anyDet = true;
-      document.getElementById(mId).value = MockCalc.calcScore(cor, att - cor);
+      const sc = MockCalc.calcScore(cor, att - cor);
+      if (mType === "full" && document.getElementById(mId)) document.getElementById(mId).value = sc;
+      sumScore += sc;
       sumAtt += att; sumCor += cor;
     }
     if (tm > 0) sumTime += tm;
   });
-  if (!anyDet) return notify("Enter attempted & correct counts in the table first.");
+  if (!anyDet) {
+    if (mType !== "full") {
+      const qAtt = Number(document.getElementById("mockAttempted").value) || 0;
+      const qCor = Number(document.getElementById("mockCorrect").value) || 0;
+      if (qAtt > 0 && qCor >= 0 && qCor <= qAtt) {
+        document.getElementById("mockScore").value = MockCalc.calcScore(qCor, qAtt - qCor);
+        updateLiveMockAccuracy();
+        return notify("Auto-filled Subject Test marks from Attempted & Correct Qs!");
+      }
+    }
+    return notify("Enter attempted & correct counts in the breakdown table (or Total Attempted & Correct) first.");
+  }
+  if (mType !== "full" && document.getElementById("mockScore")) {
+    document.getElementById("mockScore").value = sumScore;
+  }
   document.getElementById("mockAttempted").value = sumAtt;
   document.getElementById("mockCorrect").value = sumCor;
   if (sumTime > 0) document.getElementById("mockTotalTime").value = sumTime;
   updateLiveFullMockPreview(); updateLiveMockAccuracy();
-  notify("Auto-filled subject marks and totals from breakdown!");
+  notify("Auto-filled marks and totals from breakdown!");
 };
 
 window.addMock = () => {
@@ -8493,8 +8647,10 @@ window.addMock = () => {
   const topics = ((document.getElementById("mockTopics") && document.getElementById("mockTopics").value) || "").trim();
   const rankRaw = document.getElementById("mockClassRank") ? Number(document.getElementById("mockClassRank").value) : 0;
   const totStuRaw = document.getElementById("mockTotalStudents") ? Number(document.getElementById("mockTotalStudents").value) : 0;
+  const bhRaw = document.getElementById("mockBatchHighest") && document.getElementById("mockBatchHighest").value !== "" ? Number(document.getElementById("mockBatchHighest").value) : NaN;
   const classRank = (Number.isFinite(rankRaw) && rankRaw >= 1) ? Math.round(rankRaw) : null;
   const totalStudents = (Number.isFinite(totStuRaw) && totStuRaw >= 1) ? Math.round(totStuRaw) : null;
+  const batchHighest = (Number.isFinite(bhRaw) && bhRaw >= 0 && bhRaw <= 720) ? Math.round(bhRaw) : null;
 
   // Duplicate guard (same name + date + type)
   if (data.mocks.some(m => (m.name || "").toLowerCase() === name.toLowerCase() && m.date === date && (m.type || "full") === type)) {
@@ -8524,6 +8680,7 @@ window.addMock = () => {
   if (mistakes) record.mistakes = mistakes;
   if (classRank) record.rank = classRank;
   if (totalStudents) record.totalStudents = totalStudents;
+  if (batchHighest !== null) record.batchHighest = batchHighest;
   
 
   pushMockUndoSnapshot();
@@ -8575,6 +8732,12 @@ window.openEditMockModal = (id) => {
   }
   document.getElementById("editMockAttempted").value = m.attempted || "";
   document.getElementById("editMockCorrect").value = m.correct || "";
+  if (document.getElementById("editMockTime")) document.getElementById("editMockTime").value = m.totalTimeMins || "";
+  if (document.getElementById("editMockRank")) document.getElementById("editMockRank").value = m.rank || "";
+  if (document.getElementById("editMockTotalStudents")) document.getElementById("editMockTotalStudents").value = m.totalStudents || "";
+  if (document.getElementById("editMockBatchHighest")) document.getElementById("editMockBatchHighest").value = (m.batchHighest != null ? m.batchHighest : "");
+  if (document.getElementById("editMockProvider")) document.getElementById("editMockProvider").value = m.provider || "";
+  if (document.getElementById("editMockDifficulty")) document.getElementById("editMockDifficulty").value = m.difficulty || "Moderate";
   document.getElementById("editMockTopics").value = m.topics || "";
   renderSyllabusChips("editMockTopics", "editMockTopicsChips");
   updateEditMockPreview();
@@ -8622,6 +8785,17 @@ window.saveEditedMock = () => {
   m.attempted = att; m.correct = cor;
   m.accuracy = MockCalc.accuracy(cor, att);
   m.topics = document.getElementById("editMockTopics").value.trim();
+  const emTime = Number(document.getElementById("editMockTime") && document.getElementById("editMockTime").value);
+  if (Number.isFinite(emTime) && emTime > 0) m.totalTimeMins = Math.round(emTime); else delete m.totalTimeMins;
+  const emRank = Number(document.getElementById("editMockRank") && document.getElementById("editMockRank").value);
+  if (Number.isFinite(emRank) && emRank >= 1) m.rank = Math.round(emRank); else delete m.rank;
+  const emTotS = Number(document.getElementById("editMockTotalStudents") && document.getElementById("editMockTotalStudents").value);
+  if (Number.isFinite(emTotS) && emTotS >= 1) m.totalStudents = Math.round(emTotS); else delete m.totalStudents;
+  const emBhEl = document.getElementById("editMockBatchHighest");
+  if (emBhEl && emBhEl.value !== "" && Number.isFinite(Number(emBhEl.value))) m.batchHighest = Math.max(0, Math.min(720, Math.round(Number(emBhEl.value)))); else delete m.batchHighest;
+  const emProv = (document.getElementById("editMockProvider") && document.getElementById("editMockProvider").value || "").trim();
+  if (emProv) m.provider = emProv; else delete m.provider;
+  if (document.getElementById("editMockDifficulty")) m.difficulty = document.getElementById("editMockDifficulty").value || "Moderate";
   save(); closeEditMockModal(); renderMocks(); renderDashboard(); renderIntelligence(); notify("Mock test updated!");
 };
 window.duplicateMock = (id) => {
@@ -8852,32 +9026,48 @@ function renderMocks() {
 }
 
 /* 3. Subject-wise Expandable Dashboards */
-function renderMockSubjects(full) {
+function renderMockSubjects(testsList) {
   const host = document.getElementById("miSubjectsContainer");
   if (!host) return;
-  if (!full.length) { host.innerHTML = '<div class="empty">Log at least 1 Full NEET Mock to unlock Physics, Chemistry, Botany, and Zoology dashboards.</div>'; return; }
+  if (!testsList || !testsList.length) { host.innerHTML = '<div class="empty">Log at least 1 Mock or Subject Test to unlock subject-wise dashboards.</div>'; return; }
   const defs = [
     { key: "phy", name: "Physics", color: "var(--blue)" },
     { key: "chem", name: "Chemistry", color: "var(--orange)" },
     { key: "bot", name: "Botany", color: "var(--lime)" },
     { key: "zoo", name: "Zoology", color: "var(--cyan)" }
   ];
-  host.innerHTML = defs.map((s, idx) => {
-    const st = MockCalc.subjectStats(full, s.key);
+  const hasBioSubj = testsList.some(m => m && m.type !== "full" && (m.subject || "").toLowerCase() === "biology");
+  if (hasBioSubj) defs.push({ key: "bio", name: "Biology (Subject Tests)", color: "var(--lime)" });
+
+  let openedFirst = false;
+  host.innerHTML = defs.map(s => {
+    const st = MockCalc.subjectStats(testsList, s.key, s.key === "bio" ? "Biology" : s.name);
+    if (!st || !st.hasData) {
+      return `<details class="mi-accordion">
+        <summary>
+          <span style="color:${s.color}">${s.name} <small class="muted">· No tests recorded yet</small></span>
+          <span class="tag" style="opacity:.6">--</span>
+        </summary>
+        <div class="mi-accordion-body"><div class="small muted">No ${esc(s.name)} data in this filter yet.</div></div>
+      </details>`;
+    }
+    const isOpen = !openedFirst;
+    openedFirst = true;
+    const cap = st.maxCap || 180;
     const deltaTxt = st.delta === null ? "—" : (st.delta >= 0 ? `+${st.delta}` : `${st.delta}`);
     const trendTxt = st.trend === null ? "—" : (st.trend > 2 ? `Improving (+${st.trend})` : st.trend < -2 ? `Declining (${st.trend})` : `Stable (${st.trend})`);
-    return `<details class="mi-accordion" ${idx === 0 ? "open" : ""}>
+    return `<details class="mi-accordion" ${isOpen ? "open" : ""}>
       <summary>
-        <span style="color:${s.color}">${s.name} <small class="muted">· Avg ${st.avg}/180 · Latest ${st.latest}/180</small></span>
-        <span class="tag ${st.avg >= 140 ? "lime" : st.avg >= 110 ? "cyan" : "pink"}">${Math.round((st.avg / 180) * 100)}%</span>
+        <span style="color:${s.color}">${s.name} <small class="muted">· Avg ${st.avg}/${cap} · Latest ${st.latest}/${cap}</small></span>
+        <span class="tag ${st.avgPct >= 78 ? "lime" : st.avgPct >= 60 ? "cyan" : "pink"}">${st.avgPct}%</span>
       </summary>
       <div class="mi-accordion-body">
         <div class="mi-subj-detail-grid">
-          <div class="mi-stat-card"><div class="stat-label">AVERAGE MARKS</div><div class="mi-stat-val" style="font-size:18px">${st.avg}/180</div></div>
-          <div class="mi-stat-card"><div class="stat-label">HIGHEST MARKS</div><div class="mi-stat-val" style="font-size:18px;color:var(--lime)">${st.highest}/180</div></div>
-          <div class="mi-stat-card"><div class="stat-label">LATEST MARKS</div><div class="mi-stat-val" style="font-size:18px">${st.latest}/180</div></div>
-          <div class="mi-stat-card"><div class="stat-label">VS PREVIOUS MOCK</div><div class="mi-stat-val" style="font-size:18px">${deltaTxt}</div></div>
-          <div class="mi-stat-card"><div class="stat-label">LAST 5 AVG</div><div class="mi-stat-val" style="font-size:18px">${st.last5Avg}/180</div></div>
+          <div class="mi-stat-card"><div class="stat-label">AVERAGE MARKS</div><div class="mi-stat-val" style="font-size:18px">${st.avg}/${cap}</div></div>
+          <div class="mi-stat-card"><div class="stat-label">HIGHEST MARKS</div><div class="mi-stat-val" style="font-size:18px;color:var(--lime)">${st.highest}/${cap}</div></div>
+          <div class="mi-stat-card"><div class="stat-label">LATEST MARKS</div><div class="mi-stat-val" style="font-size:18px">${st.latest}/${cap}</div></div>
+          <div class="mi-stat-card"><div class="stat-label">VS PREVIOUS TEST</div><div class="mi-stat-val" style="font-size:18px">${deltaTxt}</div></div>
+          <div class="mi-stat-card"><div class="stat-label">LAST 5 AVG</div><div class="mi-stat-val" style="font-size:18px">${st.last5Avg}/${cap}</div></div>
           <div class="mi-stat-card"><div class="stat-label">PERFORMANCE TREND</div><div class="mi-stat-val" style="font-size:14px">${trendTxt}</div></div>
           <div class="mi-stat-card"><div class="stat-label">SUBJECT ACCURACY</div><div class="mi-stat-val" style="font-size:18px">${st.accuracy !== null ? st.accuracy + "%" : "N/A"}</div><div class="mi-stat-sub">${st.accuracy !== null ? "Weighted actual data" : "Log detailed breakdown"}</div></div>
           <div class="mi-stat-card"><div class="stat-label">ATTEMPT RATE</div><div class="mi-stat-val" style="font-size:18px">${st.attemptRate !== null ? st.attemptRate + "%" : "N/A"}</div></div>
@@ -9218,7 +9408,8 @@ function renderCompareSection(all) {
 
   picker.innerHTML = all.slice().reverse().slice(0, 12).map(m => {
     const sel = _miCompareIds.includes(m.id);
-    return `<button type="button" class="mi-compare-chip ${sel ? "selected" : ""}" onclick="toggleCompareMock(${m.id})">${sel ? "✓ " : ""}${esc(m.name)} (${esc((m.date || "").slice(5))})</button>`;
+    const sTag = !isFullMock(m) && m.subject ? ` · ${esc(m.subject)}` : "";
+    return `<button type="button" class="mi-compare-chip ${sel ? "selected" : ""}" onclick="toggleCompareMock(${m.id})">${sel ? "✓ " : ""}${esc(m.name)}${sTag} (${esc((m.date || "").slice(5))})</button>`;
   }).join("");
 
   const chosen = all.filter(m => _miCompareIds.includes(m.id));
@@ -9240,9 +9431,17 @@ function renderCompareSection(all) {
     ["Negative Marks", m => { const n = MockCalc.negativeMarks(m.attempted, m.correct, MockCalc.getScheme(m)); return n !== null ? "-" + n : "—"; }, m => MockCalc.negativeMarks(m.attempted, m.correct, MockCalc.getScheme(m)), false],
     ["Time Spent", m => m.totalTimeMins ? m.totalTimeMins + " min" : "—", m => m.totalTimeMins || null, false]
   ];
-  tableHost.innerHTML = `<table><thead><tr><th>METRIC</th>${chosen.map(m => `<th>${esc(m.name)}<br><small class="muted">${esc(m.date)}</small></th>`).join("")}<th>DELTA (LAST vs FIRST)</th></tr></thead><tbody>
+  const lastMock = chosen[chosen.length - 1];
+  const lastKey = isFullMock(lastMock) ? "FULL" : (lastMock.subject || "PART");
+  let prevMock = chosen[chosen.length - 2];
+  for (let i = chosen.length - 2; i >= 0; i--) {
+    const k = isFullMock(chosen[i]) ? "FULL" : (chosen[i].subject || "PART");
+    if (k === lastKey) { prevMock = chosen[i]; break; }
+  }
+  const deltaTitle = `DELTA (LATEST vs ${esc((prevMock.name || "PREV").slice(0, 14))})`;
+  tableHost.innerHTML = `<table><thead><tr><th>METRIC</th>${chosen.map(m => `<th>${esc(m.name)}<br><small class="muted">${!isFullMock(m) && m.subject ? esc(m.subject) + " · " : ""}${esc(m.date)}</small></th>`).join("")}<th>${deltaTitle}</th></tr></thead><tbody>
     ${metrics.map(([lbl, fmt, numFn, higherBetter]) => {
-      const firstV = numFn(chosen[0]), lastV = numFn(chosen[chosen.length - 1]);
+      const firstV = numFn(prevMock), lastV = numFn(lastMock);
       let deltaHtml = '<span class="muted">—</span>';
       if (firstV !== null && lastV !== null) {
         const diff = Number((lastV - firstV).toFixed(1));
@@ -10364,7 +10563,8 @@ function renderStudyHistory() {
   else if (mode === "monthly") { const d = new Date(dSel + "T12:00:00"); start = dateKey(new Date(d.getFullYear(), d.getMonth(), 1)); end = dateKey(new Date(d.getFullYear(), d.getMonth() + 1, 0)); }
   else if (mode === "all") { start = "0000-01-01"; end = "9999-12-31"; }
 
-  const ss = data.sessions.filter(x => x.date >= start && x.date <= end && (subj === "All" || x.subject === subj) && (!q || `${x.topic} ${x.subject} ${x.notes || ""}`.toLowerCase().includes(q)));
+  const catF = (document.getElementById("historyCategory") && document.getElementById("historyCategory").value) || "All";
+  const ss = data.sessions.filter(x => x.date >= start && x.date <= end && (subj === "All" || x.subject === subj) && (catF === "All" || (x.category || "Self-Study") === catF) && (!q || `${x.topic} ${x.subject} ${x.category || ""} ${x.notes || ""}`.toLowerCase().includes(q)));
   const bs = (data.breaks || []).filter(b => b.date >= start && b.date <= end);
 
   document.getElementById("histTotalTime").textContent = formatStudyTime(data.sessions.reduce((a, x) => a + (Number(x.minutes) || 0), 0));
@@ -10380,8 +10580,9 @@ function renderStudyHistory() {
   const focusRatio = (periodStudyMins + periodBreakMins) > 0 ? Math.round((periodStudyMins / (periodStudyMins + periodBreakMins)) * 100) + "%" : "--";
   const targetMins = Math.max(15, Number(data.settings.dailyTargetMinutes) || 360);
 
+  const exclLecH = Boolean(data.settings && data.settings.excludeLecturesFromTarget);
   const dayTotals = {};
-  ss.forEach(x => { dayTotals[x.date] = (dayTotals[x.date] || 0) + (Number(x.minutes) || 0); });
+  ss.forEach(x => { if (exclLecH && x.category === "Lecture") return; dayTotals[x.date] = (dayTotals[x.date] || 0) + (Number(x.minutes) || 0); });
   const activeInPeriod = Object.keys(dayTotals).length;
   const avgDailyMins = activeInPeriod ? Math.round(periodStudyMins / activeInPeriod) : 0;
   const targetHitDays = Object.values(dayTotals).filter(m => m >= targetMins).length;
@@ -11056,9 +11257,10 @@ function buildParentReportData(dayOffset = 0) {
   refDt.setDate(refDt.getDate() + (Number(dayOffset) || 0));
   const targetDayKey = localDateString(refDt);
   const dateStr = refDt.toLocaleDateString("en-IN", { weekday: "short", day: "2-digit", month: "short", year: "numeric" });
+  const exclLecPR = Boolean(data.settings && data.settings.excludeLecturesFromTarget);
   const loggedMins = dayOffset === 0
-    ? minsToday()
-    : (data.sessions || []).filter(s => s.date === targetDayKey).reduce((a, s) => a + (Number(s.minutes) || 0), 0);
+    ? (typeof window.getTargetEligibleMinutesToday === "function" ? window.getTargetEligibleMinutesToday().baseMins : minsToday())
+    : (data.sessions || []).filter(s => s.date === targetDayKey && (!exclLecPR || s.category !== "Lecture")).reduce((a, s) => a + (Number(s.minutes) || 0), 0);
   const targetMins = Math.max(15, Math.min(1440, Number(data.settings.dailyTargetMinutes) || 360));
   const targetPct = Math.round((loggedMins / targetMins) * 100);
   const studyStr = formatStudyTime(loggedMins);
@@ -11068,10 +11270,14 @@ function buildParentReportData(dayOffset = 0) {
   const doneM = missions.filter(m => m.done).length;
   const bestBlock = getBestStudyHoursLabel().replace("Most productive: ", "");
   const dayLbl = dayOffset === -1 ? "Yesterday's Study Time" : "Today's Study Time";
+  const mcqDay = dayOffset === 0
+    ? (typeof getTodayMcqCount === "function" ? getTodayMcqCount() : 0)
+    : Number((data.dailyMcqs && data.dailyMcqs[targetDayKey]) || 0);
   const text = [
     `NEET Daily Study Report — ${dateStr}${dayOffset === -1 ? " (Yesterday)" : ""}`,
     `Student: ${name}`,
     `${dayLbl}: ${studyStr} / ${targetStr} (${targetPct}% of daily target)`,
+    `MCQs Solved: ${mcqDay} Qs`,
     `Tasks Completed: ${doneM} / ${missions.length}`,
     `Current Streak: ${streak} day(s)`,
     `Peak Study Hours: ${bestBlock}`
@@ -11154,12 +11360,19 @@ function drawParentReportCanvas(info) {
   ctx.fillStyle = "#edf4ff"; ctx.font = "bold 19px sans-serif";
   ctx.fillText(info.bestBlock, 62, 374);
 }
-window.openShareParentModal = () => {
-  const info = buildParentReportData();
-  drawParentReportCanvas(info);
-  document.getElementById("parentReportText").value = info.text;
-  _parentReportMode = "daily";
-  if (document.getElementById("prModeDailyBtn")) { document.getElementById("prModeDailyBtn").classList.add("btn-primary"); document.getElementById("prModeWeeklyBtn").classList.remove("btn-primary"); }
+window.openShareParentModal = (mode = "daily") => {
+  const targetMode = (mode === "weekly" || mode === "yesterday") ? mode : "daily";
+  if (typeof window.setParentReportMode === "function") {
+    window.setParentReportMode(targetMode);
+  } else {
+    const info = buildParentReportData();
+    drawParentReportCanvas(info);
+    document.getElementById("parentReportText").value = info.text;
+  }
+  const unsavedSec = typeof getLiveTimerElapsedSec === "function" ? getLiveTimerElapsedSec() : 0;
+  if (unsavedSec >= 60) {
+    notify(`Note: ${Math.floor(unsavedSec / 60)}m is still unsaved on your active timer.`);
+  }
   document.getElementById("shareParentModal").classList.add("open");
 };
 window.closeShareParentModal = () => document.getElementById("shareParentModal").classList.remove("open");
@@ -11683,7 +11896,8 @@ function checkScheduledReminders() {
 
   // 3. 5:00 PM Progress Check (if <50% of daily target logged by 5:00 PM)
   const targetMins = Math.max(15, Number(data.settings.dailyTargetMinutes) || 360);
-  const pctToday = Math.round((minsToday() / targetMins) * 100);
+  const eligToday = typeof window.getTargetEligibleMinutesToday === "function" ? window.getTargetEligibleMinutesToday().baseMins : minsToday();
+  const pctToday = Math.round((eligToday / targetMins) * 100);
   if (rem.consistency !== false && log.consistencyDate !== t && now.getHours() >= 17 && now.getHours() < 23 && pctToday < 50) {
     log.consistencyDate = t;
     setLocalReminderLog(log);
@@ -12649,14 +12863,28 @@ window.resetOmrSheet = (askConfirm = false) => {
 window.finishOmrAndLogStudy = () => {
   const mins = Math.max(1, Math.round(_omr2Sec / 60));
   const att = Object.keys(_omr2Answers).length;
-  if (typeof completeSession === "function") {
+  if (att > 0) {
+    if (!data.dailyMcqs || typeof data.dailyMcqs !== "object") data.dailyMcqs = {};
+    const td = today();
+    data.dailyMcqs[td] = (Number(data.dailyMcqs[td]) || 0) + att;
+    if (typeof renderDailyMcqCounter === "function") renderDailyMcqCounter();
+  }
+  const timerAlreadyActive = typeof timerRunning !== "undefined" && timerRunning;
+  if (!timerAlreadyActive && typeof completeSession === "function") {
+    const prevCat = window._activeSessionCategory;
+    window._activeSessionCategory = _omr2Count >= 90 ? "Test" : "MCQ Practice";
     data.timer.subject = "Revision";
     data.timer.topic = `OMR Practice (${att}/${_omr2Count} Qs)`;
     completeSession(mins, "omr");
+    window._activeSessionCategory = prevCat || "Self-Study";
+  } else {
+    save();
   }
   clearInterval(_omr2TimerInt);
-  if (!timerRunning && typeof window.setGlobalSession === "function") window.setGlobalSession(false);
-  notify(`Logged ${mins}m of OMR study time (${att}/${_omr2Count} Qs bubbled)!`);
+  if (!timerAlreadyActive && typeof window.setGlobalSession === "function") window.setGlobalSession(false);
+  notify(timerAlreadyActive
+    ? `Added ${att} MCQs to Daily Counter (Study Timer already tracking time — no double-count)!`
+    : `Logged ${mins}m (${_omr2Count >= 90 ? "Test" : "MCQ Practice"}) & +${att} MCQs!`);
 };
 window.downloadOmrPNG = () => {
   try {
@@ -12972,16 +13200,43 @@ window.tickFocusArenaHooks = () => {
   const ar = window.getActiveArena();
   if (!ar) return;
   window.syncArenaBannerUI(false);
-  // Flowmodoro Anti-AFK Check every 60 minutes of flowElapsed
-  if (ar.targetMins === 0 && timerMode === "flowmodoro" && !_arenaAfkPending) {
+  // Flowmodoro Anti-AFK Check every 60 minutes (timestamp-enforced elimination)
+  if (ar.targetMins === 0 && timerMode === "flowmodoro") {
     const minsNow = Math.floor((Number(flowElapsed) || 0) / 60);
     const lastConf = Number(ar.lastConfirmedMins) || 0;
-    if (minsNow >= lastConf + 60) {
+    const runAfkElimination = async (cur) => {
+      if (!cur) return;
+      clearTimeout(_arenaAfkTimeout);
+      _arenaAfkPending = false;
+      const lockedMins = Number(cur.lastConfirmedMins) || Math.max(0, minsNow - 5);
+      window.setActiveArena(null);
+      const am = document.getElementById("appModal"); if (am) am.classList.remove("open");
+      window._arenaBypassGuard = true;
+      try { if (typeof pauseTimer === "function") pauseTimer(); } finally { window._arenaBypassGuard = false; }
+      if (typeof window.updateArenaParticipantStatus === "function") {
+        await window.updateArenaParticipantStatus(cur.challengeId, {
+          status: "eliminated",
+          state: "eliminated",
+          endedAt: Date.now(),
+          survivedMins: lockedMins,
+          reason: "AFK check missed (5m timeout)"
+        });
+      }
+      triggerAppAlert("Eliminated (AFK Timeout) 💀", `Missed the 5-minute Still Studying check — eliminated at ${lockedMins}m.`, "💀");
+      if (typeof window.refreshChallenges === "function") window.refreshChallenges();
+    };
+    if (ar.afkDeadline && Date.now() >= Number(ar.afkDeadline)) {
+      runAfkElimination(ar);
+      return;
+    }
+    if (!_arenaAfkPending && !ar.afkDeadline && minsNow >= lastConf + 60) {
       _arenaAfkPending = true;
-      triggerAppAlert("Focus Arena Check-In ⚔️", "Still Studying? Tap within 5 mins to keep your Flowmodoro Arena run alive.", "⚔️");
+      ar.afkDeadline = Date.now() + 5 * 60 * 1000;
+      window.setActiveArena(ar);
+      triggerAppAlert("Focus Arena Check-In ⚔️", "Still Studying? Tap within 5 mins or you will be eliminated.", "⚔️");
       openModal({
         title: "⚔️ Focus Arena Check-In",
-        message: `You hit ${minsNow}m in Flowmodoro! Tap "Still Studying" within 5 minutes to keep your Arena run alive.`,
+        message: `You hit ${minsNow}m in Flowmodoro! Tap "Still Studying" within 5 minutes or you will be eliminated from the duel.`,
         confirmText: "✓ Still Studying",
         onConfirm: () => {
           clearTimeout(_arenaAfkTimeout);
@@ -12990,6 +13245,7 @@ window.tickFocusArenaHooks = () => {
           if (cur) {
             cur.lastAfkCheck = Date.now();
             cur.lastConfirmedMins = minsNow;
+            delete cur.afkDeadline;
             window.setActiveArena(cur);
           }
           if (typeof window.setGlobalSession === "function") window.setGlobalSession(true, 0, "", true);
@@ -12997,27 +13253,10 @@ window.tickFocusArenaHooks = () => {
         }
       });
       clearTimeout(_arenaAfkTimeout);
-      _arenaAfkTimeout = setTimeout(async () => {
-        if (!_arenaAfkPending) return;
-        _arenaAfkPending = false;
+      _arenaAfkTimeout = setTimeout(() => {
         const cur = window.getActiveArena();
-        if (!cur) return;
-        const lockedMins = Number(cur.lastConfirmedMins) || Math.max(0, minsNow - 5);
-        window.setActiveArena(null);
-        window._arenaBypassGuard = true;
-        try { if (typeof pauseTimer === "function") pauseTimer(); } finally { window._arenaBypassGuard = false; }
-        if (typeof window.updateArenaParticipantStatus === "function") {
-          await window.updateArenaParticipantStatus(cur.challengeId, {
-            status: "finished",
-            state: "finished",
-            endedAt: Date.now(),
-            survivedMins: lockedMins,
-            reason: "AFK check missed"
-          });
-        }
-        triggerAppAlert("Focus Arena Auto-Locked", `AFK check missed — run locked at ${lockedMins}m.`, "⏱");
-        if (typeof window.refreshChallenges === "function") window.refreshChallenges();
-      }, 5 * 60 * 1000);
+        if (cur && cur.afkDeadline && Date.now() >= Number(cur.afkDeadline)) runAfkElimination(cur);
+      }, 5 * 60 * 1000 + 500);
     }
   }
 };
@@ -13027,6 +13266,7 @@ window.reconcileArenaIntegrity = async () => {
   if (!ar) { window.syncArenaBannerUI(true); return; }
   const isLive = Boolean((typeof timerRunning !== "undefined" && timerRunning) || (data && data.timer && data.timer.running));
   if (isLive) { window.syncArenaBannerUI(true); return; }
+  if (!window._firebaseSignedIn || !navigator.onLine) { window.syncArenaBannerUI(true); return; }
   const survivedMins = Math.max(0, Math.floor((Date.now() - (Number(ar.startedAt) || Date.now())) / 60000));
   window.setActiveArena(null);
   const completed = ar.targetMins > 0 && survivedMins >= ar.targetMins;
@@ -13528,7 +13768,7 @@ window.downloadChallengeResultPNG = (challengeId) => {
     ctx.fillText("Generated offline · NEET Command Centre 2027 · Mission 720/720", W / 2, H - 46);
     ctx.textAlign = "left";
 
-    const ymd = dtObj.toISOString().slice(0, 10);
+    const ymd = typeof localDateString === "function" ? localDateString(dtObj) : dtObj.toISOString().slice(0, 10);
     const fname = `neet-challenge-result-${ymd}.png`;
     window.exportCanvasAsPNG(canvas, fname, "NEET Challenge Result", "🏆 Challenge Scorecard Ready");
   } catch (e) {
@@ -13538,6 +13778,18 @@ window.downloadChallengeResultPNG = (challengeId) => {
 setTimeout(() => { try { window.reconcileArenaIntegrity(); } catch (e) {} }, 900);
 
 /* Startup Reminders, Network Status & Background Reminder Worker */
+if (data && data.activeBreak && data.activeBreak.startAt && (Date.now() - Number(data.activeBreak.startAt) < 8 * 3600000)) {
+  breakStartAt = Number(data.activeBreak.startAt);
+  breakAlert15Sent = Boolean(data.activeBreak.alert15Sent);
+  document.getElementById("focusTimerPanel").style.display = "none";
+  document.getElementById("breakStopwatchPanel").style.display = "flex";
+  const fm = document.getElementById("focusMainView"); if (fm) fm.style.display = "none";
+  const fb = document.getElementById("focusBreakView"); if (fb) fb.style.display = "block";
+  renderBreakClock();
+  clearInterval(breakInterval);
+  breakInterval = setInterval(() => { renderBreakClock(); checkBreak15Alert(); }, 1000);
+}
+const mdEl = document.getElementById("manualDate"); if (mdEl) mdEl.max = today();
 updateNetworkBadge();
 startReminderWorker();
 initCapacitorNotifications().then(ok => { if (ok) syncCapacitorDailyAlarms(); });
@@ -13630,15 +13882,40 @@ window.syncArenaParticipantsMiniStrip = () => {
   [s1, s2].forEach(el => { if (el) { el.innerHTML = html; el.style.display = "flex"; } });
 };
 
-// Notification Deep-Linking (Web Hash + Capacitor Action Listener)
+// Notification Deep-Linking (Web Hash + Service Worker postMessage + Capacitor Action Listener)
 window.handleDeepLinkTarget = (targetPage) => {
   if (!targetPage) return;
-  if (targetPage === "parent_report") {
-    if (typeof window.openShareParentModal === "function") window.openShareParentModal();
+  const clean = String(targetPage).replace(/^#/, "").trim();
+  if (!clean) return;
+  if (clean === "parent_report") {
+    if (typeof window.openShareParentModal === "function") window.openShareParentModal("daily");
     return;
   }
-  if (typeof window.navigate === "function") window.navigate(targetPage);
+  if (clean === "weekly_report") {
+    if (typeof window.openShareParentModal === "function") window.openShareParentModal("weekly");
+    return;
+  }
+  if (typeof window.navigate === "function") window.navigate(clean);
 };
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.addEventListener("message", (ev) => {
+    if (ev && ev.data && ev.data.type === "NCC_DEEP_LINK" && ev.data.targetPage) {
+      window.handleDeepLinkTarget(ev.data.targetPage);
+    }
+  });
+}
+(function bindEarlyCapNotifDeepLink() {
+  const ln = typeof getCapLocalNotif === "function" ? getCapLocalNotif() : null;
+  if (ln && !window._capNotifListenerBound && typeof ln.addListener === "function") {
+    window._capNotifListenerBound = true;
+    ln.addListener("localNotificationActionPerformed", (ev) => {
+      const tp = ev && ev.notification && ev.notification.extra && ev.notification.extra.targetPage;
+      if (tp && typeof window.handleDeepLinkTarget === "function") {
+        setTimeout(() => window.handleDeepLinkTarget(tp), 250);
+      }
+    });
+  }
+})();
 if (window.location.hash && window.location.hash.length > 1) {
   const hTarget = window.location.hash.slice(1).trim();
   if (hTarget) setTimeout(() => window.handleDeepLinkTarget(hTarget), 900);
@@ -13689,6 +13966,23 @@ function updateTimerEndsAtAndDeskUI() {
       eaEl.style.display = "block";
     } else {
       eaEl.style.display = "none";
+    }
+    const fEa = document.getElementById("focusEndsAtLabel");
+    if (fEa) { fEa.textContent = eaEl.textContent; fEa.style.display = eaEl.style.display; }
+  }
+  const tp = document.getElementById("topbarLivePill");
+  if (tp) {
+    const onStudy = document.getElementById("study") && document.getElementById("study").classList.contains("active");
+    if (!onStudy && typeof breakStartAt !== "undefined" && breakStartAt) {
+      const bs = Math.max(0, Math.floor((Date.now() - breakStartAt) / 1000));
+      tp.textContent = `☕ ${String(Math.floor(bs / 60)).padStart(2, "0")}:${String(bs % 60).padStart(2, "0")}`;
+      tp.style.display = "inline-flex";
+    } else if (!onStudy && typeof timerRunning !== "undefined" && timerRunning) {
+      const txt = (document.getElementById("timerDisplay") && document.getElementById("timerDisplay").textContent) || "";
+      tp.textContent = `⏱ ${txt}`;
+      tp.style.display = "inline-flex";
+    } else {
+      tp.style.display = "none";
     }
   }
 
@@ -13781,9 +14075,32 @@ function getTodayMcqCount() {
 window.quickAddDailyMcqs = (n) => {
   if (!data.dailyMcqs || typeof data.dailyMcqs !== "object") data.dailyMcqs = {};
   const t = today();
-  data.dailyMcqs[t] = Math.max(0, (Number(data.dailyMcqs[t]) || 0) + Number(n || 0));
+  const delta = Number(n || 0);
+  const prev = Number(data.dailyMcqs[t]) || 0;
+  data.dailyMcqs[t] = Math.max(0, prev + delta);
   save(); renderDailyMcqCounter();
-  notify(`+${n} MCQs added to today's count!`);
+  if (delta < 0) notify(`Updated today's MCQs to ${getTodayMcqCount()} Qs`);
+  else notify(`+${delta} MCQs added to today's count!`);
+};
+window.editDailyMcqs = () => {
+  if (!data.dailyMcqs || typeof data.dailyMcqs !== "object") data.dailyMcqs = {};
+  const t = today();
+  const extra = Number(data.dailyMcqs[t]) || 0;
+  const solved = getTodayMcqCount();
+  const chCount = Math.max(0, solved - extra);
+  const msg = chCount > 0
+    ? `Today's MCQs: ${solved} (${extra} quick-logged + ${chCount} from chapter logs).\nEnter new total MCQs for today (or 0 to clear quick-logged):`
+    : `Edit today's logged MCQs (currently ${solved}):`;
+  const val = prompt(msg, String(solved));
+  if (val === null) return;
+  const trimmed = val.trim();
+  if (trimmed === "" || isNaN(Number(trimmed)) || Number(trimmed) < 0) {
+    return notify("Enter a valid number (0 or higher).");
+  }
+  const n = Math.min(5000, Math.round(Number(trimmed)));
+  data.dailyMcqs[t] = Math.max(0, n - chCount);
+  save(); renderDailyMcqCounter();
+  notify(`Today's MCQs updated to ${getTodayMcqCount()} Qs!`);
 };
 window.setDailyMcqGoal = () => {
   const cur = Number(data.settings && data.settings.dailyMcqTarget) || 120;
@@ -13796,15 +14113,18 @@ window.setDailyMcqGoal = () => {
   notify(`Daily MCQ target set to ${n} Qs!`);
 };
 window.renderDailyMcqCounter = () => {
-  const host = document.getElementById("dailyMcqCounterCard");
-  if (!host) return;
+  const hosts = [document.getElementById("dailyMcqCounterCard"), document.getElementById("dailyMcqCounterCard_missions"), document.getElementById("chapterDailyMcqMirror")].filter(Boolean);
+  if (!hosts.length) return;
   const solved = getTodayMcqCount();
   const goal = Number(data.settings && data.settings.dailyMcqTarget) || 120;
   const pct = Math.round((solved / goal) * 100);
-  host.innerHTML = `
+  const html = `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
       <div class="eyebrow" style="color:var(--cyan)">DAILY MCQ COUNTER</div>
-      <button type="button" class="btn btn-small" style="padding:2px 7px;font-size:10px" onclick="setDailyMcqGoal()">Goal: ${goal}</button>
+      <div style="display:flex;gap:4px;align-items:center">
+        <button type="button" class="btn btn-small" style="padding:2px 7px;font-size:10px" onclick="editDailyMcqs()" title="Edit or reset today's logged MCQs">✎ Edit</button>
+        <button type="button" class="btn btn-small" style="padding:2px 7px;font-size:10px" onclick="setDailyMcqGoal()">Goal: ${goal}</button>
+      </div>
     </div>
     <div style="display:flex;justify-content:space-between;align-items:baseline;margin:4px 0">
       <strong style="font:800 17px 'DM Mono',monospace;color:${pct >= 100 ? "var(--lime)" : "var(--text)"}">${solved} / ${goal} Qs</strong>
@@ -13815,31 +14135,60 @@ window.renderDailyMcqCounter = () => {
       <button type="button" class="btn btn-small" style="padding:2px 8px;font-size:11px" onclick="quickAddDailyMcqs(10)">+10 Qs</button>
       <button type="button" class="btn btn-small" style="padding:2px 8px;font-size:11px" onclick="quickAddDailyMcqs(20)">+20 Qs</button>
       <button type="button" class="btn btn-small" style="padding:2px 8px;font-size:11px" onclick="quickAddDailyMcqs(45)">+45 Qs</button>
+      ${solved > 0 ? `<button type="button" class="btn btn-small" style="padding:2px 8px;font-size:11px;opacity:.85" onclick="quickAddDailyMcqs(-10)" title="Subtract 10 MCQs">-10</button>` : ""}
     </div>`;
+  hosts.forEach(h => { h.innerHTML = html; });
 };
 
 /* Next Coaching / Upcoming Test Countdown + Syllabus Tracker */
+window.toggleUpcomingTestChapterDone = (chId) => {
+  const ut = data.settings && data.settings.upcomingTest;
+  if (!ut) return;
+  if (!Array.isArray(ut.doneChapterIds)) ut.doneChapterIds = [];
+  const k = String(chId);
+  if (ut.doneChapterIds.includes(k)) ut.doneChapterIds = ut.doneChapterIds.filter(x => x !== k);
+  else ut.doneChapterIds.push(k);
+  save();
+  window.renderUpcomingTestCard();
+};
 window.renderUpcomingTestCard = () => {
-  const host = document.getElementById("upcomingTestCard");
-  if (!host) return;
+  const hosts = [document.getElementById("upcomingTestCard"), document.getElementById("upcomingTestCard_missions"), document.getElementById("mocksUpcomingTestMirror")].filter(Boolean);
+  if (!hosts.length) return;
   const ut = data.settings && data.settings.upcomingTest;
   if (!ut || !ut.name || !ut.date) {
-    host.innerHTML = `
+    const emptyHtml = `
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
         <div class="eyebrow" style="color:var(--lime)">NEXT COACHING / MINOR TEST</div>
         <button type="button" class="btn btn-small btn-lime" style="padding:2px 8px;font-size:11px" onclick="openUpcomingTestModal()">+ Set Test</button>
       </div>
       <div class="small muted" style="margin-top:6px">Track your next coaching test date &amp; syllabus chapters here.</div>`;
+    hosts.forEach(h => { h.innerHTML = emptyHtml; });
     return;
   }
-  const daysLeft = Math.ceil((Date.parse(ut.date + "T09:00:00") - Date.now()) / 86400000);
-  const dLbl = daysLeft > 0 ? `${daysLeft} day${daysLeft === 1 ? "" : "s"} left` : (daysLeft === 0 ? "Today! 🔥" : `${Math.abs(daysLeft)}d ago`);
+  const tStr = ut.time || "09:00";
+  const targetMs = Date.parse(`${ut.date}T${tStr}:00`);
+  const diffMs = targetMs - Date.now();
+  const daysLeft = Math.ceil(diffMs / 86400000);
+  const hrsLeft = Math.max(0, Math.ceil(diffMs / 3600000));
+  const fmtTime12 = ut.time ? (() => { const [hh, mm] = ut.time.split(":").map(Number); const ap = hh >= 12 ? "PM" : "AM"; return ` · ${hh % 12 || 12}:${String(mm || 0).padStart(2, "0")} ${ap}`; })() : "";
+  const dLbl = diffMs > 0 ? (daysLeft <= 1 && hrsLeft < 24 ? `${hrsLeft}h left 🔥` : `${daysLeft} day${daysLeft === 1 ? "" : "s"} left`) : (daysLeft === 0 ? "Today! 🔥" : `${Math.abs(daysLeft)}d ago`);
   const chIds = Array.isArray(ut.chapterIds) ? ut.chapterIds : [];
-  const doneCnt = chIds.filter(id => {
+  const manualDone = new Set((Array.isArray(ut.doneChapterIds) ? ut.doneChapterIds : []).map(String));
+  const isChDone = (id) => {
+    if (manualDone.has(String(id))) return true;
     const c = (data.chapters || []).find(x => String(x.id) === String(id));
-    return c && (c.status === "Completed" || (Array.isArray(c.statuses) && (c.statuses.includes("Completed") || c.statuses.includes("PYQ Done"))));
-  }).length;
-  host.innerHTML = `
+    return Boolean(c && (c.status === "Completed" || (Array.isArray(c.statuses) && (c.statuses.includes("Completed") || c.statuses.includes("PYQ Done")))));
+  };
+  const doneCnt = chIds.filter(isChDone).length;
+  const chipsHtml = chIds.length
+    ? `<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:7px">${chIds.map(id => {
+        const c = (data.chapters || []).find(x => String(x.id) === String(id));
+        const nm = c ? c.name : ("Chapter #" + id);
+        const done = isChDone(id);
+        return `<button type="button" class="btn btn-small" onclick="toggleUpcomingTestChapterDone('${esc(String(id))}')" title="Tap to toggle done for this test" style="padding:2px 8px;font-size:11px;${done ? "border-color:var(--lime);background:rgba(196,243,107,.16);color:var(--lime)" : "opacity:.85"}">${done ? "✓" : "○"} ${esc(nm)}</button>`;
+      }).join("")}</div>`
+    : "";
+  const html = `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
       <div class="eyebrow" style="color:var(--lime)">UPCOMING TEST</div>
       <button type="button" class="btn btn-small" style="padding:2px 7px;font-size:10px" onclick="openUpcomingTestModal()">✎ Edit</button>
@@ -13847,9 +14196,10 @@ window.renderUpcomingTestCard = () => {
     <div style="font:700 14px 'Space Grotesk',sans-serif;margin:4px 0 2px">${esc(ut.name)}</div>
     <div class="small" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
       <span class="tag lime" style="font-size:10.5px">⏳ ${dLbl}</span>
-      <span class="muted">${esc(ut.date)}</span>
+      <span class="muted">${esc(ut.date)}${esc(fmtTime12)}</span>
       ${chIds.length ? `<span class="tag cyan" style="font-size:10.5px">${doneCnt}/${chIds.length} ch done</span>` : ""}
-    </div>`;
+    </div>${chipsHtml}<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${(chIds.length > doneCnt) ? `<button type="button" class="btn btn-small" style="padding:2px 8px;font-size:10.5px" onclick="pushUpcomingTestToMissions()">→ Push Unfinished to Missions</button>` : ""}${diffMs <= 86400000 ? `<button type="button" class="btn btn-small btn-lime" style="padding:2px 8px;font-size:10.5px" onclick="logUpcomingTestAsMock()">📝 Log Result as Mock</button>` : ""}</div>`;
+  hosts.forEach(h => { h.innerHTML = html; });
 };
 window._tempUpTestChSet = new Set();
 window.renderUpcomingTestChapterPicker = (q = "") => {
@@ -13870,6 +14220,7 @@ window.openUpcomingTestModal = () => {
   const ut = (data.settings && data.settings.upcomingTest) || {};
   const nEl = document.getElementById("upTestNameInput"); if (nEl) nEl.value = ut.name || "";
   const dEl = document.getElementById("upTestDateInput"); if (dEl) dEl.value = ut.date || "";
+  const tEl = document.getElementById("upTestTimeInput"); if (tEl) tEl.value = ut.time || "";
   const sEl = document.getElementById("upTestChSearch"); if (sEl) sEl.value = "";
   window._tempUpTestChSet = new Set((Array.isArray(ut.chapterIds) ? ut.chapterIds : []).map(String));
   renderUpcomingTestChapterPicker("");
@@ -13881,9 +14232,45 @@ window.saveUpcomingTest = () => {
   const date = (document.getElementById("upTestDateInput").value || "").trim();
   if (!name || !date) return notify("Enter both Test Name and Date.");
   if (!data.settings) data.settings = {};
-  data.settings.upcomingTest = { name, date, chapterIds: Array.from(window._tempUpTestChSet) };
+  const prevDone = (data.settings.upcomingTest && Array.isArray(data.settings.upcomingTest.doneChapterIds)) ? data.settings.upcomingTest.doneChapterIds : [];
+  const time = (document.getElementById("upTestTimeInput") && document.getElementById("upTestTimeInput").value) || "";
+  data.settings.upcomingTest = { name, date, time, chapterIds: Array.from(window._tempUpTestChSet), doneChapterIds: prevDone };
   save(); renderUpcomingTestCard(); closeUpcomingTestModal();
   notify("Upcoming test saved!");
+};
+window.pushUpcomingTestToMissions = () => {
+  const ut = data.settings && data.settings.upcomingTest;
+  if (!ut || !Array.isArray(ut.chapterIds) || !ut.chapterIds.length) return;
+  const doneSet = new Set((ut.doneChapterIds || []).map(String));
+  const td = today();
+  if (!data.missions[td]) data.missions[td] = [];
+  let added = 0;
+  ut.chapterIds.forEach(id => {
+    if (doneSet.has(String(id))) return;
+    const ch = (data.chapters || []).find(c => String(c.id) === String(id));
+    if (!ch || ch.status === "Completed") return;
+    const title = `Revise ${ch.name} (${ut.name})`;
+    if (!data.missions[td].some(m => m.name === title)) {
+      data.missions[td].push({ id: Date.now() + added, name: title, subject: ch.subject || "Biology", priority: "High", done: false });
+      added++;
+    }
+  });
+  if (!added) return notify("All unfinished test chapters are already in today's missions!");
+  save(); if (typeof renderMissions === "function") renderMissions();
+  notify(`Pushed ${added} chapter mission${added === 1 ? "" : "s"} to today's Daily Missions!`);
+};
+window.logUpcomingTestAsMock = () => {
+  const ut = data.settings && data.settings.upcomingTest;
+  if (!ut) return;
+  navigate("mocks");
+  if (typeof switchMockTab === "function") switchMockTab("add");
+  setTimeout(() => {
+    const nEl = document.getElementById("mockName"); if (nEl) nEl.value = ut.name || "";
+    const dEl = document.getElementById("mockDate"); if (dEl) dEl.value = ut.date || today();
+    const chNames = (ut.chapterIds || []).map(id => { const c = (data.chapters || []).find(x => String(x.id) === String(id)); return c ? c.name : ""; }).filter(Boolean);
+    const tEl = document.getElementById("mockTopics"); if (tEl && chNames.length) { tEl.value = chNames.join(", "); if (typeof renderSyllabusChips === "function") renderSyllabusChips("mockTopics", "mockTopicsChips"); }
+    notify("Pre-filled Add Mock from Upcoming Test!");
+  }, 150);
 };
 window.clearUpcomingTest = () => {
   if (data.settings) data.settings.upcomingTest = null;
@@ -15207,7 +15594,7 @@ ${url}`;
       if (!appD.friends.length) {
         picker.innerHTML = '<span class="small muted">Add Study Friends first to launch a duel.</span>';
       } else {
-        picker.innerHTML = appD.friends.map(uid => {
+        picker.innerHTML = Array.from(new Set(appD.friends)).map(uid => {
           const nm = window._friendNameMap[uid] || ("Friend (" + uid.slice(0, 6) + ")");
           const isChk = prevChecked.size ? prevChecked.has(uid) : true;
           return `<label class="chal-multi-chip"><input type="checkbox" value="${esc(uid)}" ${isChk ? "checked" : ""}><span>${esc(nm)}</span></label>`;
@@ -15262,6 +15649,21 @@ ${url}`;
       let wins = 0, losses = 0, cosurv = 0;
       const now = Date.now();
       const activeList = [], historyList = [];
+      for (const c of list) {
+        if (c.type === "focus_arena" && Number(c.durationMins) > 0 && c.scores && c.scores[currentUser.uid]) {
+          const mp = c.scores[currentUser.uid];
+          const mst = mp.status || mp.state;
+          const elapsedM = mp.startedAt ? Math.floor((Date.now() - Number(mp.startedAt)) / 60000) : 0;
+          const ar = window.getActiveArena && window.getActiveArena();
+          const stillRunningThis = ar && ar.challengeId === c.id && ((typeof timerRunning !== "undefined" && timerRunning) || (data && data.timer && data.timer.running));
+          if (mst === "focusing" && elapsedM >= Number(c.durationMins) && !stillRunningThis) {
+            const patch = { status: "completed", state: "completed", endedAt: Date.now(), survivedMins: Number(c.durationMins), reason: "Survived full target" };
+            c.scores[currentUser.uid] = { ...mp, ...patch };
+            if (ar && ar.challengeId === c.id) window.setActiveArena(null);
+            window.updateArenaParticipantStatus(c.id, patch);
+          }
+        }
+      }
       list.forEach(c => {
         const v = window.computeChallengeVerdict(c);
         c._verdict = v;
@@ -15438,10 +15840,31 @@ ${url}`;
         setCloudStatus("Local fallback (offline / check Firestore rules)");
       }
 
+      // v2.8.1 Real-Time Cross-Device Sync (Spark-plan safe live listener with echo guard)
+      if (!window._nccDeviceId) window._nccDeviceId = "dev_" + Math.random().toString(36).slice(2, 10);
+      if (window._unsubUserDocSync) { try { window._unsubUserDocSync(); } catch (e) {} window._unsubUserDocSync = null; }
+      try {
+        let _firstUserSnap = true;
+        window._unsubUserDocSync = onSnapshot(doc(db, "users", user.uid), (snap) => {
+          if (_firstUserSnap) { _firstUserSnap = false; return; }
+          if (!snap.exists() || !snap.data().appData) return;
+          const remoteApp = snap.data().appData;
+          const remoteUpd = Number(snap.data().updatedAt || remoteApp.updatedAt) || 0;
+          const loc = window.appDataRef();
+          const localUpd = Number(loc && loc.updatedAt) || 0;
+          if (remoteUpd > localUpd + 800 && window.mergeAppData) {
+            const merged = window.mergeAppData(loc, { ...remoteApp, updatedAt: remoteUpd });
+            merged.updatedAt = remoteUpd;
+            window.setAppData(merged);
+            setCloudStatus("Synced from other device");
+          }
+        });
+      } catch (e) {}
       subscribeVirtualLibrary();
       if (window.openOnboardingWizard) setTimeout(() => window.openOnboardingWizard(false), 600);
       if (typeof window.checkMorningReflectionPopup === "function") setTimeout(() => window.checkMorningReflectionPopup(), 1600);
       if (typeof window.processPendingChallengeInvite === "function") setTimeout(() => window.processPendingChallengeInvite(), 1200);
+      if (typeof window.reconcileArenaIntegrity === "function") setTimeout(() => window.reconcileArenaIntegrity(), 300);
       await window.refreshFriendRequests();
       window.refreshFriendsLeaderboard();
       window.refreshWeeklyLeaderboard();
@@ -15688,14 +16111,14 @@ ${url}`;
     <div class="panel-head" style="margin-bottom:10px">
       <div>
         <div class="eyebrow">RELEASE NOTES</div>
-        <h2 id="changelogModalTitle" style="margin:4px 0 0;font-size:20px">What's New in v2.8</h2>
+        <h2 id="changelogModalTitle" style="margin:4px 0 0;font-size:20px">What's New in v2.8.1</h2>
       </div>
       <button type="button" class="icon-btn" onclick="closeChangelogModal()" aria-label="Close">✕</button>
     </div>
     <div id="changelogModalBody" style="max-height:60vh;overflow-y:auto;line-height:1.55;font-size:13.5px">
       <div id="liveGitHubReleaseBox" style="display:none;margin-bottom:12px;padding:10px 12px;border-radius:12px;background:rgba(196,243,107,.12);border:1px solid var(--lime)"></div>
       <div style="margin-bottom:12px;padding:10px 12px;border-radius:12px;background:rgba(196,243,107,.08);border:1px solid var(--line)">
-        <strong style="color:var(--lime);display:block;margin-bottom:6px">✨ New in Version 2.8</strong>
+        <strong style="color:var(--lime);display:block;margin-bottom:6px">✨ New in Version 2.8.1</strong><ul style="margin:0 0 12px;padding-left:18px;line-height:1.6"><li><strong>Centered Live Clock &amp; Topbar Pill:</strong> Live clock now sits directly above the timer digits in Study Timer, Focus Mode, and Pure Fullscreen, plus a clickable live timer/break pill in the topbar when browsing other tabs.</li><li><strong>4 Session Categories &amp; History Filters:</strong> Added <em>Test</em> alongside Self-Study, MCQ Practice, and Lecture/Class across Study Timer, Manual Log, Edit Session, and Study History, with consistent Lecture-exclusion across reports &amp; alerts.</li><li><strong>Mock Analytics &amp; Upcoming Test Upgrades:</strong> Subject-test Auto-Fill, Fair Latest-vs-Prev Delta, optional Batch Highest Marks, full Edit Mock fields (Rank, Total Students, Batch Highest, Time, Provider, Difficulty), fixed white comparison chips, and optional Upcoming Test time + 1-tap Push to Missions &amp; Log Result as Mock.</li><li><strong>Weekly Report, Digital OMR, AFK Elimination &amp; Real-Time Sync:</strong> Fixed Weekly Report button, added MCQs &amp; unsaved timer warning to Parent Reports, auto-linked OMR questions to Daily MCQ Counter (with no timer double-counting), enforced 5-min Flowmodoro AFK elimination, protected built-in NCERT chapters from accidental deletion, persisted Break Stopwatch, fixed Notification Deep-Linking, and added real-time cross-device cloud sync.</li></ul><strong style="color:var(--cyan);display:block;margin-bottom:6px">✨ Earlier in Version 2.8</strong>
         <ul style="margin:0;padding-left:18px;display:grid;gap:6px">
           <li><strong>AI Command Centre (₹0 Gemini Free Tier):</strong> On-demand cached AI Mock Summaries, checkable 7-day AI Improvement Plans, and <em>Ask Your Mock Data</em> chat via your own free Cloudflare Worker or local Gemini key (zero private data sent).</li>
           <li><strong>Upgraded Statistical Mock Predictor, Subject Tags &amp; Rank Tracker:</strong> Strict full-mock vs. subject-test baseline (<code>Phy×180 + Chem×180 + Bio×360</code>), EMA weighted trend, Attempt × Accuracy breakdown, confidence range (min 3 full mocks), Mistake What-If levers, optional Class/Batch Rank + Total Students percentile, Subject labels across Mock Analysis &amp; Reports, and native Android PNG Mock Report export.</li>
@@ -15811,7 +16234,7 @@ document.addEventListener("keydown", (e) => {
     "closeUpcomingTestModal"
   ].forEach(fn => { if (typeof window[fn] === "function") { try { window[fn](); } catch (err) {} } });
 });
-const APP_VERSION = "2.8";
+const APP_VERSION = "2.8.1";
 const APP_GITHUB_REPO = "Pokemasterim/neet-command-centre-2027";
 function parseVerParts(v) {
   return String(v || "").replace(/^v/i, "").split(".").map(n => parseInt(n, 10) || 0);
