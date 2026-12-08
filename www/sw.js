@@ -1,5 +1,5 @@
-/* NEET Command Centre 2027 — Free Service Worker (Notifications, Deep-Links & PWA Shell) */
-const SW_CACHE = 'neet-cmd-shell-v281';
+/* NEET Command Centre 2027 — Free Service Worker (Notifications, Web Push, Deep-Links & PWA Shell) */
+const SW_CACHE = 'neet-cmd-shell-v29';
 const SHELL_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {
@@ -23,6 +23,25 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   event.respondWith(
     fetch(event.request).catch(() => caches.match(event.request))
+  );
+});
+
+self.addEventListener('push', (event) => {
+  let payload = { title: 'NEET Command Centre 2027', body: 'Time to check your NEET study mission.', targetPage: 'study' };
+  try {
+    if (event.data) payload = Object.assign(payload, event.data.json());
+  } catch (e) {
+    if (event.data) payload.body = event.data.text();
+  }
+  event.waitUntil(
+    self.registration.showNotification(payload.title || 'NEET Command Centre 2027', {
+      body: payload.body || '',
+      icon: './icon-192.png',
+      badge: './icon-192.png',
+      data: { targetPage: payload.targetPage || 'study' },
+      renotify: true,
+      tag: payload.tag || 'ncc-push'
+    })
   );
 });
 
