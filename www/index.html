@@ -819,8 +819,6 @@ td { padding: 11px 10px; border-bottom: 1px solid var(--line); }
 
 /* Study History */
 .history-toolbar { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-@media (max-width: 680px) { .grid-3 { grid-template-columns: 1fr; } }
 .ai-md-body ul { margin: 6px 0 10px; padding-left: 18px; }
 .ai-md-body li { margin: 4px 0; }
 .ai-md-body strong { color: var(--text); }
@@ -3444,7 +3442,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
               </select>
             </div>
           </div>
-          <div class="form-row">
+          <div class="grid grid-3" style="margin-top:10px">
             <div><label class="field-label">CLASS / BATCH RANK (OPTIONAL)</label><input class="field" type="number" id="mockClassRank" min="1" placeholder="e.g. 4"></div>
             <div><label class="field-label">TOTAL STUDENTS (OPTIONAL)</label><input class="field" type="number" id="mockTotalStudents" min="1" placeholder="e.g. 120"></div>
             <div><label class="field-label">HIGHEST MARKS IN BATCH (OPT.)</label><input class="field" type="number" id="mockBatchHighest" min="0" max="720" placeholder="e.g. 685"></div>
@@ -4020,19 +4018,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
               <div style="font:700 12.5px 'Space Grotesk',sans-serif">Daily MCQ Counter Widget</div>
               <div class="small muted">Show or hide the Daily MCQ Counter across Overview, Missions &amp; Chapters</div>
             </div>
-            <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;cursor:pointer"><input type="checkbox" id="settingsShowDailyMcqChk" checked onchange="toggleShowDailyMcqCounter(this.checked)"> Show Counter</label>
-          </div>
-          <div style="margin-top:12px;padding:11px;border-radius:12px;background:rgba(97,217,245,.06);border:1px solid rgba(97,217,245,.25)">
-            <div style="font:700 12.5px 'Space Grotesk',sans-serif;color:var(--cyan)">iPadOS / PWA Background Push Notifications (₹0 Cloudflare Worker)</div>
-            <div class="small muted" style="margin:3px 0 8px">Add NCC to Home Screen on iPadOS 16.4+, deploy <code>cloudflare-webpush-worker.js</code>, then paste your Push Worker URL &amp; VAPID Public Key below.</div>
-            <div class="form-row">
-              <input class="field" id="pushWorkerUrlInput" placeholder="https://neet-push-worker.yourname.workers.dev">
-              <input class="field" id="pushVapidKeyInput" placeholder="VAPID Public Key (Base64URL)">
-            </div>
-            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px">
-              <button type="button" class="btn btn-small btn-primary" onclick="subscribeIpadWebPush()">Enable Background Push</button>
-              <span class="small muted" id="ipadPushStatus">Not connected</span>
-            </div>
+            <label class="switch-row" style="margin:0;cursor:pointer"><input type="checkbox" class="switch-input" id="settingsShowDailyMcqChk" checked onchange="toggleShowDailyMcqCounter(this.checked)"></label>
           </div>
               <!-- 1-Tap Dashboard Density Preset (Minimal vs Full) -->
           <div style="margin-top:12px;padding:11px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
@@ -4134,6 +4120,18 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
           <details class="v27-acc">
             <summary>🔔 4. Smart Reminders &amp; Notifications</summary>
             <div class="v27-acc-body">
+          <div style="margin-top:12px;padding:11px;border-radius:12px;background:rgba(97,217,245,.06);border:1px solid rgba(97,217,245,.25)">
+            <div style="font:700 12.5px 'Space Grotesk',sans-serif;color:var(--cyan)">iPadOS / PWA Background Push Notifications (₹0 Cloudflare Worker)</div>
+            <div class="small muted" style="margin:3px 0 8px">Add NCC to Home Screen on iPadOS 16.4+, deploy <code>cloudflare-webpush-worker.js</code>, then paste your Push Worker URL &amp; VAPID Public Key below.</div>
+            <div class="form-row">
+              <input class="field" id="pushWorkerUrlInput" placeholder="https://neet-push-worker.yourname.workers.dev">
+              <input class="field" id="pushVapidKeyInput" placeholder="VAPID Public Key (Base64URL)">
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px">
+              <button type="button" class="btn btn-small btn-primary" onclick="subscribeIpadWebPush()">Enable Background Push</button>
+              <span class="small muted" id="ipadPushStatus">Not connected</span>
+            </div>
+          </div>
               <!-- Essential Study Alerts & Smart Reminders -->
           <div style="margin-top:12px;padding:12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line)">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
@@ -4521,7 +4519,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
       </div>
       <button type="button" class="modal-close-x" onclick="closeUpcomingTestModal()" aria-label="Close">✕</button>
     </div>
-    <div class="form-row" style="margin-top:8px">
+    <div class="grid grid-3" style="margin-top:8px">
       <div><label class="field-label">TEST NAME</label><input class="field" id="upTestNameInput" placeholder="e.g. Allen Minor Test 06"></div>
       <div><label class="field-label">TEST DATE</label><input class="field" type="date" id="upTestDateInput"></div>
       <div><label class="field-label">TEST TIME (OPT.)</label><input class="field" type="time" id="upTestTimeInput"></div>
@@ -4915,10 +4913,10 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
     </div>
     <div id="editMockFullFields">
       <div class="form-row">
-        <div><label class="field-label">PHYSICS / 180</label><input class="field" type="number" id="editMockPhy" min="0" max="180" oninput="updateEditMockPreview()"></div>
-        <div><label class="field-label">CHEMISTRY / 180</label><input class="field" type="number" id="editMockChem" min="0" max="180" oninput="updateEditMockPreview()"></div>
-        <div><label class="field-label">BOTANY / 180</label><input class="field" type="number" id="editMockBot" min="0" max="180" oninput="updateEditMockPreview()"></div>
-        <div><label class="field-label">ZOOLOGY / 180</label><input class="field" type="number" id="editMockZoo" min="0" max="180" oninput="updateEditMockPreview()"></div>
+        <div><label class="field-label">PHYSICS / 180</label><input class="field" type="number" id="editMockPhy" min="-45" max="180" oninput="updateEditMockPreview()"></div>
+        <div><label class="field-label">CHEMISTRY / 180</label><input class="field" type="number" id="editMockChem" min="-45" max="180" oninput="updateEditMockPreview()"></div>
+        <div><label class="field-label">BOTANY / 180</label><input class="field" type="number" id="editMockBot" min="-45" max="180" oninput="updateEditMockPreview()"></div>
+        <div><label class="field-label">ZOOLOGY / 180</label><input class="field" type="number" id="editMockZoo" min="-45" max="180" oninput="updateEditMockPreview()"></div>
       </div>
     </div>
     <div id="editMockSingleFields" style="display:none">
@@ -5423,7 +5421,10 @@ window.mergeAppData = (localRaw, cloudRaw) => {
   const mergedDeleted = {
     sessions: Array.from(new Set([...(delSecondary.sessions || []), ...(delPrimary.sessions || [])])).slice(-300),
     mocks: Array.from(new Set([...(delSecondary.mocks || []), ...(delPrimary.mocks || [])])).slice(-200),
-    chapters: Array.from(new Set([...(delSecondary.chapters || []), ...(delPrimary.chapters || [])])).slice(-200)
+    chapters: Array.from(new Set([...(delSecondary.chapters || []), ...(delPrimary.chapters || [])])).slice(-200),
+    missions: Array.from(new Set([...(delSecondary.missions || []), ...(delPrimary.missions || [])])).slice(-300),
+    revisions: Array.from(new Set([...(delSecondary.revisions || []), ...(delPrimary.revisions || [])])).slice(-300),
+    breaks: Array.from(new Set([...(delSecondary.breaks || []), ...(delPrimary.breaks || [])])).slice(-300)
   };
   const mergeById = (a = [], b = [], delList = []) => {
     const delSet = new Set((delList || []).map(String));
@@ -5437,7 +5438,7 @@ window.mergeAppData = (localRaw, cloudRaw) => {
   const mergedMissions = {};
   const allDates = new Set([...Object.keys(secondary.missions || {}), ...Object.keys(primary.missions || {})]);
   allDates.forEach(dt => {
-    mergedMissions[dt] = mergeById(primary.missions[dt] || [], secondary.missions[dt] || []);
+    mergedMissions[dt] = mergeById(primary.missions[dt] || [], secondary.missions[dt] || [], mergedDeleted.missions);
   });
 
   const delChSet = new Set((mergedDeleted.chapters || []).map(String));
@@ -5480,6 +5481,7 @@ window.mergeAppData = (localRaw, cloudRaw) => {
   if ((!primary.settings || !primary.settings.mockTargetScore || primary.settings.mockTargetScore === 600) && secondary.settings && secondary.settings.mockTargetScore && secondary.settings.mockTargetScore !== 600) {
     mergedSettings.mockTargetScore = secondary.settings.mockTargetScore;
   }
+  mergedSettings.testQueue = mergeById((primary.settings && primary.settings.testQueue) || [], (secondary.settings && secondary.settings.testQueue) || []);
   if ((!mergedSettings.name || mergedSettings.name === "Dr. Xyz") && (secondary.settings && secondary.settings.name) && secondary.settings.name !== "Dr. Xyz") {
     mergedSettings.name = secondary.settings.name;
   }
@@ -5498,9 +5500,17 @@ window.mergeAppData = (localRaw, cloudRaw) => {
     sessions: mergeById(primary.sessions, secondary.sessions, mergedDeleted.sessions),
     deletedIds: mergedDeleted,
     dailyMcqs: (() => { const m = Object.assign({}, secondary.dailyMcqs || {}); Object.entries(primary.dailyMcqs || {}).forEach(([k, v]) => { m[k] = Math.max(Number(m[k]) || 0, Number(v) || 0); }); return m; })(),
-    breaks: mergeById(primary.breaks, secondary.breaks),
+    breaks: mergeById(primary.breaks, secondary.breaks, mergedDeleted.breaks),
     mocks: mergeById(primary.mocks, secondary.mocks, mergedDeleted.mocks),
-    revisions: mergeById(primary.revisions, secondary.revisions),
+    revisions: mergeById(primary.revisions, secondary.revisions, mergedDeleted.revisions),
+    testTimetables: (() => {
+      const out = {};
+      const pTT = primary.testTimetables || {}, sTT = secondary.testTimetables || {};
+      new Set([...Object.keys(sTT), ...Object.keys(pTT)]).forEach(dt => {
+        out[dt] = mergeById(pTT[dt] || [], sTT[dt] || []);
+      });
+      return out;
+    })(),
     questions: mergeById(primary.questions, secondary.questions),
     dailyReviews: mergeById(primary.dailyReviews, secondary.dailyReviews),
     friends: Array.from(new Set([...(primary.friends || []), ...(secondary.friends || [])])).slice(0, 10),
@@ -5530,12 +5540,7 @@ window.setAppData = (newObj) => {
   refreshAllViews();
 };
 
-let undoHistory = [], redoHistory = [], lastSnap = JSON.stringify(data);
-function updateUndoButtons() {
-  const u = document.getElementById("undoActionBtn"), r = document.getElementById("redoActionBtn");
-  if (u) u.disabled = !undoHistory.length;
-  if (r) r.disabled = !redoHistory.length;
-}
+function updateUndoButtons() {}
 function save(syncCloud = true) {
   try {
     data.updatedAt = Date.now();
@@ -6740,8 +6745,19 @@ window.toggleMission = (id, date = selectedMissionDate) => {
   save(); renderMissions(); renderDashboard();
 };
 window.deleteMission = (id, date = selectedMissionDate) => {
-  data.missions[date] = getMissions(date).filter(x => x.id !== id);
-  save(); renderMissions(); renderDashboard();
+  const m = getMissions(date).find(x => String(x.id) === String(id));
+  openModal({
+    title: "Delete Mission?",
+    message: `Remove "${m ? m.name : "this mission"}" from ${date}?`,
+    confirmText: "Delete",
+    onConfirm: () => {
+      if (!data.deletedIds || typeof data.deletedIds !== "object") data.deletedIds = {};
+      if (!Array.isArray(data.deletedIds.missions)) data.deletedIds.missions = [];
+      if (!data.deletedIds.missions.includes(String(id))) data.deletedIds.missions.push(String(id));
+      data.missions[date] = getMissions(date).filter(x => String(x.id) !== String(id));
+      save(); renderMissions(); renderDashboard();
+    }
+  });
 };
 window.moveMission = (id, date, dir) => {
   const arr = getMissions(date);
@@ -7092,14 +7108,20 @@ window.setTimerMode = (mode) => {
     return;
   }
   timerMode = target;
-  if (data.timer) data.timer.mode = timerMode;
-  if (timerMode === "flowmodoro") {
-    flowElapsed = 0;
-    if (data.timer) { data.timer.flowElapsed = 0; data.timer.startedAt = null; data.timer.completedSaved = false; }
-  } else {
-    const n = Math.max(1, Math.min(300, Number(document.getElementById("timerMinutes").value) || 50));
-    timerTotal = n * 60; timerRemaining = timerTotal;
-    if (data.timer) { data.timer.total = timerTotal; data.timer.remaining = timerRemaining; data.timer.endAt = null; data.timer.completedSaved = false; }
+  const n = Math.max(1, Math.min(300, Number(document.getElementById("timerMinutes").value) || 50));
+  timerTotal = n * 60;
+  timerRemaining = timerTotal;
+  flowElapsed = 0;
+  if (data.timer) {
+    data.timer.mode = timerMode;
+    data.timer.flowElapsed = 0;
+    data.timer.startedAt = null;
+    data.timer.total = timerTotal;
+    data.timer.remaining = timerRemaining;
+    data.timer.endAt = null;
+    data.timer.startDate = null;
+    data.timer.segments = [];
+    data.timer.completedSaved = false;
   }
   syncTimerModeUI();
   document.getElementById("timerStatus").textContent = "READY";
@@ -7184,6 +7206,7 @@ window.applyMidSessionSubjectSwitch = () => {
     data.timer.segments.push({
       subject: newSubj,
       topic: newTopic,
+      category: window._activeSessionCategory || "Self-Study",
       startElapsedSec: elapsedSec,
       endElapsedSec: null
     });
@@ -7306,10 +7329,11 @@ window.startTimer = () => {
   if (timerMode === "countdown" && (!Number.isFinite(timerRemaining) || timerRemaining <= 0 || (data.timer && data.timer.completedSaved))) {
     resetTimer(true);
   }
-  const isResuming = !(data.timer && data.timer.completedSaved) && (flowElapsed > 0 || timerRemaining < timerTotal);
+  const isResuming = !(data.timer && data.timer.completedSaved) && (timerMode === "flowmodoro" ? flowElapsed > 0 : timerRemaining < timerTotal);
+  const pWrap = document.getElementById("pendingTimerApplyWrap"); if (pWrap) pWrap.style.display = "none";
   const existingSegs = (data.timer && Array.isArray(data.timer.segments) && data.timer.segments.length && isResuming)
     ? data.timer.segments
-    : [{ subject: subj, topic, startElapsedSec: 0, endElapsedSec: null }];
+    : [{ subject: subj, topic, category: window._activeSessionCategory || "Self-Study", startElapsedSec: 0, endElapsedSec: null }];
   const sessionStartDate = (isResuming && data.timer && data.timer.startDate) ? data.timer.startDate : today();
   _lastTargetRingLiveMin = -1;
 
