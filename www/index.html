@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("neet-command-theme")||"dark";}catch(e){document.documentElement.dataset.theme="dark";}</script>
-<title>NEET COMMAND CENTRE 2027 — v2.9</title>
+<title>NEET COMMAND CENTRE 2027 — v2.9.1</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <style>
 
@@ -824,6 +824,18 @@ td { padding: 11px 10px; border-bottom: 1px solid var(--line); }
 .ai-md-body strong { color: var(--text); }
 .ai-md-head { color: var(--cyan); font-weight: 700; margin: 10px 0 4px; font-size: 13px; }
 .tp-stage-btn { padding: 2px 7px; font-size: 10.5px; border-radius: 7px; border: 1px solid var(--border); background: var(--panel2); color: var(--muted); cursor: pointer; }
+.mi-nav-sticky { position: sticky; top: 0; z-index: 45; background: rgba(9, 15, 24, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 6px 0 8px; margin-bottom: 8px; border-bottom: 1px solid var(--border); }
+:root[data-theme="light"] .mi-nav-sticky { background: rgba(244, 248, 253, .94); }
+.mi-sub-bar { display: none; gap: 6px; flex-wrap: wrap; align-items: center; margin: 0 0 10px; padding: 6px 8px; border-radius: 10px; background: rgba(255,255,255,.04); border: 1px solid var(--border); }
+.mi-sub-bar.show { display: flex; }
+.act-stats-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+.act-stat-box { padding: 7px 10px; border-radius: 10px; background: rgba(255,255,255,.04); border: 1px solid var(--border); }
+.act-stat-box small { display: block; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.act-stat-box strong { display: block; font: 700 13.5px 'DM Mono', monospace; margin-top: 2px; }
+.act-canvas-wrap { position: relative; }
+.act-tooltip { position: absolute; pointer-events: none; z-index: 30; display: none; min-width: 150px; padding: 8px 10px; border-radius: 10px; background: rgba(9,15,24,.96); border: 1px solid var(--cyan); color: #eef6ff; font-size: 11.5px; line-height: 1.45; box-shadow: 0 8px 24px rgba(0,0,0,.45); }
+.act-legend { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 8px; font-size: 11px; color: var(--muted); }
+.act-legend-dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; margin-right: 4px; vertical-align: middle; }
 .tp-stage-btn.done { border-color: var(--lime); background: rgba(196,243,107,.16); color: var(--lime); font-weight: 700; }
 .history-day { border: 1px solid var(--line); border-radius: 13px; padding: 14px; margin-top: 12px; background: #ffffff04; }
 .history-day-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
@@ -939,20 +951,21 @@ td { padding: 11px 10px; border-bottom: 1px solid var(--line); }
 .toast {
   position: fixed;
   bottom: 24px;
-  right: 24px;
+  left: 50%;
+  right: auto;
   background: #d6f7f4;
   color: #071522;
   padding: 11px 16px;
   border-radius: 11px;
   font-size: 12px;
   font-weight: 700;
-  z-index: 210;
+  z-index: 20000 !important;
   opacity: 0;
-  transform: translateY(15px);
+  transform: translate(-50%, 15px);
   transition: .25s;
   pointer-events: none;
 }
-.toast.show { opacity: 1; transform: translateY(0); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 .footer-note { font-size: 10.5px; color: var(--muted); margin-top: 14px; line-height: 1.6; }
 .mobile-menu { display: none; }
@@ -1304,7 +1317,7 @@ td { padding: 11px 10px; border-bottom: 1px solid var(--line); }
   .hero { padding: 18px 15px; }
   .page-title { font-size: 20px; }
   .mobile-bottom-nav { display: grid; }
-  .toast { bottom: 78px; right: 14px; left: 14px; text-align: center; }
+  .toast { bottom: 78px; left: 50%; width: calc(100% - 28px); max-width: 420px; text-align: center; }
   .rating-row { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 480px) {
@@ -2469,7 +2482,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
       <div class="brand-mark">720</div>
       <div>
         <div class="brand-name">COMMAND CENTRE</div>
-        <div class="brand-sub">NEET 2027 / v2.9</div>
+        <div class="brand-sub">NEET 2027 / v2.9.1</div>
       </div>
       <button class="icon-btn sidebar-close-btn" id="closeSidebarBtn" type="button" aria-label="Close menu">✕</button>
     </div>
@@ -2610,9 +2623,34 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
 
       <!-- H) Study Activity Graph -->
       <div class="panel" data-overview-id="activity_graph">
-        <div class="panel-head"><div class="panel-title">Study activity</div><span class="tag">LAST 7 DAYS</span></div>
-        <canvas class="chart" id="activityChart"></canvas>
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">Study activity</div>
+            <div class="small muted" id="activitySubTitle">Subject breakdown vs. daily target</div>
+          </div>
+          <div class="seg-toggle" id="activityRangeBar">
+            <button type="button" class="seg-btn active" data-actrange="7" onclick="setActivityRange(7)">7D</button>
+            <button type="button" class="seg-btn" data-actrange="14" onclick="setActivityRange(14)">14D</button>
+            <button type="button" class="seg-btn" data-actrange="30" onclick="setActivityRange(30)">30D</button>
+          </div>
+        </div>
+        <div class="act-stats-strip" id="activityStatsStrip">
+          <div class="act-stat-box"><small>Period Total</small><strong id="actStatTotal">0m</strong></div>
+          <div class="act-stat-box"><small>Daily Avg</small><strong id="actStatAvg">0m</strong></div>
+          <div class="act-stat-box"><small>Target Hit</small><strong id="actStatHits">0/7 days</strong></div>
+        </div>
+        <div class="act-canvas-wrap">
+          <canvas class="chart" id="activityChart" style="height:205px;cursor:pointer"></canvas>
+          <div class="act-tooltip" id="activityTooltip"></div>
+        </div>
         <div class="chart-labels" id="activityLabels"></div>
+        <div class="act-legend">
+          <span><i class="act-legend-dot" style="background:#c4f36b"></i>Biology</span>
+          <span><i class="act-legend-dot" style="background:#61d9f5"></i>Physics</span>
+          <span><i class="act-legend-dot" style="background:#fbbf24"></i>Chemistry</span>
+          <span><i class="act-legend-dot" style="background:#c084fc"></i>Other</span>
+          <span style="margin-left:auto"><span style="display:inline-block;width:14px;border-top:2px dashed #ff6b9d;vertical-align:middle;margin-right:4px"></span>Daily Target</span>
+        </div>
       </div>
 
       <!-- I) Subject Readiness Box -->
@@ -2685,6 +2723,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
             <div class="panel-title" style="margin-top:3px">Upcoming Tests &amp; Readiness</div>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="btn btn-small" onclick="refreshAppDataNow('Test Prep Hub')" title="Sync &amp; refresh tests">↻ Refresh</button>
             <button type="button" class="btn btn-small btn-lime" onclick="openTestQueueAddPrompt()">+ Add Test to Queue</button>
             <button type="button" class="btn btn-small" onclick="openUpcomingTestModal()">Edit Test &amp; Syllabus</button>
           </div>
@@ -2756,7 +2795,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
           <div style="min-width:0">
             <label class="field-label">SUBJECT &amp; CATEGORY</label>
             <div style="display:flex;gap:6px;flex-wrap:wrap">
-              <select class="field" id="tpSlotSubject" style="flex:1 1 120px;min-width:0"><option>Biology</option><option>Physics</option><option>Chemistry</option><option>General</option></select>
+              <select class="field" id="tpSlotSubject" style="flex:1 1 120px;min-width:0"><option>Biology</option><option>Physics</option><option>Chemistry</option><option>Revision</option><option>General</option></select>
               <select class="field" id="tpSlotCategory" style="flex:1 1 130px;min-width:0"><option value="Self-Study">Self-Study</option><option value="MCQ Practice">MCQ Practice</option><option value="Lecture">Lecture / Class</option><option value="Test">Test</option></select>
             </div>
           </div>
@@ -3132,7 +3171,10 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
       <div class="panel section-gap">
         <div class="panel-head">
           <div class="panel-title">History filters</div>
-          <button type="button" class="btn btn-small" onclick="exportHistoryCSV()">↓ Export CSV</button>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="btn btn-small" onclick="refreshAppDataNow('Study History')">↻ Refresh</button>
+            <button type="button" class="btn btn-small" onclick="exportHistoryCSV()">↓ Export CSV</button>
+          </div>
         </div>
         <div class="history-toolbar">
           <div><label class="field-label">VIEW</label><select class="field" id="historyMode" onchange="renderStudyHistory()"><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option><option value="all">All records</option></select></div>
@@ -3284,32 +3326,42 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
           <div class="panel-title" style="margin-top:2px">NEET Performance Analysis System</div>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <button type="button" class="btn btn-small" onclick="refreshAppDataNow('Mocks')" title="Sync &amp; refresh mocks">↻ Refresh</button>
           <button type="button" class="btn btn-small" id="miUndoBtn" onclick="undoMockChange()" disabled title="Undo last mock change">↶ Undo</button>
           <button type="button" class="btn btn-small" id="miRedoBtn" onclick="redoMockChange()" disabled title="Redo mock change">↷ Redo</button>
-          <button type="button" class="btn btn-small btn-lime" onclick="switchMockTab('predictor')">🏆 Rank Predictor</button>
           <button type="button" class="btn btn-small btn-primary" onclick="switchMockTab('add')">+ Add Mock</button>
         </div>
       </div>
 
-      <!-- 10-Section Navigation Tabs -->
-      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
-        <span class="small muted">Analysing:</span>
-        <button type="button" class="btn btn-small btn-primary mi-scope-btn" data-scope="full" onclick="setMockAnalysisScope('full')">Full Mocks (720)</button>
-        <button type="button" class="btn btn-small mi-scope-btn" data-scope="part" onclick="setMockAnalysisScope('part')">Subject / Part Tests</button>
-        <button type="button" class="btn btn-small mi-scope-btn" data-scope="all" onclick="setMockAnalysisScope('all')">All Tests</button>
+      <!-- Sticky Scope + 5-Tab Option A Navigation -->
+      <div class="mi-nav-sticky">
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:7px">
+          <span class="small muted">Analysing:</span>
+          <button type="button" class="btn btn-small btn-primary mi-scope-btn" data-scope="full" onclick="setMockAnalysisScope('full')">Full Mocks (720)</button>
+          <button type="button" class="btn btn-small mi-scope-btn" data-scope="part" onclick="setMockAnalysisScope('part')">Subject / Part Tests</button>
+          <button type="button" class="btn btn-small mi-scope-btn" data-scope="all" onclick="setMockAnalysisScope('all')">All Tests</button>
+        </div>
+        <div class="mi-tabs-wrap" id="miTabsBar" role="tablist" style="margin-bottom:0">
+          <button type="button" class="mi-tab-btn active" data-migroup="overview" onclick="switchMockTab('overview')">Overview</button>
+          <button type="button" class="mi-tab-btn" data-migroup="deepdive" onclick="switchMockTab('subjects')">Deep Dive</button>
+          <button type="button" class="mi-tab-btn" data-migroup="history" onclick="switchMockTab('history')">History</button>
+          <button type="button" class="mi-tab-btn" data-migroup="predictor" onclick="switchMockTab('predictor')">Predictor &amp; Plan</button>
+          <button type="button" class="mi-tab-btn" data-migroup="ai" onclick="switchMockTab('ai')" style="border-color:rgba(196,243,107,.45);color:var(--lime)">✨ AI Coach</button>
+        </div>
       </div>
-      <div class="mi-tabs-wrap" id="miTabsBar" role="tablist">
-        <button type="button" class="mi-tab-btn active" data-mitab="overview" onclick="switchMockTab('overview')">1. Overview</button>
-        <button type="button" class="mi-tab-btn" data-mitab="add" onclick="switchMockTab('add')">2. Add Mock</button>
-        <button type="button" class="mi-tab-btn" data-mitab="subjects" onclick="switchMockTab('subjects')">3. Subjects</button>
-        <button type="button" class="mi-tab-btn" data-mitab="chapters" onclick="switchMockTab('chapters')">4. Chapters</button>
-        <button type="button" class="mi-tab-btn" data-mitab="mistakes" onclick="switchMockTab('mistakes')">5. Mistakes</button>
-        <button type="button" class="mi-tab-btn" data-mitab="time" onclick="switchMockTab('time')">6. Time</button>
-        <button type="button" class="mi-tab-btn" data-mitab="compare" onclick="switchMockTab('compare')">7. Compare &amp; Graphs</button>
-        <button type="button" class="mi-tab-btn" data-mitab="predictor" onclick="switchMockTab('predictor')">8. Score &amp; Rank Predictor</button>
-        <button type="button" class="mi-tab-btn" data-mitab="planner" onclick="switchMockTab('planner')">9. Improvement Plan</button>
-        <button type="button" class="mi-tab-btn" data-mitab="history" onclick="switchMockTab('history')">10. History &amp; Reports</button>
-        <button type="button" class="mi-tab-btn" data-mitab="ai" onclick="switchMockTab('ai')" style="border-color:rgba(196,243,107,.45);color:var(--lime)">11. ✨ AI Command Centre</button>
+      <div class="mi-sub-bar show" id="miSubBar-overview">
+        <button type="button" class="btn btn-small btn-primary mi-sub-btn" data-mitab="overview" onclick="switchMockTab('overview')">Summary &amp; KPIs</button>
+        <button type="button" class="btn btn-small mi-sub-btn" data-mitab="compare" onclick="switchMockTab('compare')">Compare &amp; Graphs</button>
+      </div>
+      <div class="mi-sub-bar" id="miSubBar-deepdive">
+        <button type="button" class="btn btn-small mi-sub-btn" data-mitab="subjects" onclick="switchMockTab('subjects')">Subjects</button>
+        <button type="button" class="btn btn-small mi-sub-btn" data-mitab="chapters" onclick="switchMockTab('chapters')">Chapters</button>
+        <button type="button" class="btn btn-small mi-sub-btn" data-mitab="mistakes" onclick="switchMockTab('mistakes')">Mistakes</button>
+        <button type="button" class="btn btn-small mi-sub-btn" data-mitab="time" onclick="switchMockTab('time')">Time</button>
+      </div>
+      <div class="mi-sub-bar" id="miSubBar-predictor">
+        <button type="button" class="btn btn-small mi-sub-btn" data-mitab="predictor" onclick="switchMockTab('predictor')">Score &amp; Rank Predictor</button>
+        <button type="button" class="btn btn-small mi-sub-btn" data-mitab="planner" onclick="switchMockTab('planner')">Improvement Plan</button>
       </div>
 
       <!-- PANE 1: PERFORMANCE OVERVIEW -->
@@ -3459,7 +3511,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
           </div>
 
           <div id="singleMockFields" style="display:none">
-            <div class="form-row">
+            <div class="grid grid-3">
               <div><label class="field-label">SUBJECT</label><select class="field" id="mockSubject"><option>Biology</option><option>Physics</option><option>Chemistry</option></select></div>
               <div><label class="field-label">MAX MARKS</label><input class="field" type="number" id="mockMax" value="180" min="1" max="720" oninput="updateLiveMockAccuracy()"></div>
               <div><label class="field-label">MARKS OBTAINED</label><input class="field" type="number" id="mockScore" placeholder="e.g. 145" oninput="updateLiveMockAccuracy()"></div>
@@ -4018,7 +4070,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
               <div style="font:700 12.5px 'Space Grotesk',sans-serif">Daily MCQ Counter Widget</div>
               <div class="small muted">Show or hide the Daily MCQ Counter across Overview, Missions &amp; Chapters</div>
             </div>
-            <label class="switch-row" style="margin:0;cursor:pointer"><input type="checkbox" class="switch-input" id="settingsShowDailyMcqChk" checked onchange="toggleShowDailyMcqCounter(this.checked)"></label>
+            <label class="switch-wrap" style="margin:0;cursor:pointer"><input type="checkbox" class="switch-input" id="settingsShowDailyMcqChk" checked onchange="toggleShowDailyMcqCounter(this.checked)"></label>
           </div>
               <!-- 1-Tap Dashboard Density Preset (Minimal vs Full) -->
           <div style="margin-top:12px;padding:11px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
@@ -4129,6 +4181,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
             </div>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px">
               <button type="button" class="btn btn-small btn-primary" onclick="subscribeIpadWebPush()">Enable Background Push</button>
+              <button type="button" class="btn btn-small" onclick="sendTestIpadWebPush()">Send Test Push</button>
               <span class="small muted" id="ipadPushStatus">Not connected</span>
             </div>
           </div>
@@ -4209,9 +4262,10 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
           </div>
           <div class="small muted" id="cloudSyncStatus" style="margin-top:8px">Cloud status: Connecting...</div>
 
-          <div class="form-row" style="margin-top:14px">
+          <div class="grid grid-3" style="margin-top:14px">
             <button type="button" class="btn btn-primary" onclick="exportData()">↓ Export Backup</button>
-            <label class="btn" style="cursor:pointer">↑ Import Backup<input type="file" id="importFile" accept=".json,application/json" hidden onchange="importData(event)"></label>
+            <button type="button" class="btn" onclick="copyBackupJSON()">📋 Copy JSON</button>
+            <label class="btn" style="cursor:pointer;text-align:center">↑ Import Backup<input type="file" id="importFile" accept=".json,application/json" hidden onchange="importData(event)"></label>
           </div>
           <div class="form-row" style="margin-top:10px">
             <button type="button" class="btn btn-danger" onclick="clearData()">Reset Local Data</button>
@@ -4230,7 +4284,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
               <div style="margin-top:12px">
                 <div class="section-title">System Information</div>
           <div class="metric-line"><span>Application</span><strong>NEET COMMAND CENTRE 2027</strong></div>
-          <div class="metric-line"><span>Version</span><strong style="display:inline-flex;align-items:center;gap:8px">Version 2.9 <button type="button" class="btn btn-small" onclick="openChangelogModal()">Changelog</button> <button type="button" class="btn btn-small" onclick="checkAppUpdate(true)">↻ Check Update</button></strong></div>
+          <div class="metric-line"><span>Version</span><strong style="display:inline-flex;align-items:center;gap:8px">Version 2.9.1 <button type="button" class="btn btn-small" onclick="openChangelogModal()">Changelog</button> <button type="button" class="btn btn-small" onclick="checkAppUpdate(true)">↻ Check Update</button></strong></div>
           <div class="metric-line"><span>Active Profile</span><strong id="settingsProfilePreview">Dr. Xyz</strong></div>
               </div>
             </div>
@@ -4239,7 +4293,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
       </div>
     </section>
 
-    <p class="footer-note">NEET COMMAND CENTRE 2027 · Version 2.9 · Built for personal study tracking. <a href="javascript:void(0)" onclick="openPrivacyPolicyModal()" style="color:var(--cyan);margin-left:6px">Privacy &amp; Safety</a> Not affiliated with NTA.</p>
+    <p class="footer-note">NEET COMMAND CENTRE 2027 · Version 2.9.1 · Built for personal study tracking. <a href="javascript:void(0)" onclick="openPrivacyPolicyModal()" style="color:var(--cyan);margin-left:6px">Privacy &amp; Safety</a> Not affiliated with NTA.</p>
   </main>
 </div>
 
@@ -4927,7 +4981,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
       <label class="field-label">MARKS OBTAINED</label>
       <input class="field" type="number" id="editMockScore" oninput="updateEditMockPreview()">
     </div>
-    <div class="form-row">
+    <div class="grid grid-3">
       <div><label class="field-label">ATTEMPTED Qs</label><input class="field" type="number" id="editMockAttempted" min="0" max="200" oninput="updateEditMockPreview()"></div>
       <div><label class="field-label">CORRECT Qs</label><input class="field" type="number" id="editMockCorrect" min="0" max="200" oninput="updateEditMockPreview()"></div>
       <div><label class="field-label">TIME (MIN)</label><input class="field" type="number" id="editMockTime" min="0" max="360" placeholder="e.g. 180"></div>
@@ -5055,6 +5109,53 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
 </div>
 
 <datalist id="chapterSuggestions"></datalist>
+<div class="modal-overlay" id="tpEditBlockModal" role="dialog" aria-modal="true" style="z-index:265" onclick="if(event.target===this)closeTpEditBlockModal()">
+  <div class="modal-card" style="max-width:460px;width:94%">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <div class="panel-title">Edit Study Block</div>
+      <button type="button" class="icon-btn btn-small" onclick="closeTpEditBlockModal()">×</button>
+    </div>
+    <input type="hidden" id="tpEditBlockDate">
+    <input type="hidden" id="tpEditBlockId">
+    <div class="form-row">
+      <div>
+        <label class="field-label">MODE</label>
+        <select class="field" id="tpEditMode" onchange="document.getElementById('tpEditClockRow').style.display=this.value==='clock'?'grid':'none'">
+          <option value="clock">Clock Slot</option>
+          <option value="flex">Flex Target</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label">DURATION (MINS)</label>
+        <input type="number" class="field" id="tpEditMins" min="10" max="360" value="60">
+      </div>
+    </div>
+    <div class="form-row" id="tpEditClockRow" style="margin-top:8px">
+      <div><label class="field-label">START TIME</label><input type="time" class="field" id="tpEditStart"></div>
+      <div><label class="field-label">END TIME</label><input type="time" class="field" id="tpEditEnd"></div>
+    </div>
+    <div class="form-row" style="margin-top:8px">
+      <div>
+        <label class="field-label">SUBJECT</label>
+        <select class="field" id="tpEditSubject">
+          <option>Biology</option><option>Physics</option><option>Chemistry</option><option>Revision</option><option>General</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label">CATEGORY</label>
+        <select class="field" id="tpEditCategory">
+          <option>Self-Study</option><option>MCQ Practice</option><option>Lecture</option><option>Test</option>
+        </select>
+      </div>
+    </div>
+    <label class="field-label" style="margin-top:8px">CHAPTER / TARGET</label>
+    <input type="text" class="field" id="tpEditTopic" placeholder="e.g. Electrostatics PYQs">
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
+      <button type="button" class="btn" onclick="closeTpEditBlockModal()">Cancel</button>
+      <button type="button" class="btn btn-lime" onclick="saveTpEditBlock()">Save Block</button>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <!-- CORE SYNCHRONOUS APP SCRIPT -->
@@ -5424,7 +5525,9 @@ window.mergeAppData = (localRaw, cloudRaw) => {
     chapters: Array.from(new Set([...(delSecondary.chapters || []), ...(delPrimary.chapters || [])])).slice(-200),
     missions: Array.from(new Set([...(delSecondary.missions || []), ...(delPrimary.missions || [])])).slice(-300),
     revisions: Array.from(new Set([...(delSecondary.revisions || []), ...(delPrimary.revisions || [])])).slice(-300),
-    breaks: Array.from(new Set([...(delSecondary.breaks || []), ...(delPrimary.breaks || [])])).slice(-300)
+    breaks: Array.from(new Set([...(delSecondary.breaks || []), ...(delPrimary.breaks || [])])).slice(-300),
+    testQueue: Array.from(new Set([...(delSecondary.testQueue || []), ...(delPrimary.testQueue || [])])).slice(-150),
+    testBlocks: Array.from(new Set([...(delSecondary.testBlocks || []), ...(delPrimary.testBlocks || [])])).slice(-300)
   };
   const mergeById = (a = [], b = [], delList = []) => {
     const delSet = new Set((delList || []).map(String));
@@ -5481,7 +5584,7 @@ window.mergeAppData = (localRaw, cloudRaw) => {
   if ((!primary.settings || !primary.settings.mockTargetScore || primary.settings.mockTargetScore === 600) && secondary.settings && secondary.settings.mockTargetScore && secondary.settings.mockTargetScore !== 600) {
     mergedSettings.mockTargetScore = secondary.settings.mockTargetScore;
   }
-  mergedSettings.testQueue = mergeById((primary.settings && primary.settings.testQueue) || [], (secondary.settings && secondary.settings.testQueue) || []);
+  mergedSettings.testQueue = mergeById((primary.settings && primary.settings.testQueue) || [], (secondary.settings && secondary.settings.testQueue) || [], mergedDeleted.testQueue);
   if ((!mergedSettings.name || mergedSettings.name === "Dr. Xyz") && (secondary.settings && secondary.settings.name) && secondary.settings.name !== "Dr. Xyz") {
     mergedSettings.name = secondary.settings.name;
   }
@@ -5507,7 +5610,7 @@ window.mergeAppData = (localRaw, cloudRaw) => {
       const out = {};
       const pTT = primary.testTimetables || {}, sTT = secondary.testTimetables || {};
       new Set([...Object.keys(sTT), ...Object.keys(pTT)]).forEach(dt => {
-        out[dt] = mergeById(pTT[dt] || [], sTT[dt] || []);
+        out[dt] = mergeById(pTT[dt] || [], sTT[dt] || [], mergedDeleted.testBlocks);
       });
       return out;
     })(),
@@ -5565,28 +5668,7 @@ function scheduleCloudSync(immediate = false) {
   if (immediate) run();
   else _cloudSyncTimer = setTimeout(run, 1200);
 }
-window.undoLastAction = () => {
-  if (!undoHistory.length) return;
-  redoHistory.push(JSON.stringify(data));
-  data = normalizeData(JSON.parse(undoHistory.pop()));
-  lastSnap = JSON.stringify(data);
-  localStorage.setItem(KEY, lastSnap);
-  updateUndoButtons();
-  refreshAllViews();
-  if (typeof window.syncUserToCloud === "function") window.syncUserToCloud();
-  notify("Undid last change.");
-};
-window.redoLastAction = () => {
-  if (!redoHistory.length) return;
-  undoHistory.push(JSON.stringify(data));
-  data = normalizeData(JSON.parse(redoHistory.pop()));
-  lastSnap = JSON.stringify(data);
-  localStorage.setItem(KEY, lastSnap);
-  updateUndoButtons();
-  refreshAllViews();
-  if (typeof window.syncUserToCloud === "function") window.syncUserToCloud();
-  notify("Redid change.");
-};
+
 
 function notify(msg) {
   const t = document.getElementById("toast");
@@ -5765,41 +5847,103 @@ function inferNotificationTarget(title = "", body = "") {
   if (txt.includes("session") || txt.includes("break") || txt.includes("flow") || txt.includes("exam bell") || txt.includes("bio-clock") || txt.includes("5:00 pm") || txt.includes("almost there") || txt.includes("streak rescue")) return "study";
   return "dashboard";
 }
-async function capScheduleNotification({ id, title, body, at, on, repeats = false, targetPage = "" }) {
-  const ln = getCapLocalNotif();
-  if (!ln) return;
+const DEVICE_PUSH_EP_KEY = "neet_device_push_endpoint";
+function getDevicePushEndpoint() {
+  try { return String(localStorage.getItem(DEVICE_PUSH_EP_KEY) || "").trim(); } catch (e) { return ""; }
+}
+function setDevicePushEndpoint(ep) {
   try {
-    await initCapacitorNotifications();
-    const schedule = { allowWhileIdle: true };
-    if (at) schedule.at = at;
-    if (on) { schedule.on = on; schedule.repeats = repeats; }
-    const resolvedTarget = targetPage || inferNotificationTarget(title, body);
-    await ln.schedule({
-      notifications: [{
-        id: Number(id),
-        title,
-        body,
-        largeBody: body,
-        summaryText: "NEET Command Centre 2027",
-        channelId: "neet_alerts",
-        extra: { title, body, targetPage: resolvedTarget },
-        schedule
-      }]
+    if (ep) localStorage.setItem(DEVICE_PUSH_EP_KEY, String(ep).trim());
+    else localStorage.removeItem(DEVICE_PUSH_EP_KEY);
+  } catch (e) {}
+}
+function normalizePushWorkerUrl(raw) {
+  let u = String(raw || "").trim().replace(/\/+$/, "");
+  if (!u) return "";
+  if (!/^https?:\/\//i.test(u)) u = "https://" + u;
+  return u;
+}
+function getWebPushConfig() {
+  const s = (typeof data !== "undefined" && data && data.settings) || {};
+  const wUrl = normalizePushWorkerUrl(s.pushWorkerUrl || "");
+  const ep = getDevicePushEndpoint();
+  return (wUrl && ep) ? { wUrl, endpoint: ep } : null;
+}
+function nextOccurrenceMs(on) {
+  if (!on || typeof on.hour !== "number" || typeof on.minute !== "number") return 0;
+  const d = new Date();
+  d.setSeconds(0, 0);
+  d.setHours(on.hour, on.minute, 0, 0);
+  if (typeof on.weekday === "number") {
+    const targetDow = (on.weekday - 1 + 7) % 7;
+    const diff = (targetDow - d.getDay() + 7) % 7;
+    d.setDate(d.getDate() + diff);
+    if (d.getTime() <= Date.now()) d.setDate(d.getDate() + 7);
+  } else if (d.getTime() <= Date.now()) {
+    d.setDate(d.getDate() + 1);
+  }
+  return d.getTime();
+}
+async function capScheduleNotification({ id, title, body, at, on, repeats = false, targetPage = "" }) {
+  const resolvedTarget = targetPage || inferNotificationTarget(title, body);
+  const ln = getCapLocalNotif();
+  if (ln) {
+    try {
+      await initCapacitorNotifications();
+      const schedule = { allowWhileIdle: true };
+      if (at) schedule.at = at;
+      if (on) { schedule.on = on; schedule.repeats = repeats; }
+      await ln.schedule({
+        notifications: [{
+          id: Number(id),
+          title,
+          body,
+          largeBody: body,
+          summaryText: "NEET Command Centre 2027",
+          channelId: "neet_alerts",
+          extra: { title, body, targetPage: resolvedTarget },
+          schedule
+        }]
+      });
+    } catch (e) {}
+    return;
+  }
+  const wp = getWebPushConfig();
+  if (!wp) return;
+  const fireAt = at ? (at instanceof Date ? at.getTime() : Number(at)) : (on ? nextOccurrenceMs(on) : 0);
+  if (!fireAt || fireAt <= Date.now()) return;
+  try {
+    await fetch(`${wp.wUrl}/schedule`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: Number(id), endpoint: wp.endpoint, title, body, targetPage: resolvedTarget, fireAt, repeats: Boolean(repeats), on: on || null })
     });
   } catch (e) {}
 }
 async function capCancelNotifications(ids) {
   const ln = getCapLocalNotif();
-  if (!ln) return;
+  if (ln) {
+    try {
+      await ln.cancel({ notifications: ids.map(id => ({ id: Number(id) })) });
+    } catch (e) {}
+    return;
+  }
+  const wp = getWebPushConfig();
+  if (!wp || !Array.isArray(ids) || !ids.length) return;
   try {
-    await ln.cancel({ notifications: ids.map(id => ({ id: Number(id) })) });
+    await fetch(`${wp.wUrl}/cancel`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ endpoint: wp.endpoint, ids })
+    });
   } catch (e) {}
 }
 let _capInitDone = false;
 async function syncCapacitorDailyAlarms() {
   const ln = getCapLocalNotif();
-  if (!ln) return;
-  if (!_capInitDone) {
+  const wp = !ln ? getWebPushConfig() : null;
+  if (!ln && !wp) return;
+  if (ln && !_capInitDone) {
     _capInitDone = await initCapacitorNotifications();
   }
   const rem = (data && data.settings && data.settings.reminders) || {};
@@ -5809,7 +5953,7 @@ async function syncCapacitorDailyAlarms() {
     CAP_NOTIF_IDS.MORNING_BRIEF, CAP_NOTIF_IDS.MOCK_CADENCE, CAP_NOTIF_IDS.WEEKLY_AUDIT,
     CAP_NOTIF_IDS.MILESTONE
   ];
-  await capCancelNotifications(allDailyIds);
+  if (ln) await capCancelNotifications(allDailyIds);
 
   const toSchedule = [];
   const targetMins = Math.max(15, Number(data.settings.dailyTargetMinutes) || 360);
@@ -5968,7 +6112,30 @@ async function syncCapacitorDailyAlarms() {
     }
   });
   try {
-    if (toSchedule.length) await ln.schedule({ notifications: toSchedule });
+    if (ln && toSchedule.length) {
+      await ln.schedule({ notifications: toSchedule });
+    } else if (wp) {
+      const alarms = toSchedule.map(item => {
+        const sch = item.schedule || {};
+        const fireAt = sch.at ? (sch.at instanceof Date ? sch.at.getTime() : Number(sch.at)) : (sch.on ? nextOccurrenceMs(sch.on) : 0);
+        if (!fireAt || fireAt <= Date.now()) return null;
+        const tp = (item.extra && item.extra.targetPage) || targetForId(item.id);
+        return {
+          id: Number(item.id),
+          title: item.title,
+          body: item.body,
+          targetPage: tp,
+          fireAt,
+          repeats: Boolean(sch.repeats),
+          on: sch.on || null
+        };
+      }).filter(Boolean);
+      await fetch(`${wp.wUrl}/sync-schedule`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ endpoint: wp.endpoint, cancelIds: allDailyIds, alarms })
+      }).catch(() => {});
+    }
   } catch (e) {}
 }
 
@@ -6578,7 +6745,12 @@ function updateCountdown() {
   }
   const now = new Date();
   const ovd = document.getElementById("overviewFullDate");
-  if (ovd) ovd.textContent = now.toLocaleDateString("en-IN", { weekday: "long", day: "2-digit", month: "long", year: "numeric" });
+  if (ovd) {
+    const sNow = typeof studyNow === "function" ? studyNow() : now;
+    const calStr = now.toLocaleDateString("en-IN", { weekday: "long", day: "2-digit", month: "long", year: "numeric" });
+    const studyStr = sNow.toLocaleDateString("en-IN", { day: "2-digit", month: "short" });
+    ovd.textContent = (localDateString(sNow) !== localDateString(now)) ? `${calStr} (Study Day: ${studyStr})` : calStr;
+  }
   const ovc = document.getElementById("overviewLiveClock");
   if (ovc) ovc.textContent = now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true });
 }
@@ -8645,7 +8817,23 @@ window.redoMockChange = () => {
 window.switchMockTab = (tab) => {
   if (tab === "ai" && typeof window.loadAiCommandSettingsUI === "function") window.loadAiCommandSettingsUI();
   _miActiveTab = tab;
-  document.querySelectorAll("#miTabsBar .mi-tab-btn").forEach(b => b.classList.toggle("active", b.dataset.mitab === tab));
+  const groupMap = {
+    overview: "overview", compare: "overview",
+    subjects: "deepdive", chapters: "deepdive", mistakes: "deepdive", time: "deepdive",
+    history: "history",
+    predictor: "predictor", planner: "predictor",
+    ai: "ai", add: ""
+  };
+  const grp = groupMap[tab] || "";
+  document.querySelectorAll("#miTabsBar .mi-tab-btn").forEach(b => b.classList.toggle("active", b.dataset.migroup === grp));
+  ["overview", "deepdive", "predictor"].forEach(g => {
+    const bar = document.getElementById("miSubBar-" + g);
+    if (bar) bar.classList.toggle("show", grp === g);
+  });
+  document.querySelectorAll("#mocks .mi-sub-btn").forEach(b => {
+    const isAct = b.dataset.mitab === tab;
+    b.classList.toggle("btn-primary", isAct);
+  });
   document.querySelectorAll("#mocks .mi-pane").forEach(p => p.classList.toggle("active", p.id === "miPane-" + tab));
   if (tab === "compare") renderSelectedProgressionGraph();
   if (tab === "history" && typeof renderMockHistory === "function") renderMockHistory();
@@ -8721,10 +8909,15 @@ window.syncDetailedToQuick = () => {
   const mType = (document.getElementById("mockType") && document.getElementById("mockType").value) || "full";
   let sumAtt = 0, sumCor = 0, sumScore = 0, sumTime = 0, anyDet = false;
   [["mockPhy","detPhy"],["mockChem","detChem"],["mockBot","detBot"],["mockZoo","detZoo"]].forEach(([mId, pref]) => {
-    const att = Number(document.getElementById(pref + "Att").value) || 0;
-    const cor = Number(document.getElementById(pref + "Cor").value) || 0;
-    const tm = Number(document.getElementById(pref + "Time").value) || 0;
-    if (att > 0 && cor >= 0 && cor <= att) {
+    const attEl = document.getElementById(pref + "Att");
+    const corEl = document.getElementById(pref + "Cor");
+    const tmEl = document.getElementById(pref + "Time");
+    const attRaw = attEl ? attEl.value : "";
+    const corRaw = corEl ? corEl.value : "";
+    const att = attRaw !== "" ? Number(attRaw) : (corRaw !== "" ? Number(corRaw) : 0);
+    const cor = corRaw !== "" ? Number(corRaw) : 0;
+    const tm = tmEl ? (Number(tmEl.value) || 0) : 0;
+    if ((attRaw !== "" || corRaw !== "") && att >= 0 && cor >= 0 && cor <= att) {
       anyDet = true;
       const sc = MockCalc.calcScore(cor, att - cor);
       if (mType === "full" && document.getElementById(mId)) document.getElementById(mId).value = sc;
@@ -8733,26 +8926,63 @@ window.syncDetailedToQuick = () => {
     }
     if (tm > 0) sumTime += tm;
   });
-  if (!anyDet) {
-    if (mType !== "full") {
-      const qAtt = Number(document.getElementById("mockAttempted").value) || 0;
-      const qCor = Number(document.getElementById("mockCorrect").value) || 0;
-      if (qAtt > 0 && qCor >= 0 && qCor <= qAtt) {
-        document.getElementById("mockScore").value = MockCalc.calcScore(qCor, qAtt - qCor);
-        updateLiveMockAccuracy();
-        return notify("Auto-filled Subject Test marks from Attempted & Correct Qs!");
-      }
+  if (anyDet) {
+    if (mType !== "full" && document.getElementById("mockScore")) document.getElementById("mockScore").value = sumScore;
+    if (document.getElementById("mockAttempted")) document.getElementById("mockAttempted").value = sumAtt;
+    if (document.getElementById("mockCorrect")) document.getElementById("mockCorrect").value = sumCor;
+    if (sumTime > 0 && document.getElementById("mockTotalTime")) document.getElementById("mockTotalTime").value = sumTime;
+    updateLiveFullMockPreview(); updateLiveMockAccuracy();
+    return notify("Auto-filled marks & totals from Subject Breakdown!");
+  }
+  const chRows = document.querySelectorAll("#mockChapterPerfBox .mock-ch-perf-row");
+  let chAny = false, chAsked = 0, chAtt = 0, chCor = 0, chInc = 0;
+  const subjScores = { Physics: 0, Chemistry: 0, Biology: 0 };
+  const subjHas = { Physics: false, Chemistry: false, Biology: false };
+  chRows.forEach(row => {
+    const aV = row.querySelector(".ch-asked-inp") ? row.querySelector(".ch-asked-inp").value : "";
+    const cV = row.querySelector(".ch-cor-inp") ? row.querySelector(".ch-cor-inp").value : "";
+    const iV = row.querySelector(".ch-inc-inp") ? row.querySelector(".ch-inc-inp").value : "";
+    const uV = row.querySelector(".ch-unatt-inp") ? row.querySelector(".ch-unatt-inp").value : "";
+    if (aV === "" && cV === "" && iV === "" && uV === "") return;
+    chAny = true;
+    const cor = Math.max(0, Number(cV) || 0);
+    const unatt = uV !== "" ? Math.max(0, Number(uV) || 0) : null;
+    const asked = aV !== "" ? Math.max(0, Number(aV) || 0) : (cor + (Number(iV) || 0) + (unatt || 0));
+    const inc = iV !== "" ? Math.max(0, Number(iV) || 0) : (unatt !== null ? Math.max(0, asked - cor - unatt) : Math.max(0, asked - cor));
+    const att = cor + inc;
+    chAsked += asked; chAtt += att; chCor += cor; chInc += inc;
+    const chObj = (data.chapters || []).find(c => c.name.toLowerCase() === (row.dataset.chname || "").toLowerCase());
+    const sb = (chObj && subjScores.hasOwnProperty(chObj.subject)) ? chObj.subject : "Biology";
+    subjScores[sb] += MockCalc.calcScore(cor, inc);
+    subjHas[sb] = true;
+  });
+  if (chAny) {
+    const totSc = MockCalc.calcScore(chCor, chInc);
+    if (mType === "full") {
+      if (subjHas.Physics && document.getElementById("mockPhy")) document.getElementById("mockPhy").value = subjScores.Physics;
+      if (subjHas.Chemistry && document.getElementById("mockChem")) document.getElementById("mockChem").value = subjScores.Chemistry;
+      if (subjHas.Biology && document.getElementById("mockBot")) document.getElementById("mockBot").value = subjScores.Biology;
+    } else if (document.getElementById("mockScore")) {
+      document.getElementById("mockScore").value = totSc;
     }
-    return notify("Enter attempted & correct counts in the breakdown table (or Total Attempted & Correct) first.");
+    if (chAsked > 0 && document.getElementById("mockTotalQs")) document.getElementById("mockTotalQs").value = chAsked;
+    if (document.getElementById("mockAttempted")) document.getElementById("mockAttempted").value = chAtt;
+    if (document.getElementById("mockCorrect")) document.getElementById("mockCorrect").value = chCor;
+    updateLiveFullMockPreview(); updateLiveMockAccuracy();
+    return notify(`Auto-filled from Chapter Breakdown (${totSc} marks, ${chCor}/${chAtt} correct)!`);
   }
-  if (mType !== "full" && document.getElementById("mockScore")) {
-    document.getElementById("mockScore").value = sumScore;
+  const qAtt = Number(document.getElementById("mockAttempted") && document.getElementById("mockAttempted").value) || 0;
+  const qCor = Number(document.getElementById("mockCorrect") && document.getElementById("mockCorrect").value) || 0;
+  if (qAtt > 0 && qCor >= 0 && qCor <= qAtt) {
+    const sc = MockCalc.calcScore(qCor, qAtt - qCor);
+    if (mType !== "full" && document.getElementById("mockScore")) {
+      document.getElementById("mockScore").value = sc;
+      updateLiveMockAccuracy();
+      return notify(`Auto-filled marks (${sc}) from Attempted & Correct Qs!`);
+    }
+    return notify(`Calculated total score is ${sc} marks (${qCor} correct, ${qAtt - qCor} wrong). Enter subject breakdown to split across Phy/Chem/Bio.`);
   }
-  document.getElementById("mockAttempted").value = sumAtt;
-  document.getElementById("mockCorrect").value = sumCor;
-  if (sumTime > 0) document.getElementById("mockTotalTime").value = sumTime;
-  updateLiveFullMockPreview(); updateLiveMockAccuracy();
-  notify("Auto-filled marks and totals from breakdown!");
+  notify("Enter counts in Subject Breakdown, Chapter Breakdown, or Attempted & Correct Qs first.");
 };
 
 window.addMock = () => {
@@ -8820,14 +9050,23 @@ window.addMock = () => {
   if (chPerfEls.length) {
     for (const row of chPerfEls) {
       const chName = row.dataset.chname || "";
-      const askedRaw = row.querySelector(".ch-asked-inp").value;
-      const corRaw = row.querySelector(".ch-cor-inp").value;
-      if (askedRaw === "" || corRaw === "") return notify(`Enter Total Asked & Correct for "${chName}" (mandatory for selected chapters).`);
-      const asked = Math.max(0, Math.round(Number(askedRaw)));
-      const cor = Math.max(0, Math.round(Number(corRaw)));
-      if (asked <= 0) return notify(`Total Asked must be at least 1 for "${chName}".`);
-      if (cor > asked) return notify(`Correct (${cor}) cannot exceed Total Asked (${asked}) for "${chName}".`);
-      chPerfRows.push({ name: chName, asked, correct: cor });
+      const askedRaw = row.querySelector(".ch-asked-inp") ? row.querySelector(".ch-asked-inp").value.trim() : "";
+      const corRaw = row.querySelector(".ch-cor-inp") ? row.querySelector(".ch-cor-inp").value.trim() : "";
+      const incRaw = row.querySelector(".ch-inc-inp") ? row.querySelector(".ch-inc-inp").value.trim() : "";
+      const unattRaw = row.querySelector(".ch-unatt-inp") ? row.querySelector(".ch-unatt-inp").value.trim() : "";
+      if (askedRaw === "" && corRaw === "" && incRaw === "" && unattRaw === "") continue;
+      const cor = corRaw !== "" ? Math.max(0, Math.round(Number(corRaw))) : null;
+      const inc = incRaw !== "" ? Math.max(0, Math.round(Number(incRaw))) : null;
+      const unatt = unattRaw !== "" ? Math.max(0, Math.round(Number(unattRaw))) : null;
+      const asked = askedRaw !== "" ? Math.max(0, Math.round(Number(askedRaw))) : ((cor || 0) + (inc || 0) + (unatt || 0));
+      if (asked > 0 && ((cor || 0) + (inc || 0) + (unatt || 0)) > asked) {
+        return notify(`Correct + Incorrect + Unattempted cannot exceed Asked (${asked}) for "${chName}".`);
+      }
+      const entry = { name: chName, asked };
+      if (cor !== null) entry.correct = cor;
+      if (inc !== null) entry.incorrect = inc;
+      if (unatt !== null) entry.unattempted = unatt;
+      chPerfRows.push(entry);
     }
   }
   const rankRaw = document.getElementById("mockClassRank") ? Number(document.getElementById("mockClassRank").value) : 0;
@@ -8886,8 +9125,6 @@ window.addMock = () => {
   ["mockTotalTime","mockClassRank","mockTotalStudents","misConceptual","misSilly","misTime","misGuess","misNotes"].forEach(id => {
     const el = document.getElementById(id); if (el) el.value = "";
   });
-  _miDraftQLogs = [];
-  renderDraftQuestionLogs();
   updateDetailedPreview();
   renderSyllabusChips("mockTopics", "mockTopicsChips");
   if (typeof renderMockChapterPerfInputs === "function") renderMockChapterPerfInputs();
@@ -9312,7 +9549,7 @@ function renderMockSubjects(testsList) {
 function getChapterMockCounts() {
   const counts = {};
   data.mocks.forEach(m => {
-    (m.topics || "").split(",").map(t => t.trim().toLowerCase()).filter(Boolean).forEach(t => {
+    parseTopicsList(m.topics || "").map(t => t.toLowerCase()).forEach(t => {
       counts[t] = (counts[t] || 0) + 1;
     });
   });
@@ -10128,25 +10365,58 @@ function buildAnonymizedAiPayload() {
     (m.chapterPerformance || []).forEach(cp => {
       const k = (cp.name || "").trim();
       if (!k) return;
-      if (!mockChAgg[k]) mockChAgg[k] = { chapter: k, asked: 0, correct: 0, tests: 0 };
+      if (!mockChAgg[k]) mockChAgg[k] = { chapter: k, asked: 0, correct: 0, incorrect: 0, unattempted: 0, tests: 0 };
       mockChAgg[k].asked += Number(cp.asked) || 0;
-      mockChAgg[k].correct += Number(cp.correct) || 0;
+      if (cp.correct != null) mockChAgg[k].correct += Number(cp.correct) || 0;
+      if (cp.incorrect != null) mockChAgg[k].incorrect += Number(cp.incorrect) || 0;
+      if (cp.unattempted != null) mockChAgg[k].unattempted += Number(cp.unattempted) || 0;
       mockChAgg[k].tests += 1;
     });
   });
   const testChapterAccuracy = Object.values(mockChAgg)
     .filter(x => x.asked > 0)
-    .map(x => ({ chapter: x.chapter, asked: x.asked, correct: x.correct, accPct: Math.round((x.correct / x.asked) * 100), tests: x.tests }))
+    .map(x => ({
+      chapter: x.chapter, asked: x.asked, correct: x.correct,
+      incorrect: x.incorrect, unattempted: x.unattempted,
+      accPct: Math.round((x.correct / x.asked) * 100), tests: x.tests
+    }))
     .sort((a, b) => a.accPct - b.accPct)
-    .slice(0, 12);
+    .slice(0, 15);
   const weakChaps = (data.chapters || [])
     .filter(c => c.attempted >= 5)
     .map(c => ({ name: c.name, subject: c.subject, acc: Math.round((c.correct / c.attempted) * 100), attempted: c.attempted }))
     .sort((a, b) => a.acc - b.acc).slice(0, 8);
-  const recentFulls = (data.mocks || []).filter(m => !m.type || m.type === "full" || Number(m.maxMarks) === 720).slice(-6).map(m => ({
-    date: m.date, name: m.name, total: m.total, phy: m.phy, chem: m.chem, bot: m.bot, zoo: m.zoo,
-    difficulty: m.difficulty || "Moderate", accuracy: m.accuracy, rank: m.rank || null
-  }));
+  const formatMockForAi = (m) => {
+    const o = {
+      date: m.date,
+      name: m.name,
+      type: m.type || "full",
+      total: m.total,
+      maxMarks: m.maxMarks || 720,
+      difficulty: m.difficulty || "Moderate"
+    };
+    if (m.subject) o.subject = m.subject;
+    if (m.provider) o.provider = m.provider;
+    if (m.phy != null) o.phy = m.phy;
+    if (m.chem != null) o.chem = m.chem;
+    if (m.bot != null) o.bot = m.bot;
+    if (m.zoo != null) o.zoo = m.zoo;
+    if (m.totalQ != null) o.totalQ = m.totalQ;
+    if (m.attempted != null && m.attempted > 0) o.attempted = m.attempted;
+    if (m.correct != null && m.correct > 0) o.correct = m.correct;
+    if (m.accuracy != null) o.accuracy = m.accuracy;
+    if (m.totalTimeMins) o.totalTimeMins = m.totalTimeMins;
+    if (m.rank) o.rank = m.rank;
+    if (m.totalStudents) o.totalStudents = m.totalStudents;
+    if (m.batchHighest != null) o.batchHighest = m.batchHighest;
+    if (m.subjectStats) o.subjectStats = m.subjectStats;
+    if (m.mistakes) o.mistakes = m.mistakes;
+    if (m.topics) o.topics = m.topics;
+    if (Array.isArray(m.chapterPerformance) && m.chapterPerformance.length) o.chapterPerformance = m.chapterPerformance;
+    return o;
+  };
+  const recentFulls = (data.mocks || []).filter(m => !m.type || m.type === "full" || Number(m.maxMarks) === 720).slice(-6).map(formatMockForAi);
+  const recentAllTests = (data.mocks || []).slice(-12).map(formatMockForAi);
   return {
     targetScore: Number(data.settings && data.settings.mockTargetScore) || 650,
     examDate: (data.settings && data.settings.examDate) || "2027-05-02",
@@ -10158,6 +10428,7 @@ function buildAnonymizedAiPayload() {
     mistakeWhatIf: intel.mistakeWhatIf,
     rankStats: intel.rankStats,
     recentFullMocks: recentFulls,
+    recentAllTests,
     weakestChapters: weakChaps,
     testChapterAccuracy
   };
@@ -10266,20 +10537,30 @@ window.renderMockChapterPerfInputs = () => {
   const box = document.getElementById("mockChapterPerfBox");
   const inp = document.getElementById("mockTopics");
   if (!box || !inp) return;
-  const names = (inp.value || "").split(",").map(s => s.trim()).filter(Boolean);
+  const names = parseTopicsList(inp.value || "");
   if (!names.length) { box.style.display = "none"; box.innerHTML = ""; return; }
   const prevVals = {};
   box.querySelectorAll(".mock-ch-perf-row").forEach(r => {
-    prevVals[r.dataset.chname] = { a: r.querySelector(".ch-asked-inp").value, c: r.querySelector(".ch-cor-inp").value };
+    prevVals[r.dataset.chname] = {
+      a: r.querySelector(".ch-asked-inp") ? r.querySelector(".ch-asked-inp").value : "",
+      c: r.querySelector(".ch-cor-inp") ? r.querySelector(".ch-cor-inp").value : "",
+      i: r.querySelector(".ch-inc-inp") ? r.querySelector(".ch-inc-inp").value : "",
+      u: r.querySelector(".ch-unatt-inp") ? r.querySelector(".ch-unatt-inp").value : ""
+    };
   });
   box.style.display = "block";
-  box.innerHTML = `<div class="field-label" style="color:var(--lime);margin-bottom:6px">CHAPTER-WISE TEST ACCURACY (MANDATORY FOR AI &amp; ANALYTICS)</div>
+  box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+      <div class="field-label" style="color:var(--lime);margin:0">CHAPTER-WISE BREAKDOWN (ALL FIELDS OPTIONAL)</div>
+      <button type="button" class="btn btn-small" onclick="syncDetailedToQuick()">↑ Auto-fill Marks</button>
+    </div>
     <div style="display:grid;gap:6px">${names.map(nm => {
-      const pv = prevVals[nm] || { a: "", c: "" };
-      return `<div class="mock-ch-perf-row" data-chname="${esc(nm)}" style="display:grid;grid-template-columns:1fr 82px 82px;gap:6px;align-items:center;padding:6px 8px;border-radius:9px;background:rgba(196,243,107,.06);border:1px solid rgba(196,243,107,.22)">
-        <span class="small" style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(nm)}</span>
-        <input type="number" class="field ch-asked-inp" min="1" max="180" placeholder="Asked" value="${esc(pv.a)}" style="padding:5px 7px;font-size:12px">
-        <input type="number" class="field ch-cor-inp" min="0" max="180" placeholder="Correct" value="${esc(pv.c)}" style="padding:5px 7px;font-size:12px">
+      const pv = prevVals[nm] || { a: "", c: "", i: "", u: "" };
+      return `<div class="mock-ch-perf-row" data-chname="${esc(nm)}" style="display:grid;grid-template-columns:minmax(100px,1.4fr) repeat(4,minmax(52px,68px));gap:5px;align-items:center;padding:6px 8px;border-radius:9px;background:rgba(196,243,107,.06);border:1px solid rgba(196,243,107,.22)">
+        <span class="small" style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(nm)}">${esc(nm)}</span>
+        <input type="number" class="field ch-asked-inp" min="0" max="180" placeholder="Asked" value="${esc(pv.a)}" style="padding:5px 6px;font-size:11.5px">
+        <input type="number" class="field ch-cor-inp" min="0" max="180" placeholder="Cor" value="${esc(pv.c)}" style="padding:5px 6px;font-size:11.5px">
+        <input type="number" class="field ch-inc-inp" min="0" max="180" placeholder="Inc" value="${esc(pv.i)}" style="padding:5px 6px;font-size:11.5px">
+        <input type="number" class="field ch-unatt-inp" min="0" max="180" placeholder="Unatt" value="${esc(pv.u)}" style="padding:5px 6px;font-size:11.5px">
       </div>`;
     }).join("")}</div>`;
 };
@@ -11835,24 +12116,125 @@ window.shareParentReportNative = async () => {
   window.downloadParentReportPNG();
 };
 
-/* Dashboard & Chart */
+/* Dashboard & Chart (v2.9.1 Stacked Subject Bars + Daily Target + 7D/14D/30D + Tooltip) */
+window._activityRangeDays = 7;
+window._activityBarMeta = [];
+window.setActivityRange = (days) => {
+  window._activityRangeDays = [7, 14, 30].includes(Number(days)) ? Number(days) : 7;
+  document.querySelectorAll("#activityRangeBar .seg-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.actrange) === window._activityRangeDays));
+  drawActivity();
+};
 function drawActivity() {
   const canvas = document.getElementById("activityChart"); if (!canvas) return;
-  const w = canvas.clientWidth || 360, h = 185, dpr = window.devicePixelRatio || 1;
+  const days = window._activityRangeDays || 7;
+  const w = canvas.clientWidth || 360, h = 205, dpr = window.devicePixelRatio || 1;
   canvas.width = w * dpr; canvas.height = h * dpr;
   const ctx = canvas.getContext("2d"); ctx.scale(dpr, dpr);
-  const vals = [], labels = [];
-  for (let i = 6; i >= 0; i--) {
-    const d = new Date(); d.setDate(d.getDate() - i); const k = dateKey(d);
-    vals.push(data.sessions.filter(s => s.date === k).reduce((a, s) => a + (Number(s.minutes) || 0), 0));
-    labels.push(d.toLocaleDateString("en", { weekday: "short" }));
+  const targetMins = Math.max(15, Number(data.settings && data.settings.dailyTargetMinutes) || 360);
+  const baseDate = typeof studyNow === "function" ? studyNow() : new Date();
+  const rows = [];
+  let sumAll = 0, hitCount = 0;
+  for (let i = days - 1; i >= 0; i--) {
+    const d = new Date(baseDate); d.setDate(d.getDate() - i);
+    const k = dateKey(d);
+    const dayS = (data.sessions || []).filter(s => s.date === k);
+    const bio = dayS.filter(s => s.subject === "Biology").reduce((a, s) => a + (Number(s.minutes) || 0), 0);
+    const phy = dayS.filter(s => s.subject === "Physics").reduce((a, s) => a + (Number(s.minutes) || 0), 0);
+    const chem = dayS.filter(s => s.subject === "Chemistry").reduce((a, s) => a + (Number(s.minutes) || 0), 0);
+    const other = dayS.filter(s => !["Biology","Physics","Chemistry"].includes(s.subject)).reduce((a, s) => a + (Number(s.minutes) || 0), 0);
+    const total = bio + phy + chem + other;
+    const lect = dayS.filter(s => s.category === "Lecture").reduce((a, s) => a + (Number(s.minutes) || 0), 0);
+    const selfM = Math.max(0, total - lect);
+    sumAll += total;
+    if (total >= targetMins) hitCount++;
+    const shortLbl = days <= 7 ? d.toLocaleDateString("en", { weekday: "short" }) : `${d.getDate()}/${d.getMonth() + 1}`;
+    const fullLbl = d.toLocaleDateString("en", { weekday: "short", day: "numeric", month: "short" });
+    rows.push({ k, shortLbl, fullLbl, bio, phy, chem, other, total, lect, selfM });
   }
-  const max = Math.max(60, ...vals), L = 10, R = w - 10, T = 16, B = h - 22;
-  const pts = vals.map((v, i) => ({ x: L + (R - L) * i / 6, y: B - (v / max) * (B - T) }));
-  ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
-  ctx.strokeStyle = "#61d9f5"; ctx.lineWidth = 2.5; ctx.stroke();
-  pts.forEach(p => { ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fillStyle = "#c4f36b"; ctx.fill(); });
-  document.getElementById("activityLabels").innerHTML = labels.map(x => `<span>${x}</span>`).join("");
+  const elTot = document.getElementById("actStatTotal"); if (elTot) elTot.textContent = formatStudyTime(sumAll);
+  const elAvg = document.getElementById("actStatAvg"); if (elAvg) elAvg.textContent = formatStudyTime(Math.round(sumAll / days));
+  const elHit = document.getElementById("actStatHits"); if (elHit) elHit.textContent = `${hitCount}/${days} days`;
+
+  const maxVal = Math.max(targetMins * 1.12, 60, ...rows.map(r => r.total));
+  const L = 34, R = w - 10, T = 14, B = h - 14;
+  const chartW = Math.max(40, R - L), chartH = Math.max(40, B - T);
+
+  // Y-axis gridlines
+  ctx.font = "10px 'DM Mono', monospace";
+  ctx.fillStyle = "rgba(154,176,196,.75)";
+  ctx.strokeStyle = "rgba(154,176,196,.12)";
+  ctx.lineWidth = 1;
+  [0, 0.5, 1].forEach(frac => {
+    const y = B - frac * chartH;
+    ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(R, y); ctx.stroke();
+    const hrs = ((frac * maxVal) / 60).toFixed(frac === 0 ? 0 : 1) + "h";
+    ctx.fillText(hrs, 2, y + 3);
+  });
+
+  // Stacked bars
+  const slotW = chartW / days;
+  const barW = Math.max(4, Math.min(26, slotW * 0.62));
+  const segColors = [["bio", "#c4f36b"], ["phy", "#61d9f5"], ["chem", "#fbbf24"], ["other", "#c084fc"]];
+  window._activityBarMeta = [];
+  rows.forEach((r, idx) => {
+    const cx = L + slotW * idx + slotW / 2;
+    const x = cx - barW / 2;
+    let curY = B;
+    segColors.forEach(([key, col]) => {
+      const val = r[key];
+      if (!val) return;
+      const segH = (val / maxVal) * chartH;
+      ctx.fillStyle = col;
+      ctx.fillRect(x, curY - segH, barW, Math.max(1.5, segH));
+      curY -= segH;
+    });
+    if (r.total === 0) {
+      ctx.fillStyle = "rgba(154,176,196,.18)";
+      ctx.fillRect(x, B - 2, barW, 2);
+    }
+    window._activityBarMeta.push({ x: L + slotW * idx, w: slotW, cx, row: r });
+  });
+
+  // Dashed Daily Target Line
+  const targetY = B - (targetMins / maxVal) * chartH;
+  ctx.save();
+  ctx.setLineDash([5, 4]);
+  ctx.strokeStyle = "#ff6b9d";
+  ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.moveTo(L, targetY); ctx.lineTo(R, targetY); ctx.stroke();
+  ctx.restore();
+
+  // X-axis labels
+  const lblEl = document.getElementById("activityLabels");
+  if (lblEl) {
+    const step = days <= 7 ? 1 : (days <= 14 ? 2 : 5);
+    lblEl.style.paddingLeft = L + "px";
+    lblEl.innerHTML = rows.map((r, i) => `<span>${(i % step === 0 || i === days - 1) ? r.shortLbl : ""}</span>`).join("");
+  }
+
+  // Bind hover/tap tooltip once
+  if (!canvas.dataset.tipBound) {
+    canvas.dataset.tipBound = "1";
+    const showTip = (clientX, clientY) => {
+      const tip = document.getElementById("activityTooltip"); if (!tip) return;
+      const rect = canvas.getBoundingClientRect();
+      const mx = clientX - rect.left;
+      const hit = (window._activityBarMeta || []).find(b => mx >= b.x && mx <= b.x + b.w);
+      if (!hit) { tip.style.display = "none"; return; }
+      const r = hit.row;
+      tip.innerHTML = `<strong>${esc(r.fullLbl)}</strong> · <span style="color:var(--lime)">${formatStudyTime(r.total)}</span><br>`
+        + `Bio ${formatStudyTime(r.bio)} · Phy ${formatStudyTime(r.phy)} · Chem ${formatStudyTime(r.chem)}`
+        + (r.other ? ` · Other ${formatStudyTime(r.other)}` : "")
+        + `<br><span style="color:var(--muted)">Self: ${formatStudyTime(r.selfM)} · Lecture: ${formatStudyTime(r.lect)}</span>`;
+      tip.style.display = "block";
+      const leftPos = Math.min(Math.max(8, hit.cx - 80), Math.max(8, rect.width - 175));
+      tip.style.left = leftPos + "px";
+      tip.style.top = "6px";
+    };
+    canvas.addEventListener("mousemove", e => showTip(e.clientX, e.clientY));
+    canvas.addEventListener("click", e => showTip(e.clientX, e.clientY));
+    canvas.addEventListener("mouseleave", () => { const tip = document.getElementById("activityTooltip"); if (tip) tip.style.display = "none"; });
+  }
 }
 function renderDashboard() {
   if (typeof renderYesterdayReflectionBanner === "function") renderYesterdayReflectionBanner();
@@ -11913,11 +12295,59 @@ window.copyUserUid = () => {
   if (!v || v.includes("Sign in")) return notify("Sign in first.");
   copyTextSafe(v, "Your UID copied!");
 };
-window.exportData = () => {
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
-  a.download = `neet-command-centre-backup-${today()}.json`; a.click();
-  notify("Backup JSON exported.");
+window.exportData = async () => {
+  const jsonStr = JSON.stringify(data, null, 2);
+  const fileName = `neet-command-centre-backup-${today()}.json`;
+  try {
+    if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) {
+      const fsPlugin = window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem;
+      const sharePlugin = window.Capacitor.Plugins && window.Capacitor.Plugins.Share;
+      if (fsPlugin) {
+        const res = await fsPlugin.writeFile({ path: fileName, data: jsonStr, directory: "CACHE", encoding: "utf8" });
+        if (sharePlugin && res && res.uri) {
+          await sharePlugin.share({ title: "NEET Command Centre Backup", url: res.uri, dialogTitle: "Save Backup JSON" });
+          return notify("Backup ready to save/share!");
+        }
+      }
+    }
+  } catch (e) {}
+  try {
+    const file = new File([jsonStr], fileName, { type: "application/json" });
+    const isTouchMobile = /iPad|iPhone|iPod|Android/i.test(navigator.userAgent || "") || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (isTouchMobile && navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title: "NEET Command Centre Backup" });
+      return notify("Backup JSON shared/saved!");
+    }
+  } catch (e) {
+    if (e && e.name === "AbortError") return;
+  }
+  try {
+    const blob = new Blob([jsonStr], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = fileName;
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1500);
+    notify("Backup JSON exported!");
+  } catch (e) {
+    notify("Export blocked by browser — tap Copy JSON instead.");
+  }
+};
+window.copyBackupJSON = async () => {
+  const jsonStr = JSON.stringify(data, null, 2);
+  try {
+    await navigator.clipboard.writeText(jsonStr);
+    notify("Full Backup JSON copied to clipboard!");
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = jsonStr; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); notify("Full Backup JSON copied to clipboard!"); } catch (err) { notify("Could not copy backup JSON."); }
+    document.body.removeChild(ta);
+  }
 };
 window.importData = (event) => {
   const file = event.target.files[0]; if (!file) return;
@@ -11975,10 +12405,21 @@ function refreshAllViews() {
   renderOverviewLayoutManager();
   updateAmbientUI();
   rotateDynamicTip();
+  if (typeof renderUpcomingTestCard === "function") renderUpcomingTestCard();
+  if (typeof window.renderTestPrepHub === "function") window.renderTestPrepHub();
+  if (typeof renderStudyHistory === "function") renderStudyHistory();
   if (typeof loadSettings === "function") loadSettings();
   syncReminderSettingsUI();
   applyLiteModeUI();
 }
+window.refreshAppDataNow = async (label = "Data") => {
+  if (typeof window.forceCloudRefresh === "function") {
+    await window.forceCloudRefresh(label);
+    return;
+  }
+  refreshAllViews();
+  notify(`${label} refreshed!`);
+};
 
 
 /* === Custom Searchable Timer Topic Dropdown (Subject-Filtered, Mobile/WebView Safe) === */
@@ -12050,8 +12491,28 @@ let _syllabusTargetChipsId = "mockTopicsChips";
 let _syllabusSelectedSet = new Set();
 let _syllabusFilterSubject = "All";
 
+const COMMA_CHAPTER_NAMES = [
+  "Work, Energy and Power",
+  "Alcohols, Phenols and Ethers",
+  "Aldehydes, Ketones and Carboxylic Acids"
+];
 function parseTopicsList(str) {
-  return (str || "").split(",").map(s => s.trim()).filter(Boolean);
+  let s = String(str || "");
+  if (!s.trim()) return [];
+  const tokens = [];
+  COMMA_CHAPTER_NAMES.forEach((name, idx) => {
+    const re = new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+    if (re.test(s)) {
+      const tok = `__NCC_CH_${idx}__`;
+      tokens.push([tok, name]);
+      s = s.replace(re, tok);
+    }
+  });
+  return s.split(",").map(part => {
+    let out = part.trim();
+    tokens.forEach(([tok, name]) => { if (out === tok) out = name; });
+    return out;
+  }).filter(Boolean);
 }
 window.renderSyllabusChips = (inputId, chipsId) => {
   if (inputId === "mockTopics" && typeof window.renderMockChapterPerfInputs === "function") setTimeout(() => window.renderMockChapterPerfInputs(), 0);
@@ -12278,6 +12739,12 @@ function syncReminderSettingsUI() {
   setChk("remNightReport", r.nightReport);
   const tEl = document.getElementById("remNightReportTime");
   if (tEl) tEl.value = (r.nightReportTime && r.nightReportTime !== "auto") ? r.nightReportTime : getDefaultNightReportTime();
+  const pwEl = document.getElementById("pushWorkerUrlInput");
+  if (pwEl && data.settings.pushWorkerUrl) pwEl.value = data.settings.pushWorkerUrl;
+  const pvEl = document.getElementById("pushVapidKeyInput");
+  if (pvEl && data.settings.pushVapidPublicKey) pvEl.value = data.settings.pushVapidPublicKey;
+  const psEl = document.getElementById("ipadPushStatus");
+  if (psEl) psEl.textContent = (data.settings.pushWorkerUrl && getDevicePushEndpoint()) ? "Background Push Active ✓" : "Not connected";
 }
 window.downloadDailyReminderICS = () => {
   const tStr = ((data.settings.reminders && data.settings.reminders.nightReportTime) || getDefaultNightReportTime()).replace(":", "") + "00";
@@ -14120,11 +14587,21 @@ function getTestPrepQueue() {
   if (!data.settings) data.settings = {};
   if (!Array.isArray(data.settings.testQueue)) data.settings.testQueue = [];
   const primary = data.settings.upcomingTest;
-  if (primary && primary.name && primary.date) {
-    if (!data.settings.testQueue.length) data.settings.testQueue.push({ id: "primary", ...primary });
-    else if (data.settings.testQueue[0].id === "primary") data.settings.testQueue[0] = { ...data.settings.testQueue[0], ...primary, id: "primary" };
+  if (!data.settings.testQueue.length && primary && primary.name && primary.date) {
+    const initId = primary.id || "primary";
+    data.settings.testQueue.push({ ...primary, id: initId });
+    data.settings.activeTestId = initId;
   }
-  return data.settings.testQueue;
+  const q = data.settings.testQueue;
+  if (q.length) {
+    const activeId = data.settings.activeTestId;
+    const foundIdx = activeId ? q.findIndex(t => String(t.id) === String(activeId)) : -1;
+    if (foundIdx >= 0) window._tpSelectedTestIdx = foundIdx;
+    else if (window._tpSelectedTestIdx >= q.length) window._tpSelectedTestIdx = 0;
+  } else {
+    window._tpSelectedTestIdx = 0;
+  }
+  return q;
 }
 window.openTestQueueAddPrompt = () => {
   const name = prompt("New Upcoming Test Name (e.g. Allen Major Test 2):");
@@ -14133,20 +14610,58 @@ window.openTestQueueAddPrompt = () => {
   if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date.trim())) return notify("Enter date in YYYY-MM-DD format.");
   const time = prompt("Optional Test Time (24h HH:MM, e.g. 14:00) or leave blank:", "14:00") || "";
   const q = getTestPrepQueue();
-  q.push({ id: "tq_" + Date.now(), name: name.trim(), date: date.trim(), time: time.trim(), chapterIds: [], doneChapterIds: [], undoneChapterIds: [], stages: {} });
+  const newItem = { id: "tq_" + Date.now(), name: name.trim(), date: date.trim(), time: time.trim(), chapterIds: [], doneChapterIds: [], undoneChapterIds: [], stages: {} };
+  q.push(newItem);
   window._tpSelectedTestIdx = q.length - 1;
-  save(); window.renderTestPrepHub();
+  data.settings.activeTestId = newItem.id;
+  data.settings.upcomingTest = { ...newItem };
+  save();
+  if (typeof renderUpcomingTestCard === "function") renderUpcomingTestCard();
+  window.renderTestPrepHub();
   notify(`Added "${name.trim()}" to Test Prep Queue!`);
 };
 window.selectTestPrepQueue = (idx) => {
-  window._tpSelectedTestIdx = Math.max(0, Number(idx) || 0);
   const q = getTestPrepQueue();
-  if (q[window._tpSelectedTestIdx]) {
-    data.settings.upcomingTest = { ...q[window._tpSelectedTestIdx] };
+  const safeIdx = Math.max(0, Math.min(q.length - 1, Number(idx) || 0));
+  window._tpSelectedTestIdx = safeIdx;
+  if (q[safeIdx]) {
+    data.settings.activeTestId = q[safeIdx].id;
+    data.settings.upcomingTest = { ...q[safeIdx] };
     save();
     if (typeof renderUpcomingTestCard === "function") renderUpcomingTestCard();
   }
   window.renderTestPrepHub();
+};
+window.deleteTestPrepQueue = (idx, ev) => {
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  const q = getTestPrepQueue();
+  const item = q[idx];
+  if (!item) return;
+  openModal({
+    title: "Delete Queued Test",
+    message: `Remove "${item.name}" (${item.date}) from your Test Prep Queue?`,
+    confirmText: "Delete",
+    onConfirm: () => {
+      if (!data.deletedIds || typeof data.deletedIds !== "object") data.deletedIds = {};
+      if (!Array.isArray(data.deletedIds.testQueue)) data.deletedIds.testQueue = [];
+      if (item.id != null && !data.deletedIds.testQueue.includes(String(item.id))) data.deletedIds.testQueue.push(String(item.id));
+      q.splice(idx, 1);
+      if (q.length) {
+        const nextIdx = Math.max(0, Math.min(idx, q.length - 1));
+        window._tpSelectedTestIdx = nextIdx;
+        data.settings.activeTestId = q[nextIdx].id;
+        data.settings.upcomingTest = { ...q[nextIdx] };
+      } else {
+        window._tpSelectedTestIdx = 0;
+        data.settings.activeTestId = null;
+        data.settings.upcomingTest = null;
+      }
+      save();
+      if (typeof renderUpcomingTestCard === "function") renderUpcomingTestCard();
+      window.renderTestPrepHub();
+      notify(`Deleted "${item.name}" from queue.`);
+    }
+  });
 };
 window.toggleTpChapterStage = (chId, stage) => {
   const q = getTestPrepQueue();
@@ -14154,9 +14669,16 @@ window.toggleTpChapterStage = (chId, stage) => {
   if (!t) return;
   if (!t.stages || typeof t.stages !== "object") t.stages = {};
   const k = String(chId);
-  if (!t.stages[k]) t.stages[k] = { theory: false, pyq: false, rev: false };
-  t.stages[k][stage] = !t.stages[k][stage];
-  if (window._tpSelectedTestIdx === 0 && data.settings.upcomingTest) data.settings.upcomingTest.stages = t.stages;
+  if (!t.stages[k]) t.stages[k] = { theory: false, mcq: false, pyq: false, rev: false };
+  if (stage === "all") {
+    const allDone = Boolean(t.stages[k].theory && t.stages[k].mcq && t.stages[k].pyq && t.stages[k].rev);
+    t.stages[k] = { theory: !allDone, mcq: !allDone, pyq: !allDone, rev: !allDone };
+  } else {
+    t.stages[k][stage] = !t.stages[k][stage];
+  }
+  if (data.settings.upcomingTest && String(data.settings.upcomingTest.id || "") === String(t.id || "")) {
+    data.settings.upcomingTest.stages = { ...t.stages };
+  }
   save(); window.renderTestPrepHub();
 };
 window.launchTpChapterStudy = (subject, chName) => {
@@ -14207,15 +14729,63 @@ window.addTpTimetableBlock = () => {
   save(); window.renderTestPrepTimetable();
   notify("Added to timetable!");
 };
-window.toggleTpBlockDone = (dt, id) => {
+window.toggleTpBlockDone = (dt, id, checkedVal) => {
   const list = (data.testTimetables && data.testTimetables[dt]) || [];
   const item = list.find(x => String(x.id) === String(id));
   if (!item) return;
-  item.done = !item.done;
+  const nextState = typeof checkedVal === "boolean" ? checkedVal : !item.done;
+  item.done = nextState;
+  item.manualUndone = !nextState;
   save(); window.renderTestPrepTimetable();
+};
+window.openTpEditBlockModal = (dt, id) => {
+  const item = ((data.testTimetables && data.testTimetables[dt]) || []).find(x => String(x.id) === String(id));
+  if (!item) return;
+  document.getElementById("tpEditBlockDate").value = dt;
+  document.getElementById("tpEditBlockId").value = String(id);
+  document.getElementById("tpEditMode").value = item.mode || (item.start ? "clock" : "flex");
+  document.getElementById("tpEditClockRow").style.display = (document.getElementById("tpEditMode").value === "clock") ? "grid" : "none";
+  document.getElementById("tpEditStart").value = item.start || "07:00";
+  document.getElementById("tpEditEnd").value = item.end || "08:30";
+  document.getElementById("tpEditMins").value = item.mins || 60;
+  document.getElementById("tpEditSubject").value = item.subject || "Biology";
+  document.getElementById("tpEditCategory").value = item.category || "Self-Study";
+  document.getElementById("tpEditTopic").value = item.topic || "";
+  const m = document.getElementById("tpEditBlockModal"); if (m) m.classList.add("open");
+};
+window.closeTpEditBlockModal = () => {
+  const m = document.getElementById("tpEditBlockModal"); if (m) m.classList.remove("open");
+};
+window.saveTpEditBlock = () => {
+  const dt = document.getElementById("tpEditBlockDate").value;
+  const id = document.getElementById("tpEditBlockId").value;
+  const item = ((data.testTimetables && data.testTimetables[dt]) || []).find(x => String(x.id) === String(id));
+  if (!item) return closeTpEditBlockModal();
+  const mode = document.getElementById("tpEditMode").value || "clock";
+  const start = mode === "clock" ? (document.getElementById("tpEditStart").value || "07:00") : "";
+  const end = mode === "clock" ? (document.getElementById("tpEditEnd").value || "08:30") : "";
+  let mins = Math.max(10, Math.min(360, Number(document.getElementById("tpEditMins").value) || 60));
+  if (mode === "clock" && start && end) {
+    const [sh, sm] = start.split(":").map(Number);
+    const [eh, em] = end.split(":").map(Number);
+    let d = (eh * 60 + em) - (sh * 60 + sm);
+    if (d <= 0) d += 1440;
+    mins = Math.max(10, Math.min(360, d));
+  }
+  const topic = (document.getElementById("tpEditTopic").value || "").trim();
+  if (!topic) return notify("Enter a chapter or target.");
+  item.mode = mode; item.start = start; item.end = end; item.mins = mins;
+  item.subject = document.getElementById("tpEditSubject").value || "Biology";
+  item.category = document.getElementById("tpEditCategory").value || "Self-Study";
+  item.topic = topic;
+  save(); closeTpEditBlockModal(); window.renderTestPrepTimetable();
+  notify("Study block updated!");
 };
 window.deleteTpBlock = (dt, id) => {
   if (!data.testTimetables || !Array.isArray(data.testTimetables[dt])) return;
+  if (!data.deletedIds || typeof data.deletedIds !== "object") data.deletedIds = {};
+  if (!Array.isArray(data.deletedIds.testBlocks)) data.deletedIds.testBlocks = [];
+  if (!data.deletedIds.testBlocks.includes(String(id))) data.deletedIds.testBlocks.push(String(id));
   data.testTimetables[dt] = data.testTimetables[dt].filter(x => String(x.id) !== String(id));
   save(); window.renderTestPrepTimetable();
 };
@@ -14225,9 +14795,21 @@ window.startTpBlockInTimer = (dt, id) => {
   navigate("study");
   const sEl = document.getElementById("timerSubject"); if (sEl) sEl.value = item.subject || "Biology";
   const tEl = document.getElementById("timerTopic"); if (tEl) tEl.value = item.topic || "";
-  const mEl = document.getElementById("timerMinutes"); if (mEl && item.mins) { mEl.value = item.mins; if (typeof handleTimerDurationEdit === "function") handleTimerDurationEdit(); }
+  const mins = Math.max(5, Math.min(360, Number(item.mins) || 60));
+  if (typeof timerRunning !== "undefined" && !timerRunning) {
+    if (typeof setTimerMode === "function" && typeof timerMode !== "undefined" && timerMode !== "countdown") {
+      setTimerMode("countdown");
+    }
+    const mEl = document.getElementById("timerMinutes"); if (mEl) mEl.value = mins;
+    if (typeof timerTotal !== "undefined") timerTotal = mins * 60;
+    if (typeof timerRemaining !== "undefined") timerRemaining = mins * 60;
+    if (typeof updateTimerDisplay === "function") updateTimerDisplay();
+    if (typeof updateTimerEndsAtAndDeskUI === "function") updateTimerEndsAtAndDeskUI();
+  } else {
+    const mEl = document.getElementById("timerMinutes"); if (mEl) { mEl.value = mins; if (typeof handleTimerDurationEdit === "function") handleTimerDurationEdit(); }
+  }
   if (typeof setSessionCategory === "function") setSessionCategory(item.category || "Self-Study");
-  notify(`Loaded "${item.topic}" (${item.mins}m · ${item.category}) into Study Timer!`);
+  notify(`Loaded "${item.topic}" (${mins}m · ${item.category}) into Study Timer!`);
 };
 window.pushTpBlockToMissions = (dt, id) => {
   const item = ((data.testTimetables && data.testTimetables[dt]) || []).find(x => String(x.id) === String(id));
@@ -14294,15 +14876,16 @@ window.renderTestPrepTimetable = () => {
   const daySessions = (data.sessions || []).filter(s => s.date === dt);
   host.innerHTML = list.map(b => {
     const matchedMins = daySessions.filter(s => (s.topic || "").toLowerCase().includes((b.topic || "").toLowerCase().slice(0, 10))).reduce((a, s) => a + (Number(s.minutes) || 0), 0);
-    const autoDone = b.done || (matchedMins >= Math.max(15, Math.round((b.mins || 60) * 0.6)));
+    const autoDone = b.manualUndone ? false : (b.done || (matchedMins >= Math.max(15, Math.round((b.mins || 60) * 0.6))));
     return `<div class="mission-item" style="${autoDone ? "opacity:.72;border-color:rgba(196,243,107,.35)" : ""}">
-      <input type="checkbox" ${autoDone ? "checked" : ""} onchange="toggleTpBlockDone('${esc(dt)}','${b.id}')" style="accent-color:var(--lime)">
+      <input type="checkbox" ${autoDone ? "checked" : ""} onchange="toggleTpBlockDone('${esc(dt)}','${b.id}',this.checked)" style="accent-color:var(--lime)">
       <div class="item-main">
         <strong>${b.start ? `<span class="tag cyan" style="font-size:10px;margin-right:4px">${esc(b.start)}–${esc(b.end)}</span>` : '<span class="tag" style="font-size:10px;margin-right:4px">FLEX</span>'}${esc(b.topic)}</strong>
         <small>${esc(b.subject)} · ${esc(b.category || "Self-Study")} · Planned ${b.mins || 60}m${matchedMins ? ` · Logged ${matchedMins}m` : ""}</small>
       </div>
       <div style="display:flex;gap:4px;flex-wrap:wrap">
         <button type="button" class="btn btn-small btn-primary" onclick="startTpBlockInTimer('${esc(dt)}','${b.id}')" title="Start in Study Timer">▶</button>
+        <button type="button" class="btn btn-small" onclick="openTpEditBlockModal('${esc(dt)}','${b.id}')" title="Edit Block">✎</button>
         <button type="button" class="btn btn-small" onclick="pushTpBlockToMissions('${esc(dt)}','${b.id}')" title="Sync to Daily Missions">+ Mission</button>
         <button type="button" class="icon-btn btn-small" onclick="deleteTpBlock('${esc(dt)}','${b.id}')" title="Remove">×</button>
       </div>
@@ -14318,12 +14901,12 @@ window.renderTestPrepHub = () => {
   const paceBadge = document.getElementById("tpPaceBadge");
   if (tabsHost) {
     tabsHost.innerHTML = q.length
-      ? q.map((t, i) => `<button type="button" class="btn btn-small ${i === window._tpSelectedTestIdx ? "btn-primary" : ""}" onclick="selectTestPrepQueue(${i})">${esc(t.name)} (${esc((t.date || "").slice(5))})</button>`).join("")
+      ? q.map((t, i) => `<div style="display:inline-flex;align-items:center;gap:2px"><button type="button" class="btn btn-small ${i === window._tpSelectedTestIdx ? "btn-primary" : ""}" onclick="selectTestPrepQueue(${i})">${esc(t.name)} (${esc((t.date || "").slice(5))})</button><button type="button" class="icon-btn btn-small" onclick="deleteTestPrepQueue(${i},event)" title="Delete queued test" style="padding:3px 6px;font-size:11px">×</button></div>`).join("")
       : '<span class="small muted">No upcoming tests queued yet.</span>';
   }
   const active = q[window._tpSelectedTestIdx] || data.settings.upcomingTest;
   if (!active || !active.name) {
-    if (heroHost) heroHost.innerHTML = '<div class="empty">Tap <strong>+ Add Test to Queue</strong> or <strong>Edit Primary Syllabus</strong> to launch your Test Prep Hub.</div>';
+    if (heroHost) heroHost.innerHTML = '<div class="empty">Tap <strong>+ Add Test to Queue</strong> or <strong>Edit Test &amp; Syllabus</strong> to launch your Test Prep Hub.</div>';
     if (sylHost) sylHost.innerHTML = '<div class="empty">No syllabus chapters selected yet.</div>';
     if (rapHost) rapHost.innerHTML = '<div class="empty">Weak syllabus chapters &amp; parked thoughts will auto-appear here.</div>';
     window.renderTestPrepTimetable();
@@ -14331,28 +14914,40 @@ window.renderTestPrepHub = () => {
   }
   const chIds = Array.isArray(active.chapterIds) ? active.chapterIds : [];
   const stages = active.stages || {};
-  const diffMs = Date.parse(`${active.date}T${active.time || "09:00"}:00`) - Date.now();
-  const daysLeft = Math.max(0, Math.ceil(diffMs / 86400000));
+  const targetMs = Date.parse(`${active.date}T${active.time || "09:00"}:00`);
+  const diffMs = Number.isFinite(targetMs) ? (targetMs - Date.now()) : 0;
+  let countdownStr = "Test Time Reached / Completed";
+  let exactDays = 0;
+  if (diffMs > 0) {
+    exactDays = diffMs / 86400000;
+    const dRem = Math.floor(diffMs / 86400000);
+    const hRem = Math.floor((diffMs % 86400000) / 3600000);
+    const mRem = Math.floor((diffMs % 3600000) / 60000);
+    countdownStr = dRem > 0 ? `${dRem}d ${hRem}h ${mRem}m left` : `${hRem}h ${mRem}m left`;
+  }
   let totalStageChecks = 0, doneChCount = 0;
   const weakForRapid = [];
   if (sylHost) {
     sylHost.innerHTML = chIds.length ? chIds.map(id => {
       const sk = String(id);
       const ch = (data.chapters || []).find(c => String(c.id) === sk) || { id: sk, name: "Chapter #" + sk, subject: "Biology", attempted: 0, correct: 0, revisionCount: 0 };
-      const st = stages[sk] || { theory: false, pyq: false, rev: false };
-      const done3 = (st.theory ? 1 : 0) + (st.pyq ? 1 : 0) + (st.rev ? 1 : 0);
-      totalStageChecks += done3;
-      if (done3 === 3) doneChCount++;
+      const st = stages[sk] || { theory: false, mcq: false, pyq: false, rev: false };
+      const done4 = (st.theory ? 1 : 0) + (st.mcq ? 1 : 0) + (st.pyq ? 1 : 0) + (st.rev ? 1 : 0);
+      totalStageChecks += done4;
+      const isComplete = done4 === 4;
+      if (isComplete) doneChCount++;
       const acc = ch.attempted > 0 ? Math.round((ch.correct / ch.attempted) * 100) : null;
       if (acc !== null && acc < 65) weakForRapid.push({ name: ch.name, subject: ch.subject, acc });
-      return `<div class="mission-item" style="align-items:flex-start;flex-wrap:wrap">
+      return `<div class="mission-item" style="align-items:flex-start;flex-wrap:wrap;${isComplete ? "border-color:rgba(196,243,107,.4)" : ""}">
         <div class="item-main">
           <strong>${esc(ch.name)}</strong> ${acc !== null ? `<span class="tag ${acc < 65 ? "pink" : "cyan"}" style="font-size:10px">${acc}% acc</span>` : ""}
           <small>${esc(ch.subject)} · Rev: ${ch.revisionCount || 0}x</small>
           <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:5px">
             <button type="button" class="tp-stage-btn ${st.theory ? "done" : ""}" onclick="toggleTpChapterStage('${esc(sk)}','theory')">${st.theory ? "✓" : "○"} Theory</button>
+            <button type="button" class="tp-stage-btn ${st.mcq ? "done" : ""}" onclick="toggleTpChapterStage('${esc(sk)}','mcq')">${st.mcq ? "✓" : "○"} MCQs</button>
             <button type="button" class="tp-stage-btn ${st.pyq ? "done" : ""}" onclick="toggleTpChapterStage('${esc(sk)}','pyq')">${st.pyq ? "✓" : "○"} PYQs</button>
             <button type="button" class="tp-stage-btn ${st.rev ? "done" : ""}" onclick="toggleTpChapterStage('${esc(sk)}','rev')">${st.rev ? "✓" : "○"} Final Rev</button>
+            <button type="button" class="tp-stage-btn ${isComplete ? "done" : ""}" style="${isComplete ? "background:var(--lime);color:#091018;font-weight:700" : "border-color:var(--lime);color:var(--lime)"}" onclick="toggleTpChapterStage('${esc(sk)}','all')">${isComplete ? "✓ Complete" : "○ Complete"}</button>
           </div>
         </div>
         <div style="display:flex;gap:4px">
@@ -14360,18 +14955,18 @@ window.renderTestPrepHub = () => {
           <button type="button" class="btn btn-small" onclick="pushSingleTpChapterMission('${esc(ch.subject)}','${esc(ch.name)}')">+ Mission</button>
         </div>
       </div>`;
-    }).join("") : '<div class="empty">Tap <strong>Edit Primary Syllabus</strong> to pick chapters for this test.</div>';
+    }).join("") : '<div class="empty">Tap <strong>Edit Test &amp; Syllabus</strong> to pick chapters for this test.</div>';
   }
-  const readinessPct = chIds.length ? Math.round((totalStageChecks / (chIds.length * 3)) * 100) : 0;
+  const readinessPct = chIds.length ? Math.round((totalStageChecks / (chIds.length * 4)) * 100) : 0;
   const remCh = Math.max(0, chIds.length - doneChCount);
-  const paceStr = daysLeft > 0 ? `${(remCh / daysLeft).toFixed(1)} ch/day needed` : (remCh ? `${remCh} ch remaining today` : "Syllabus ready!");
+  const paceStr = exactDays > 0 ? `${(remCh / Math.max(0.25, exactDays)).toFixed(1)} ch/day needed` : (remCh ? `${remCh} ch remaining` : "Syllabus ready!");
   if (paceBadge) paceBadge.textContent = `${doneChCount}/${chIds.length} ready · ${paceStr}`;
   if (heroHost) {
     heroHost.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px;border-radius:12px;background:rgba(196,243,107,.07);border:1px solid rgba(196,243,107,.25)">
       <div>
         <div class="eyebrow" style="color:var(--lime)">ACTIVE TEST FOCUS</div>
         <div style="font:800 18px 'Space Grotesk',sans-serif;margin:2px 0">${esc(active.name)}</div>
-        <div class="small muted">${esc(active.date)}${active.time ? " · " + esc(active.time) : ""} · ${daysLeft > 0 ? daysLeft + " days left" : "Test Day / Completed"} · ${paceStr}</div>
+        <div class="small muted">${esc(active.date)}${active.time ? " · " + esc(active.time) : ""} · <strong style="color:var(--cyan)">${countdownStr}</strong> · ${paceStr}</div>
       </div>
       <div style="min-width:140px;text-align:right">
         <div style="font:800 22px 'DM Mono',monospace;color:var(--lime)">${readinessPct}%</div>
@@ -14392,7 +14987,8 @@ window.renderTestPrepHub = () => {
 };
 window.subscribeIpadWebPush = async () => {
   const st = document.getElementById("ipadPushStatus");
-  const wUrl = ((document.getElementById("pushWorkerUrlInput") && document.getElementById("pushWorkerUrlInput").value) || "").trim().replace(/\/$/, "");
+  const wUrl = normalizePushWorkerUrl((document.getElementById("pushWorkerUrlInput") && document.getElementById("pushWorkerUrlInput").value) || "");
+  if (document.getElementById("pushWorkerUrlInput") && wUrl) document.getElementById("pushWorkerUrlInput").value = wUrl;
   const vapid = ((document.getElementById("pushVapidKeyInput") && document.getElementById("pushVapidKeyInput").value) || "").trim();
   if (!wUrl || !vapid) return notify("Enter both Push Worker URL and VAPID Public Key first.");
   if (!("serviceWorker" in navigator) || !("PushManager" in window)) return notify("Install NCC via Safari Share → Add to Home Screen (iPadOS 16.4+) to enable Web Push.");
@@ -14405,15 +15001,19 @@ window.subscribeIpadWebPush = async () => {
     const raw = atob(b64);
     const appKey = Uint8Array.from([...raw].map(c => c.charCodeAt(0)));
     const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: appKey });
+    const subJson = sub.toJSON();
     if (!data.settings) data.settings = {};
     data.settings.pushWorkerUrl = wUrl;
     data.settings.pushVapidPublicKey = vapid;
+    setDevicePushEndpoint(subJson.endpoint || sub.endpoint);
     save();
-    await fetch(`${wUrl}/subscribe`, {
+    const resp = await fetch(`${wUrl}/subscribe`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ subscription: sub.toJSON(), dayResetHour: Number(data.settings.dayResetHour) || 0, tzOffsetMins: new Date().getTimezoneOffset() })
+      body: JSON.stringify({ subscription: subJson, dayResetHour: Number(data.settings.dayResetHour) || 0, tzOffsetMins: new Date().getTimezoneOffset() })
     });
+    if (!resp.ok) throw new Error(`Worker returned HTTP ${resp.status}`);
+    if (typeof syncCapacitorDailyAlarms === "function") syncCapacitorDailyAlarms();
     if (st) st.textContent = "Background Push Active ✓";
     notify("iPadOS / PWA Background Push enabled!");
   } catch (e) {
@@ -14421,10 +15021,47 @@ window.subscribeIpadWebPush = async () => {
     notify("Could not enable Web Push: " + (e.message || e));
   }
 };
+window.sendTestIpadWebPush = async () => {
+  const st = document.getElementById("ipadPushStatus");
+  const wUrl = normalizePushWorkerUrl((document.getElementById("pushWorkerUrlInput") && document.getElementById("pushWorkerUrlInput").value) || (data.settings && data.settings.pushWorkerUrl) || "");
+  if (document.getElementById("pushWorkerUrlInput") && wUrl) document.getElementById("pushWorkerUrlInput").value = wUrl;
+  if (!wUrl) return notify("Enter Push Worker URL and tap Enable Background Push first.");
+  try {
+    let subJson = null;
+    if ("serviceWorker" in navigator) {
+      const reg = await navigator.serviceWorker.ready;
+      const sub = await reg.pushManager.getSubscription();
+      if (sub) {
+        subJson = sub.toJSON();
+        if (!getDevicePushEndpoint()) setDevicePushEndpoint(subJson.endpoint);
+      }
+    }
+    const ep = (subJson && subJson.endpoint) || getDevicePushEndpoint();
+    if (!ep && !subJson) return notify("Tap Enable Background Push first on this iPad.");
+    if (st) st.textContent = "Sending test push...";
+    const res = await fetch(`${wUrl}/test`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ endpoint: ep, subscription: subJson })
+    });
+    const out = await res.json().catch(() => ({}));
+    if (res.ok && out.ok) {
+      if (st) st.textContent = "Test Push Sent ✓ (Check iPad Banner)";
+      notify("Test push sent! Lock your iPad or switch apps to verify banner.");
+    } else {
+      const msg = out.error || out.detail || `HTTP ${res.status}`;
+      if (st) st.textContent = "Push failed: " + msg;
+      notify("Test push failed: " + msg);
+    }
+  } catch (e) {
+    if (st) st.textContent = "Test error: " + (e.message || e);
+    notify("Test push error: " + (e.message || e));
+  }
+};
 
 updateNetworkBadge();
 startReminderWorker();
-initCapacitorNotifications().then(ok => { if (ok) syncCapacitorDailyAlarms(); });
+initCapacitorNotifications().then(ok => { if (ok || getWebPushConfig()) syncCapacitorDailyAlarms(); });
 /* === v2.8: Tiny Corner Clock (Focus Mode & Fullscreen), Android-Only App Pinning, Quick Chat Picker & Notification Deep-Linking === */
 function updateTinyCornerClocks() {
   const txt = new Date().toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", hour12: true }).toLowerCase();
@@ -14902,17 +15539,21 @@ window.saveUpcomingTest = () => {
   const date = (document.getElementById("upTestDateInput").value || "").trim();
   if (!name || !date) return notify("Enter both Test Name and Date.");
   if (!data.settings) data.settings = {};
-  const prevDone = (data.settings.upcomingTest && Array.isArray(data.settings.upcomingTest.doneChapterIds)) ? data.settings.upcomingTest.doneChapterIds : [];
   const time = (document.getElementById("upTestTimeInput") && document.getElementById("upTestTimeInput").value) || "";
   const q = typeof getTestPrepQueue === "function" ? getTestPrepQueue() : [];
-  const idx = window._tpSelectedTestIdx || 0;
-  const prevObj = q[idx] || data.settings.upcomingTest || {};
-  const updatedObj = { ...prevObj, name, date, time, chapterIds: Array.from(window._tempUpTestChSet), doneChapterIds: prevDone };
+  const idx = Math.max(0, window._tpSelectedTestIdx || 0);
+  const prevObj = q[idx] || data.settings.upcomingTest || { id: "tq_" + Date.now() };
+  const prevDone = Array.isArray(prevObj.doneChapterIds) ? prevObj.doneChapterIds : [];
+  const updatedObj = { ...prevObj, id: prevObj.id || ("tq_" + Date.now()), name, date, time, chapterIds: Array.from(window._tempUpTestChSet), doneChapterIds: prevDone };
   if (q[idx]) q[idx] = updatedObj;
-  if (idx === 0 || !q.length) data.settings.upcomingTest = updatedObj;
+  else { q.push(updatedObj); window._tpSelectedTestIdx = q.length - 1; }
+  data.settings.activeTestId = updatedObj.id;
+  data.settings.upcomingTest = { ...updatedObj };
+  save();
   if (typeof window.renderTestPrepHub === "function") window.renderTestPrepHub();
-  save(); renderUpcomingTestCard(); closeUpcomingTestModal();
-  notify("Upcoming test saved!");
+  if (typeof renderUpcomingTestCard === "function") renderUpcomingTestCard();
+  closeUpcomingTestModal();
+  notify("Test saved!");
 };
 window.pushUpcomingTestToMissions = () => {
   const ut = data.settings && data.settings.upcomingTest;
@@ -14936,16 +15577,22 @@ window.pushUpcomingTestToMissions = () => {
   notify(`Pushed ${added} chapter mission${added === 1 ? "" : "s"} to today's Daily Missions!`);
 };
 window.logUpcomingTestAsMock = () => {
-  const ut = data.settings && data.settings.upcomingTest;
-  if (!ut) return;
+  const q = typeof getTestPrepQueue === "function" ? getTestPrepQueue() : [];
+  const ut = q[window._tpSelectedTestIdx] || (data.settings && data.settings.upcomingTest);
+  if (!ut) return notify("No active test selected.");
   navigate("mocks");
   if (typeof switchMockTab === "function") switchMockTab("add");
   setTimeout(() => {
     const nEl = document.getElementById("mockName"); if (nEl) nEl.value = ut.name || "";
     const dEl = document.getElementById("mockDate"); if (dEl) dEl.value = ut.date || today();
     const chNames = (ut.chapterIds || []).map(id => { const c = (data.chapters || []).find(x => String(x.id) === String(id)); return c ? c.name : ""; }).filter(Boolean);
-    const tEl = document.getElementById("mockTopics"); if (tEl && chNames.length) { tEl.value = chNames.join(", "); if (typeof renderSyllabusChips === "function") renderSyllabusChips("mockTopics", "mockTopicsChips"); }
-    notify("Pre-filled Add Mock from Upcoming Test!");
+    const tEl = document.getElementById("mockTopics");
+    if (tEl && chNames.length) {
+      tEl.value = chNames.join(", ");
+      if (typeof renderSyllabusChips === "function") renderSyllabusChips("mockTopics", "mockTopicsChips");
+      if (typeof renderMockChapterPerfInputs === "function") renderMockChapterPerfInputs();
+    }
+    notify("Pre-filled Add Mock from active test!");
   }, 150);
 };
 window.clearUpcomingTest = () => {
@@ -16541,6 +17188,26 @@ ${url}`;
       if (typeof window.checkMorningReflectionPopup === "function") setTimeout(() => window.checkMorningReflectionPopup(), 1600);
       if (typeof window.processPendingChallengeInvite === "function") setTimeout(() => window.processPendingChallengeInvite(), 1200);
       if (typeof window.reconcileArenaIntegrity === "function") setTimeout(() => window.reconcileArenaIntegrity(), 300);
+      window.forceCloudRefresh = async (label = "Data") => {
+        try {
+          if (auth.currentUser && navigator.onLine) {
+            const snap = await getDoc(doc(db, "users", auth.currentUser.uid));
+            if (snap.exists() && snap.data().appData) {
+              const cloudApp = snap.data().appData;
+              const cloudUpd = Number(snap.data().updatedAt || cloudApp.updatedAt) || Date.now();
+              const loc = window.appDataRef ? window.appDataRef() : null;
+              if (loc && window.mergeAppData) {
+                const merged = window.mergeAppData(loc, { ...cloudApp, updatedAt: cloudUpd });
+                window.setAppData(merged);
+              } else {
+                window.setAppData({ ...cloudApp, updatedAt: cloudUpd });
+              }
+            }
+          }
+        } catch (e) {}
+        if (typeof refreshAllViews === "function") refreshAllViews();
+        if (typeof notify === "function") notify(`${label} refreshed!`);
+      };
       await window.refreshFriendRequests();
       window.refreshFriendsLeaderboard();
       window.refreshWeeklyLeaderboard();
@@ -16794,7 +17461,7 @@ ${url}`;
     <div id="changelogModalBody" style="max-height:60vh;overflow-y:auto;line-height:1.55;font-size:13.5px">
       <div id="liveGitHubReleaseBox" style="display:none;margin-bottom:12px;padding:10px 12px;border-radius:12px;background:rgba(196,243,107,.12);border:1px solid var(--lime)"></div>
       <div style="margin-bottom:12px;padding:10px 12px;border-radius:12px;background:rgba(196,243,107,.08);border:1px solid var(--line)">
-        <strong style="color:var(--lime);display:block;margin-bottom:6px">✨ New in Version 2.9</strong><ul style="margin:0 0 12px;padding-left:18px;line-height:1.6"><li><strong>New Test Prep Hub:</strong> Multi-test queue with live readiness %, 3-stage syllabus chapter counter (Theory, PYQs, Final Rev) + auto-pace, Past/Today/Future timetable (both Clock Slots &amp; Flex Targets with templates &amp; Shift to Tomorrow), and Last-24h Rapid Revision sheet.</li><li><strong>Mock Analytics Overhaul:</strong> Total Tests breakdown (Full/Part/Subject), dynamic scope labels, Scaled Marks target &amp; gap, Subject Switcher (Physics/Chemistry/Biology/Part 720) for Progression &amp; Consecutive Improvement, and mandatory Chapter-wise Asked/Correct entry feeding directly into Gemini AI.</li><li><strong>AI Formatting &amp; Unified Custom Icons:</strong> Rich bold/bullet/chemistry subscript rendering in AI Command Centre, plus clean monochrome custom SVG icons across navigation.</li><li><strong>Reports, OMR, Sync &amp; iPadOS Push:</strong> Sessions Completed + 1-to-1 Image/Text Parent Report parity, optional Daily MCQ Counter &amp; Report toggle, OMR mid-session presence reset, Upcoming Test untick override, core sync/streak/layout fixes, and ₹0 Cloudflare Web Push support for iPadOS background notifications.</li></ul><strong style="color:var(--cyan);display:block;margin-bottom:6px">✨ Earlier in Version 2.8.1</strong><ul style="margin:0 0 12px;padding-left:18px;line-height:1.6"><li><strong>Centered Live Clock &amp; Topbar Pill:</strong> Live clock now sits directly above the timer digits in Study Timer, Focus Mode, and Pure Fullscreen, plus a clickable live timer/break pill in the topbar when browsing other tabs.</li><li><strong>4 Session Categories &amp; History Filters:</strong> Added <em>Test</em> alongside Self-Study, MCQ Practice, and Lecture/Class across Study Timer, Manual Log, Edit Session, and Study History, with consistent Lecture-exclusion across reports &amp; alerts.</li><li><strong>Mock Analytics &amp; Upcoming Test Upgrades:</strong> Subject-test Auto-Fill, Fair Latest-vs-Prev Delta, optional Batch Highest Marks, full Edit Mock fields (Rank, Total Students, Batch Highest, Time, Provider, Difficulty), fixed white comparison chips, and optional Upcoming Test time + 1-tap Push to Missions &amp; Log Result as Mock.</li><li><strong>Weekly Report, Digital OMR, AFK Elimination &amp; Real-Time Sync:</strong> Fixed Weekly Report button, added MCQs &amp; unsaved timer warning to Parent Reports, auto-linked OMR questions to Daily MCQ Counter (with no timer double-counting), enforced 5-min Flowmodoro AFK elimination, protected built-in NCERT chapters from accidental deletion, persisted Break Stopwatch, fixed Notification Deep-Linking, and added real-time cross-device cloud sync.</li></ul><strong style="color:var(--cyan);display:block;margin-bottom:6px">✨ Earlier in Version 2.8</strong>
+        <strong style="color:var(--lime);display:block;margin-bottom:6px">✨ New in Version 2.9.1</strong><ul style="margin:0 0 12px;padding-left:18px;line-height:1.6"><li><strong>Test Prep Hub Fixes:</strong> Fixed queued test switching duplication, added queued test deletion, added Study Block Edit &amp; sticky unticking, fixed Play button loading block duration into Study Timer, added MCQ + Complete pills in Test Chapter Counter, and upgraded countdown to exact Date &amp; Time.</li><li><strong>Mock Analytics Option A &amp; Chapter Accuracy:</strong> Consolidated 11 tabs into 5 clean sticky tabs (Overview, Deep Dive, History, Predictor &amp; Plan, AI Coach), made chapter-wise Asked/Correct/Incorrect/Unattempted optional, fixed comma-in-chapter-name splitting (e.g. Work, Energy and Power), and upgraded Auto-Fill to read Subject Breakdown, Chapter Breakdown, or Totals.</li><li><strong>Upgraded Study Activity Graph:</strong> Stacked Biology/Physics/Chemistry bars, dashed Daily Target line, 7D/14D/30D range switcher, Period Total/Avg/Target Hit summary strip, and interactive tap/hover tooltips.</li><li><strong>Reliability &amp; UX Polish:</strong> Toast notifications now render above all popups (Focus Mode, OMR, Modals), added ↻ Refresh buttons across key views, fixed Export Backup on iPadOS PWA &amp; Android APK (+ Copy JSON fallback), and included full iPadOS Web Push delivery.</li></ul><strong style="color:var(--lime);display:block;margin-bottom:6px">✨ New in Version 2.9</strong><ul style="margin:0 0 12px;padding-left:18px;line-height:1.6"><li><strong>New Test Prep Hub:</strong> Multi-test queue with live readiness %, 3-stage syllabus chapter counter (Theory, PYQs, Final Rev) + auto-pace, Past/Today/Future timetable (both Clock Slots &amp; Flex Targets with templates &amp; Shift to Tomorrow), and Last-24h Rapid Revision sheet.</li><li><strong>Mock Analytics Overhaul:</strong> Total Tests breakdown (Full/Part/Subject), dynamic scope labels, Scaled Marks target &amp; gap, Subject Switcher (Physics/Chemistry/Biology/Part 720) for Progression &amp; Consecutive Improvement, and mandatory Chapter-wise Asked/Correct entry feeding directly into Gemini AI.</li><li><strong>AI Formatting &amp; Unified Custom Icons:</strong> Rich bold/bullet/chemistry subscript rendering in AI Command Centre, plus clean monochrome custom SVG icons across navigation.</li><li><strong>Reports, OMR, Sync &amp; iPadOS Push:</strong> Sessions Completed + 1-to-1 Image/Text Parent Report parity, optional Daily MCQ Counter &amp; Report toggle, OMR mid-session presence reset, Upcoming Test untick override, core sync/streak/layout fixes, and ₹0 Cloudflare Web Push support for iPadOS background notifications.</li></ul><strong style="color:var(--cyan);display:block;margin-bottom:6px">✨ Earlier in Version 2.8.1</strong><ul style="margin:0 0 12px;padding-left:18px;line-height:1.6"><li><strong>Centered Live Clock &amp; Topbar Pill:</strong> Live clock now sits directly above the timer digits in Study Timer, Focus Mode, and Pure Fullscreen, plus a clickable live timer/break pill in the topbar when browsing other tabs.</li><li><strong>4 Session Categories &amp; History Filters:</strong> Added <em>Test</em> alongside Self-Study, MCQ Practice, and Lecture/Class across Study Timer, Manual Log, Edit Session, and Study History, with consistent Lecture-exclusion across reports &amp; alerts.</li><li><strong>Mock Analytics &amp; Upcoming Test Upgrades:</strong> Subject-test Auto-Fill, Fair Latest-vs-Prev Delta, optional Batch Highest Marks, full Edit Mock fields (Rank, Total Students, Batch Highest, Time, Provider, Difficulty), fixed white comparison chips, and optional Upcoming Test time + 1-tap Push to Missions &amp; Log Result as Mock.</li><li><strong>Weekly Report, Digital OMR, AFK Elimination &amp; Real-Time Sync:</strong> Fixed Weekly Report button, added MCQs &amp; unsaved timer warning to Parent Reports, auto-linked OMR questions to Daily MCQ Counter (with no timer double-counting), enforced 5-min Flowmodoro AFK elimination, protected built-in NCERT chapters from accidental deletion, persisted Break Stopwatch, fixed Notification Deep-Linking, and added real-time cross-device cloud sync.</li></ul><strong style="color:var(--cyan);display:block;margin-bottom:6px">✨ Earlier in Version 2.8</strong>
         <ul style="margin:0;padding-left:18px;display:grid;gap:6px">
           <li><strong>AI Command Centre (₹0 Gemini Free Tier):</strong> On-demand cached AI Mock Summaries, checkable 7-day AI Improvement Plans, and <em>Ask Your Mock Data</em> chat via your own free Cloudflare Worker or local Gemini key (zero private data sent).</li>
           <li><strong>Upgraded Statistical Mock Predictor, Subject Tags &amp; Rank Tracker:</strong> Strict full-mock vs. subject-test baseline (<code>Phy×180 + Chem×180 + Bio×360</code>), EMA weighted trend, Attempt × Accuracy breakdown, confidence range (min 3 full mocks), Mistake What-If levers, optional Class/Batch Rank + Total Students percentile, Subject labels across Mock Analysis &amp; Reports, and native Android PNG Mock Report export.</li>
@@ -16910,7 +17577,7 @@ document.addEventListener("keydown", (e) => {
     "closeUpcomingTestModal"
   ].forEach(fn => { if (typeof window[fn] === "function") { try { window[fn](); } catch (err) {} } });
 });
-const APP_VERSION = "2.9";
+const APP_VERSION = "2.9.1";
 const APP_GITHUB_REPO = "Pokemasterim/neet-command-centre-2027";
 function parseVerParts(v) {
   return String(v || "").replace(/^v/i, "").split(".").map(n => parseInt(n, 10) || 0);
