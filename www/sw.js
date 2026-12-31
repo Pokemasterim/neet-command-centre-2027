@@ -1,6 +1,6 @@
 /* NEET Command Centre 2027 — Free Service Worker (Notifications, Web Push, Deep-Links & PWA Shell) */
-const SW_CACHE = 'neet-cmd-shell-v210';
-const SHELL_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const SW_CACHE = 'neet-cmd-shell-v210-b2';
+const SHELL_ASSETS = ['./index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -22,19 +22,20 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
   const isNav = event.request.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('.html');
-  const netReq = isNav ? new Request(event.request, { cache: 'no-cache' }) : event.request;
+  const netPromise = isNav
+    ? fetch(event.request.url, { cache: 'no-cache', redirect: 'follow' })
+    : fetch(event.request);
   event.respondWith(
-    fetch(netReq).then((res) => {
+    netPromise.then((res) => {
       if (res && res.ok && isNav) {
         const copy = res.clone();
         caches.open(SW_CACHE).then((c) => c.put('./index.html', copy).catch(() => {})).catch(() => {});
       }
       return res;
-    }).catch(() =>
-      caches.match(event.request, { ignoreSearch: true }).then((res) =>
-        res || (event.request.mode === 'navigate' ? caches.match('./index.html') : Response.error())
-      )
-    )
+    }).catch(() => {
+      if (isNav) return caches.match('./index.html').then((r) => r || Response.error());
+      return caches.match(event.request, { ignoreSearch: true }).then((r) => r || Response.error());
+    })
   );
 });
 

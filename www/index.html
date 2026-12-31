@@ -2615,9 +2615,15 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
     </header>
 
     <!-- 1. OVERVIEW / DASHBOARD (Default Sequence A -> L, customizable in Settings) -->
+    <!-- Global Sample Data Preview Banner (Non-destructive across ALL views) -->
+      <div class="c2-sample-banner" id="globalSampleBanner">
+        <span>👁 <strong>Sample Data Preview Active</strong> — Read-only demo data across all sections. Your real data is safe &amp; untouched.</span>
+        <button type="button" class="btn btn-small btn-lime" onclick="toggleSampleDataPreview(false)">✕ Exit Preview</button>
+      </div>
+
     <section class="view active" id="today">
       <div class="today-hero">
-        <div class="card">
+        <div class="panel">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
             <div>
               <div class="eyebrow">DAILY ACTION COMMAND</div>
@@ -2631,7 +2637,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
           </div>
           <div class="today-kpi-strip" id="todayCountdownStrip"></div>
         </div>
-        <div class="card" id="todayStreakCard">
+        <div class="panel" id="todayStreakCard">
           <div class="eyebrow">DAILY SCORE &amp; STREAK</div>
           <div id="todayStreakBody" style="margin-top:6px"></div>
         </div>
@@ -2640,22 +2646,22 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
       <div id="todayGapAlertWrap"></div>
 
       <div class="grid grid-2" style="margin-top:12px">
-        <div class="card">
-          <div class="card-head">
+        <div class="panel">
+          <div class="panel-head">
             <div>
               <div class="eyebrow">SYNCED FROM TEST PREP HUB</div>
-              <h3>Today's Study Blocks</h3>
+              <div class="panel-title" style="margin-top:3px">Today's Study Blocks</div>
             </div>
             <button type="button" class="btn btn-small" onclick="navigate('testprep')">Manage Blocks →</button>
           </div>
           <div id="todayStudyBlocksList"></div>
         </div>
 
-        <div class="card">
-          <div class="card-head">
+        <div class="panel">
+          <div class="panel-head">
             <div>
               <div class="eyebrow">TODAY'S EXECUTION</div>
-              <h3>Pending Missions</h3>
+              <div class="panel-title" style="margin-top:3px">Pending Missions</div>
             </div>
             <button type="button" class="btn btn-small" onclick="navigate('missions')">All Missions →</button>
           </div>
@@ -3030,11 +3036,6 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
       </div>
     </section>
 
-    <!-- Global Sample Data Preview Banner (Non-destructive across ALL views) -->
-      <div class="c2-sample-banner" id="globalSampleBanner">
-        <span>👁 <strong>Sample Data Preview Active</strong> — Read-only demo data across all sections. Your real data is safe &amp; untouched.</span>
-        <button type="button" class="btn btn-small btn-lime" onclick="toggleSampleDataPreview(false)">✕ Exit Preview</button>
-      </div>
       <!-- 3. STUDY TIMER (1st: Timer, 2nd: Daily Target Circle) -->
     <section class="view" id="study">
       <div class="v27-timer-landscape">
@@ -3647,7 +3648,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
             <div><label class="field-label">TEST NAME *</label><input class="field" id="mockName" placeholder="e.g. Allen Major Mock 04"></div>
             <div><label class="field-label">TEST DATE *</label><input class="field" type="date" id="mockDate"></div>
           </div>
-          <div class="form-row">
+          <div class="grid grid-3" style="margin-top:10px">
             <div><label class="field-label">TEST PROVIDER (OPTIONAL)</label><input class="field" id="mockProvider" placeholder="e.g. Allen, Aakash, PW, NTA"></div>
             <div>
               <label class="field-label">TEST TYPE</label>
@@ -4048,8 +4049,8 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
             <div class="mini-box"><strong id="c2TodayScore">0m</strong><small>TODAY LOG</small></div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--border)">
-            <label class="small muted">Min Hours: <input type="number" class="field" id="c2MinMinsInp" min="15" max="720" step="15" style="width:68px;padding:4px 6px;display:inline-block;margin-left:3px" onchange="saveStreakRules()">m</label>
-            <label class="small muted">OR MCQs: <input type="number" class="field" id="c2MinMcqsInp" min="5" max="500" step="5" style="width:62px;padding:4px 6px;display:inline-block;margin-left:3px" onchange="saveStreakRules()"></label>
+            <label class="small muted">Min Study: <input type="number" class="field" id="c2MinMinsInp" min="15" max="720" step="15" value="120" style="width:68px;padding:4px 6px;display:inline-block;margin-left:3px" onchange="saveStreakRules()">m</label>
+            <label class="small muted">OR MCQs: <input type="number" class="field" id="c2MinMcqsInp" min="5" max="500" step="5" value="50" style="width:62px;padding:4px 6px;display:inline-block;margin-left:3px" onchange="saveStreakRules()"></label>
             <label class="switch-wrap small" style="margin-left:auto;cursor:pointer"><input type="checkbox" class="switch-input" id="c2AutoFreezeChk" checked onchange="saveStreakRules()"><span>Auto-Freeze</span></label>
           </div>
         </div>
@@ -5265,7 +5266,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
       <div><label class="field-label">CORRECT Qs</label><input class="field" type="number" id="editMockCorrect" min="0" max="200" oninput="updateEditMockPreview()"></div>
       <div><label class="field-label">TIME (MIN)</label><input class="field" type="number" id="editMockTime" min="0" max="360" placeholder="e.g. 180"></div>
     </div>
-    <div class="form-row">
+    <div class="grid grid-3" style="margin-top:10px">
       <div><label class="field-label">CLASS / BATCH RANK</label><input class="field" type="number" id="editMockRank" min="1" placeholder="e.g. 4"></div>
       <div><label class="field-label">TOTAL STUDENTS</label><input class="field" type="number" id="editMockTotalStudents" min="1" placeholder="e.g. 120"></div>
       <div><label class="field-label">BATCH HIGHEST</label><input class="field" type="number" id="editMockBatchHighest" min="0" max="720" placeholder="e.g. 685"></div>
@@ -5450,7 +5451,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
 </div>
 
 <!-- After 5:00 PM Streak-Saver Popup -->
-  <div class="modal-overlay" id="newYear2027Modal" role="dialog" aria-modal="true" style="z-index:320">
+  <div class="modal-overlay" id="newYear2027Modal" role="dialog" aria-modal="true" style="z-index:320" onclick="if(event.target===this)dismissNewYear2027Popup()">
     <div class="modal-card ny2027-card">
       <div style="font-size:38px;line-height:1;margin-bottom:8px">🎆🩺✨</div>
       <div class="eyebrow" style="color:var(--cyan);letter-spacing:.12em">JANUARY 1, 2027 · EXAM YEAR</div>
@@ -5802,6 +5803,24 @@ function normalizeData(raw) {
       existingChKeys.add(k);
     }
   });
+  const _mapPrio = (p) => {
+    const v = String(p || "Medium").toLowerCase();
+    if (v === "hard" || v === "high" || v === "critical") return "Hard";
+    if (v === "easy" || v === "low") return "Easy";
+    return "Medium";
+  };
+  if (d.missions && typeof d.missions === "object") {
+    Object.keys(d.missions).forEach(dt => {
+      if (Array.isArray(d.missions[dt])) {
+        d.missions[dt] = d.missions[dt].map(m => m ? { ...m, priority: _mapPrio(m.priority) } : m);
+      }
+    });
+  }
+  if (Array.isArray(d.settings && d.settings.dailyHabits)) {
+    d.settings.dailyHabits = d.settings.dailyHabits.map(h => h ? { ...h, priority: _mapPrio(h.priority) } : h);
+  }
+  d.streakFreezesUsed = Array.isArray(d.streakFreezesUsed) ? d.streakFreezesUsed : [];
+  d.dayNotes = (d.dayNotes && typeof d.dayNotes === "object") ? d.dayNotes : {};
   d.revisions = Array.isArray(d.revisions) ? d.revisions : [];
   d.schemaVersion = Math.max(Number(d.schemaVersion) || 1, 2);
   d.settings.mockMarking = {
@@ -5928,6 +5947,8 @@ window.mergeAppData = (localRaw, cloudRaw) => {
     sessions: mergeById(primary.sessions, secondary.sessions, mergedDeleted.sessions),
     deletedIds: mergedDeleted,
     dailyMcqs: (() => { const m = Object.assign({}, secondary.dailyMcqs || {}); Object.entries(primary.dailyMcqs || {}).forEach(([k, v]) => { m[k] = Math.max(Number(m[k]) || 0, Number(v) || 0); }); return m; })(),
+    streakFreezesUsed: Array.from(new Set([...(secondary.streakFreezesUsed || []), ...(primary.streakFreezesUsed || [])])).sort(),
+    dayNotes: { ...(secondary.dayNotes || {}), ...(primary.dayNotes || {}) },
     breaks: mergeById(primary.breaks, secondary.breaks, mergedDeleted.breaks),
     mocks: mergeById(primary.mocks, secondary.mocks, mergedDeleted.mocks),
     revisions: mergeById(primary.revisions, secondary.revisions, mergedDeleted.revisions),
@@ -5957,6 +5978,10 @@ let data = (() => {
 })();
 window.appDataRef = () => data;
 window.setAppData = (newObj) => {
+  if (window._samplePreviewActive) {
+    window._realDataBackupBeforeSample = normalizeData(newObj);
+    return;
+  }
   const prevLocalTimer = (typeof data !== "undefined" && data && data.timer) ? { ...data.timer } : null;
   const prevLocalBreak = (typeof data !== "undefined" && data && data.activeBreak && data.activeBreak.startAt) ? { ...data.activeBreak } : null;
   data = normalizeData(newObj);
@@ -6362,8 +6387,9 @@ async function syncCapacitorDailyAlarms() {
     const sDt = typeof studyNow === "function" ? studyNow() : now;
     const endOfStudyDay = new Date(sDt.getFullYear(), sDt.getMonth(), sDt.getDate() + 1, resetHr, 0, 0, 0);
     const nextRescue = new Date(endOfStudyDay.getTime() - 90 * 60000);
-    const totalMinsAllToday = typeof minsToday === "function" ? minsToday() : loggedToday;
-    if (totalMinsAllToday >= 15 || nextRescue.getTime() <= Date.now()) {
+    const _engToday = (typeof computeConsistencyEngine === "function") ? computeConsistencyEngine().dayInfo[today()] : null;
+    const _streakQualifiedToday = _engToday ? Boolean(_engToday.qualified || _engToday.frozen) : ((typeof minsToday === "function" ? minsToday() : loggedToday) >= 120);
+    if (_streakQualifiedToday || nextRescue.getTime() <= Date.now()) {
       nextRescue.setDate(nextRescue.getDate() + 1);
     }
     const rescueBody = "90 mins before your study day resets — log a quick session to keep your streak alive!";
@@ -6460,7 +6486,7 @@ async function syncCapacitorDailyAlarms() {
       await fetch(`${wp.wUrl}/sync-schedule`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ endpoint: wp.endpoint, cancelIds: allDailyIds, alarms })
+        body: JSON.stringify({ endpoint: wp.endpoint, tzOffsetMin: new Date().getTimezoneOffset(), cancelIds: allDailyIds, alarms })
       }).catch(() => {});
     }
   } catch (e) {}
@@ -7505,11 +7531,11 @@ function ensureDailyHabitsPopulated() {
   const td = today();
   if (!data.settings) data.settings = {};
   if (!Array.isArray(data.settings.dailyHabits)) {
-    data.settings.dailyHabits = [{ name: "Read Daily NCERT Facts", subject: "Revision", priority: "Normal" }];
+    data.settings.dailyHabits = [{ name: "Read Daily NCERT Facts", subject: "Revision", priority: "Medium" }];
     data.settings.defaultNcertHabitAdded = true;
   } else if (!data.settings.defaultNcertHabitAdded) {
     const hasNcert = data.settings.dailyHabits.some(h => (h.name || "").trim().toLowerCase() === "read daily ncert facts");
-    if (!hasNcert) data.settings.dailyHabits.push({ name: "Read Daily NCERT Facts", subject: "Revision", priority: "Normal" });
+    if (!hasNcert) data.settings.dailyHabits.push({ name: "Read Daily NCERT Facts", subject: "Revision", priority: "Medium" });
     data.settings.defaultNcertHabitAdded = true;
   }
   const habits = data.settings.dailyHabits;
@@ -13206,6 +13232,7 @@ window.clearData = () => {
 };
 
 function refreshAllViews() {
+  if (typeof window.renderToday === "function") window.renderToday();
   if (typeof renderStudyTimerInsights === 'function') renderStudyTimerInsights();
   if (typeof renderParkedThoughts === 'function') renderParkedThoughts();
   updateDoctorDisplay();
@@ -17307,7 +17334,7 @@ function setCloudStatus(msg) {
   };
 
   window.syncUserToCloud = async () => {
-    if (!currentUser) return;
+    if (!currentUser || window._samplePreviewActive) return;
     try {
       const d = window.appDataRef();
       const todayStr = window.getLocalToday ? window.getLocalToday() : new Date().toISOString().slice(0, 10);
