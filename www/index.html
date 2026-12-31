@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("neet-command-theme")||"dark";}catch(e){document.documentElement.dataset.theme="dark";}</script>
-<title>NEET COMMAND CENTRE 2027 — v2.9.1</title>
+<title>NEET COMMAND CENTRE 2027 — v2.10</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <style>
 
@@ -824,10 +824,84 @@ td { padding: 11px 10px; border-bottom: 1px solid var(--line); }
 .ai-md-body strong { color: var(--text); }
 .ai-md-head { color: var(--cyan); font-weight: 700; margin: 10px 0 4px; font-size: 13px; }
 .tp-stage-btn { padding: 2px 7px; font-size: 10.5px; border-radius: 7px; border: 1px solid var(--border); background: var(--panel2); color: var(--muted); cursor: pointer; }
-.mi-nav-sticky { position: sticky; top: 0; z-index: 45; background: rgba(9, 15, 24, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 6px 0 8px; margin-bottom: 8px; border-bottom: 1px solid var(--border); }
+.c2-sample-banner { display:none; position:sticky; top:0; z-index:90; padding:8px 14px; background:linear-gradient(90deg, rgba(251,191,36,.2), rgba(97,217,245,.16)); border-bottom:1px solid rgba(251,191,36,.55); color:#fde68a; font-size:12px; font-weight:700; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.c2-sample-banner.show { display:flex; }
+.c2-sprint-banner { display:none; margin-bottom:12px; padding:11px 14px; border-radius:12px; background:linear-gradient(120deg, rgba(255,107,157,.14), rgba(196,243,107,.10)); border:1px solid rgba(255,107,157,.45); align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.c2-sprint-banner.show { display:flex; }
+.c2-cal-wrap { overflow-x:auto; padding-bottom:6px; }
+.c2-cal-grid { display:grid; grid-template-columns:28px repeat(var(--c2-cols, 13), minmax(18px, 1fr)); gap:4px; align-items:center; min-width:fit-content; }
+.c2-cal-daylbl { font:600 9.5px 'DM Mono', monospace; color:var(--muted); text-align:right; padding-right:4px; }
+.c2-cal-month { font:700 10px 'DM Mono', monospace; color:var(--cyan); text-align:left; white-space:nowrap; height:14px; }
+.c2-tile { width:100%; aspect-ratio:1; min-width:16px; min-height:16px; border-radius:4px; border:1px solid rgba(255,255,255,.08); cursor:pointer; transition:transform .12s, border-color .12s; padding:0; }
+.c2-tile:hover { transform:scale(1.16); border-color:#fff; z-index:2; position:relative; }
+.c2-tile.t-empty { background:rgba(255,255,255,.05); }
+.c2-tile.t-light { background:#1e5668; }
+.c2-tile.t-solid { background:#35b8c8; }
+.c2-tile.t-peak { background:#c4f36b; box-shadow:0 0 8px rgba(196,243,107,.3); }
+.c2-tile.t-freeze { background:#60a5fa; border-color:#bfdbfe; }
+.c2-tile.t-today { outline:2px solid #fff; outline-offset:1px; }
+.c2-tile.t-future { opacity:.2; cursor:default; }
+.c2-legend { display:flex; gap:10px; flex-wrap:wrap; align-items:center; font-size:11px; color:var(--muted); margin-top:10px; }
+.c2-legend i { display:inline-block; width:11px; height:11px; border-radius:3px; vertical-align:middle; margin-right:4px; }
+.c2-drawer-backdrop { display:none; position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:320; justify-content:flex-end; }
+.c2-drawer-backdrop.open { display:flex; }
+.c2-drawer { width:min(420px, 96vw); height:100%; background:#0d1724; border-left:1px solid var(--border); padding:18px; overflow-y:auto; box-shadow:-12px 0 40px rgba(0,0,0,.55); }
+:root[data-theme="light"] .c2-drawer { background:#f7fafd; }
+@media (max-width:640px) { .c2-drawer-backdrop.open { align-items:flex-end; justify-content:center; } .c2-drawer { width:100%; height:84vh; border-left:none; border-top:1px solid var(--border); border-radius:18px 18px 0 0; } }
+.c2-hour-chart { display:grid; grid-template-columns:repeat(12, 1fr); gap:4px; align-items:end; height:110px; margin-top:10px; padding-bottom:4px; border-bottom:1px solid var(--border); }
+.c2-hour-bar { border-radius:4px 4px 0 0; background:rgba(97,217,245,.55); min-height:3px; transition:height .25s ease; }
+.c2-hour-bar.peak { background:#c4f36b; }
+.c2-hour-lbls { display:grid; grid-template-columns:repeat(12, 1fr); gap:4px; font:600 9px 'DM Mono', monospace; color:var(--muted); text-align:center; margin-top:4px; }
+.c2-stat-row { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; margin-top:10px; }
+@media (max-width:560px) { .c2-stat-row { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+.mi-nav-sticky { position: sticky; top: 0; z-index: 20; background: rgba(9, 15, 24, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 6px 0 8px; margin-bottom: 8px; border-bottom: 1px solid var(--border); }
 :root[data-theme="light"] .mi-nav-sticky { background: rgba(244, 248, 253, .94); }
 .mi-sub-bar { display: none; gap: 6px; flex-wrap: wrap; align-items: center; margin: 0 0 10px; padding: 6px 8px; border-radius: 10px; background: rgba(255,255,255,.04); border: 1px solid var(--border); }
 .mi-sub-bar.show { display: flex; }
+
+/* === v2.11: Today Dashboard, Focus/Distraction Tracker & New Year 2027 Modal === */
+.today-hero { display:grid; grid-template-columns:1.3fr 1fr; gap:12px; margin-bottom:14px; }
+@media (max-width:768px) { .today-hero { grid-template-columns:1fr; } }
+.today-kpi-strip { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; margin-top:10px; }
+@media (max-width:520px) { .today-kpi-strip { grid-template-columns:1fr; } }
+.today-block-row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; border-radius:12px; background:rgba(255,255,255,.035); border:1px solid var(--border); margin-bottom:8px; }
+.today-block-row.done { opacity:.62; border-color:rgba(196,243,107,.35); }
+.today-gap-card { padding:12px 14px; border-radius:12px; border:1px solid rgba(255,159,67,.4); background:linear-gradient(135deg, rgba(255,159,67,.12), rgba(255,107,107,.08)); display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:10px; }
+.today-gap-card.healthy { border-color:rgba(196,243,107,.35); background:rgba(196,243,107,.08); }
+.focus-tracker-bar { margin-top:12px; padding:10px 12px; border-radius:12px; border:1px solid var(--border); background:rgba(255,255,255,.03); display:flex; flex-direction:column; gap:8px; }
+.focus-tracker-top { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+.focus-metrics-pills { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+.distract-chip-row { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+.distract-chip { padding:4px 9px; border-radius:999px; font-size:11px; border:1px solid var(--border); background:rgba(255,255,255,.04); color:var(--text); cursor:pointer; }
+.distract-chip:hover { border-color:var(--orange); color:var(--orange); }
+.ny2027-card { max-width:480px; border:1px solid rgba(196,243,107,.45) !important; background:linear-gradient(160deg, rgba(16,28,48,.98), rgba(10,18,32,.99)) !important; box-shadow:0 20px 60px rgba(0,0,0,.65), 0 0 36px rgba(97,217,245,.16); text-align:center; }
+:root[data-theme="light"] .ny2027-card { background:linear-gradient(160deg, #ffffff, #f2f8ff) !important; }
+
+/* === v2.12: Daily Missions 2.0, Weightage ROI Matrix & Danger Zone === */
+.mission-filter-row { display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin:8px 0 6px; }
+.roi-toolbar { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+.roi-top-picks { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:8px; margin-top:10px; }
+@media (max-width:1024px) { .roi-top-picks { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+@media (max-width:560px) { .roi-top-picks { grid-template-columns:1fr; } }
+.roi-pick-card { padding:10px 12px; border-radius:12px; border:1px solid rgba(196,243,107,.35); background:rgba(196,243,107,.06); display:flex; flex-direction:column; gap:6px; justify-content:space-between; }
+.roi-matrix-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; margin-top:14px; }
+@media (max-width:860px) { .roi-matrix-grid { grid-template-columns:1fr; } }
+.roi-quad { border-radius:14px; padding:12px; border:1px solid var(--border); background:rgba(255,255,255,.025); }
+.roi-quad.q-win { border-color:rgba(196,243,107,.45); background:rgba(196,243,107,.04); }
+.roi-quad.q-heavy { border-color:rgba(255,159,67,.45); background:rgba(255,159,67,.04); }
+.roi-quad.q-easy { border-color:rgba(97,217,245,.38); background:rgba(97,217,245,.04); }
+.roi-quad.q-low { border-color:rgba(148,163,184,.28); }
+.roi-ch-list { max-height:310px; overflow-y:auto; display:flex; flex-direction:column; gap:6px; margin-top:8px; padding-right:2px; }
+.roi-ch-row { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:7px 9px; border-radius:9px; background:rgba(255,255,255,.035); border:1px solid var(--border); font-size:12px; }
+.roi-ch-row.mastered { opacity:.55; }
+.dz-hero { padding:14px 16px; border-radius:14px; border:1px solid rgba(255,99,132,.48); background:linear-gradient(135deg, rgba(255,99,132,.14), rgba(255,159,67,.08)); display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:12px; }
+.dz-hero.clear { border-color:rgba(196,243,107,.45); background:rgba(196,243,107,.08); }
+.dz-alert-row { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:11px 13px; border-radius:12px; border:1px solid rgba(255,99,132,.35); background:rgba(255,99,132,.05); margin-bottom:8px; }
+.dz-alert-row.high { border-color:rgba(255,159,67,.38); background:rgba(255,159,67,.05); }
+
+.ny2027-punchline { margin:14px 0 18px; padding:10px 14px; border-radius:12px; background:rgba(196,243,107,.12); border:1px solid rgba(196,243,107,.38); font:700 13.5px 'Space Grotesk',sans-serif; color:var(--lime); }
+:root[data-theme="light"] .ny2027-punchline { color:#3d6b00; background:rgba(132,204,22,.14); }
+
 .act-stats-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
 .act-stat-box { padding: 7px 10px; border-radius: 10px; background: rgba(255,255,255,.04); border: 1px solid var(--border); }
 .act-stat-box small { display: block; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
@@ -2482,13 +2556,14 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
       <div class="brand-mark">720</div>
       <div>
         <div class="brand-name">COMMAND CENTRE</div>
-        <div class="brand-sub">NEET 2027 / v2.9.1</div>
+        <div class="brand-sub">NEET 2027 / v2.10</div>
       </div>
       <button class="icon-btn sidebar-close-btn" id="closeSidebarBtn" type="button" aria-label="Close menu">✕</button>
     </div>
 
     <div class="nav-label">WORKSPACE</div>
-    <button class="nav-btn active" data-page="dashboard"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;vertical-align:-2px"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg></span> Overview</button>
+    <button class="nav-btn active" data-page="today"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;vertical-align:-2px"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></span> Today</button>
+    <button class="nav-btn" data-page="dashboard"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;vertical-align:-2px"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg></span> Overview</button>
     <button class="nav-btn" data-page="testprep"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;vertical-align:-2px"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg></span> Test Prep Hub</button>
     <button class="nav-btn" data-page="missions"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;vertical-align:-2px"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg></span> Daily Missions</button>
     <button class="nav-btn" data-page="study"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;vertical-align:-2px"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg></span> Study Timer</button>
@@ -2522,7 +2597,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
         <button class="icon-btn mobile-menu" id="menuBtn" type="button" aria-label="Open menu">☰</button>
         <div>
           <div class="eyebrow" id="dateLabel">SYSTEM ONLINE</div>
-          <h1 class="page-title" id="pageTitle">Overview</h1>
+          <h1 class="page-title" id="pageTitle">Today</h1>
         </div>
       </div>
       <div class="top-right">
@@ -2540,7 +2615,60 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
     </header>
 
     <!-- 1. OVERVIEW / DASHBOARD (Default Sequence A -> L, customizable in Settings) -->
-    <section class="view active" id="dashboard">
+    <section class="view active" id="today">
+      <div class="today-hero">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
+            <div>
+              <div class="eyebrow">DAILY ACTION COMMAND</div>
+              <h2 id="todayHeroGreeting" style="margin:4px 0 2px;font-size:20px">What to Do Today</h2>
+              <div class="small muted" id="todayHeroDate">—</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button type="button" class="btn btn-primary btn-small" onclick="startTodayQuickSession()">▶ Start Timer</button>
+              <button type="button" class="btn btn-small" onclick="navigate('dashboard')">Overview →</button>
+            </div>
+          </div>
+          <div class="today-kpi-strip" id="todayCountdownStrip"></div>
+        </div>
+        <div class="card" id="todayStreakCard">
+          <div class="eyebrow">DAILY SCORE &amp; STREAK</div>
+          <div id="todayStreakBody" style="margin-top:6px"></div>
+        </div>
+      </div>
+
+      <div id="todayGapAlertWrap"></div>
+
+      <div class="grid grid-2" style="margin-top:12px">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow">SYNCED FROM TEST PREP HUB</div>
+              <h3>Today's Study Blocks</h3>
+            </div>
+            <button type="button" class="btn btn-small" onclick="navigate('testprep')">Manage Blocks →</button>
+          </div>
+          <div id="todayStudyBlocksList"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow">TODAY'S EXECUTION</div>
+              <h3>Pending Missions</h3>
+            </div>
+            <button type="button" class="btn btn-small" onclick="navigate('missions')">All Missions →</button>
+          </div>
+          <div style="display:flex;gap:6px;margin-bottom:10px">
+            <input class="field" id="todayQuickMissionInput" placeholder="Quick-add a mission for today..." onkeydown="if(event.key==='Enter')addTodayQuickMission()">
+            <button type="button" class="btn btn-small btn-primary" onclick="addTodayQuickMission()">+ Add</button>
+          </div>
+          <div id="todayPendingMissionsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="dashboard">
       <div style="display:flex;justify-content:flex-end;align-items:center;gap:6px;margin-bottom:8px">
         <span class="small muted">View:</span>
         <button type="button" class="btn btn-small ov-density-btn" data-density="minimal" onclick="applyOverviewPreset('minimal')">✨ Minimal</button>
@@ -2834,6 +2962,13 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
             <button type="button" class="btn btn-small" onclick="setMissionBoardDate(today())">Today</button>
             <button type="button" class="btn btn-small" onclick="setMissionBoardDate(daysAgoStr(1))">Yesterday</button>
             <button type="button" class="btn btn-small btn-lime" onclick="rollOverYesterdayMissions()" title="Copy unfinished missions from yesterday to today">↷ Roll Over</button>
+            <button type="button" class="btn btn-small btn-primary" onclick="autoGenerateSmartMissions()" title="Optional: suggest missions from overdue revisions, neglected subjects & today's Test Prep blocks">✨ Auto-Generate</button>
+          </div>
+          <div class="mission-filter-row" id="missionPriorityFilters">
+            <button type="button" class="btn btn-small btn-primary" data-mpf="All" onclick="setMissionPriorityFilter('All')">All</button>
+            <button type="button" class="btn btn-small" data-mpf="Hard" onclick="setMissionPriorityFilter('Hard')">🔴 Hard</button>
+            <button type="button" class="btn btn-small" data-mpf="Medium" onclick="setMissionPriorityFilter('Medium')">🟡 Medium</button>
+            <button type="button" class="btn btn-small" data-mpf="Easy" onclick="setMissionPriorityFilter('Easy')">🟢 Easy</button>
           </div>
           <div class="mission-week-strip" id="missionWeekStrip"></div>
           <div class="progress-line"><span>Daily completion</span><strong id="missionPercent">0%</strong></div>
@@ -2854,7 +2989,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
             </div>
             <div>
               <label class="field-label" for="missionPriority">PRIORITY</label>
-              <select class="field" id="missionPriority"><option>Normal</option><option>High</option><option>Critical</option></select>
+              <select class="field" id="missionPriority"><option value="Easy">Easy</option><option value="Medium" selected>Medium</option><option value="Hard">Hard</option></select>
             </div>
           </div>
           <button type="button" class="btn btn-primary" style="width:100%;margin-top:14px" onclick="addMission()">+ Add mission</button>
@@ -2895,7 +3030,12 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
       </div>
     </section>
 
-    <!-- 3. STUDY TIMER (1st: Timer, 2nd: Daily Target Circle) -->
+    <!-- Global Sample Data Preview Banner (Non-destructive across ALL views) -->
+      <div class="c2-sample-banner" id="globalSampleBanner">
+        <span>👁 <strong>Sample Data Preview Active</strong> — Read-only demo data across all sections. Your real data is safe &amp; untouched.</span>
+        <button type="button" class="btn btn-small btn-lime" onclick="toggleSampleDataPreview(false)">✕ Exit Preview</button>
+      </div>
+      <!-- 3. STUDY TIMER (1st: Timer, 2nd: Daily Target Circle) -->
     <section class="view" id="study">
       <div class="v27-timer-landscape">
         <!-- 1st: Main Focus Timer / Break Stopwatch Column -->
@@ -2922,6 +3062,13 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
               <button type="button" class="btn btn-small" id="timerTickSoundBtn" onclick="toggleTimerTickSound()" title="Toggle Doomsday Tick Sound in Study Timer">🔇 Tick</button>
               <span class="tag cyan" id="timerStatus">READY</span>
             </div>
+          </div>
+          <div class="c2-sprint-banner" id="studySprintBanner">
+            <div>
+              <strong style="color:var(--lime);font-size:12.5px">⚡ Save Today's Streak</strong>
+              <div class="small muted" id="studySprintSubText">Hit 2h study or 50 MCQs to lock today's streak.</div>
+            </div>
+            <button type="button" class="btn btn-small btn-lime" onclick="startStreakSaverSprint()">▶ Start 25m Sprint</button>
           </div>
           <div id="weeklySubjectBalanceHost" class="subj-bal-wrap"></div>
           <div class="bioclock-strip">
@@ -3000,13 +3147,38 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
               <select class="field" id="timerSubject"><option>Biology</option><option>Physics</option><option>Chemistry</option><option>Revision</option><option>General</option></select>
             </div>
           </div>
-          <label class="field-label" for="timerTopic">WHAT ARE YOU STUDYING?</label>
-          <div class="topic-picker-wrap" id="timerTopicWrap">
-            <div class="topic-input-row">
-              <input class="field" id="timerTopic" autocomplete="off" placeholder="Select or type chapter / topic..." onfocus="openTimerTopicDropdown()" oninput="renderTimerTopicDropdown(this.value)">
-              <button type="button" class="topic-toggle-btn" id="timerTopicToggleBtn" onclick="toggleTimerTopicDropdown()" aria-label="Show chapter suggestions">▾</button>
+          <div class="form-row" style="margin-top:8px">
+            <div>
+              <label class="field-label" for="timerTopic">CHAPTER (NCERT)</label>
+              <div class="topic-picker-wrap" id="timerTopicWrap">
+                <div class="topic-input-row">
+                  <input class="field" id="timerTopic" autocomplete="off" placeholder="Select or type chapter..." onfocus="openTimerTopicDropdown()" oninput="renderTimerTopicDropdown(this.value)">
+                  <button type="button" class="topic-toggle-btn" id="timerTopicToggleBtn" onclick="toggleTimerTopicDropdown()" aria-label="Show chapter suggestions">▾</button>
+                </div>
+                <div class="topic-dropdown" id="timerTopicDropdown" role="listbox"></div>
+              </div>
             </div>
-            <div class="topic-dropdown" id="timerTopicDropdown" role="listbox"></div>
+            <div>
+              <label class="field-label" for="timerSubTopic">SPECIFIC TOPIC / FOCUS (OPTIONAL)</label>
+              <input class="field" id="timerSubTopic" autocomplete="off" placeholder="e.g. Kirchhoff's Laws, PYQs, NCERT diagrams...">
+            </div>
+          </div>
+          <div class="focus-tracker-bar" id="timerFocusTrackerBar">
+            <div class="focus-tracker-top">
+              <div class="focus-metrics-pills">
+                <span class="tag lime" id="timerFocusScoreBadge">🎯 Focus: 100%</span>
+                <span class="tag" id="timerPauseCountBadge">⏸ Pauses: 0</span>
+                <span class="tag orange" id="timerDistractCountBadge">⚡ Distractions: 0</span>
+              </div>
+              <button type="button" class="btn btn-small" style="border-color:var(--orange);color:var(--orange)" onclick="logTimerDistraction('General')">+1 Distraction</button>
+            </div>
+            <div class="distract-chip-row">
+              <span class="small muted" style="font-size:10.5px">Quick tag:</span>
+              <button type="button" class="distract-chip" onclick="logTimerDistraction('Phone')">📱 Phone</button>
+              <button type="button" class="distract-chip" onclick="logTimerDistraction('Fatigue')">😴 Fatigue</button>
+              <button type="button" class="distract-chip" onclick="logTimerDistraction('Interruption')">💬 Interruption</button>
+              <button type="button" class="distract-chip" onclick="logTimerDistraction('Break')">☕ Break</button>
+            </div>
           </div>
           <div id="midSessionSwitchBar" style="display:none;margin-top:8px;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:10px;background:rgba(97,217,245,.08);border:1px solid rgba(97,217,245,.28)">
             <span class="small" id="timerSegmentSummary" style="color:var(--cyan);font-size:11.5px">Live session active — switch subject without stopping timer</span>
@@ -3839,54 +4011,161 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
 
     <!-- 9. CONSISTENCY -->
     <section class="view" id="consistency">
+      <div class="c2-sprint-banner" id="consSprintBanner">
+        <div>
+          <strong style="color:var(--lime);font-size:13px">⚡ Save Today's Streak</strong>
+          <div class="small muted" id="consSprintSubText">Minimum daily goal: 2h study OR 50 MCQs.</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="btn btn-small btn-lime" onclick="startStreakSaverSprint()">▶ Start 25m Sprint to Save Streak</button>
+          <button type="button" class="btn btn-small" onclick="toggleSampleDataPreview()" id="consSampleBtn">👁 Sample Preview</button>
+        </div>
+      </div>
+
       <div class="grid grid-2">
         <div class="panel">
-          <div class="panel-head"><div class="panel-title">Consistency overview</div><span class="tag lime">DAILY ACTIVITY</span></div>
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow">CONSISTENCY 2.0</div>
+              <div class="panel-title" style="margin-top:2px">Daily Score &amp; Streak Engine</div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+              <button type="button" class="btn btn-small" onclick="toggleSampleDataPreview()" id="consSampleBtnTop" title="Preview realistic sample data across all sections">👁 Sample</button>
+              <span class="tag lime" id="c2TodayTierTag">TODAY: --</span>
+            </div>
+          </div>
           <div class="ring-wrap">
-            <div class="ring" id="consistencyRing" style="--angle:0deg"><div class="ring-inner"><strong id="consistencyPercent">0%</strong><small>ACTIVE</small></div></div>
+            <div class="ring" id="consistencyRing" style="--angle:0deg"><div class="ring-inner"><strong id="consistencyPercent">0%</strong><small>30D SCORE</small></div></div>
             <div>
               <div class="big-number" id="consistencyStreak">0</div>
-              <div class="small muted">Current streak in days</div>
+              <div class="small muted" id="c2StreakRuleNote">Min 2h OR 50 MCQs / day</div>
             </div>
+          </div>
+          <div class="c2-stat-row">
+            <div class="mini-box"><strong id="c2BestStreak">0</strong><small>BEST STREAK</small></div>
+            <div class="mini-box"><strong id="c2FreezesAvail">0/2</strong><small>🛡️ FREEZES</small></div>
+            <div class="mini-box"><strong id="c2WeeklyAvg">0/7</strong><small>WEEKLY AVG</small></div>
+            <div class="mini-box"><strong id="c2TodayScore">0m</strong><small>TODAY LOG</small></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--border)">
+            <label class="small muted">Min Hours: <input type="number" class="field" id="c2MinMinsInp" min="15" max="720" step="15" style="width:68px;padding:4px 6px;display:inline-block;margin-left:3px" onchange="saveStreakRules()">m</label>
+            <label class="small muted">OR MCQs: <input type="number" class="field" id="c2MinMcqsInp" min="5" max="500" step="5" style="width:62px;padding:4px 6px;display:inline-block;margin-left:3px" onchange="saveStreakRules()"></label>
+            <label class="switch-wrap small" style="margin-left:auto;cursor:pointer"><input type="checkbox" class="switch-input" id="c2AutoFreezeChk" checked onchange="saveStreakRules()"><span>Auto-Freeze</span></label>
           </div>
         </div>
 
         <div class="panel">
-          <div class="panel-title">Study totals & Best Study Hours</div>
-          <div class="mini-grid" style="margin-top:12px">
+          <div class="panel-head">
+            <div class="panel-title">Peak Study Hours &amp; Mock Impact</div>
+            <span class="tag cyan" id="c2PeakHourBadge">TIME-WISE</span>
+          </div>
+          <div class="mini-grid">
             <div class="mini-box"><strong id="totalHours">0h</strong><small>TOTAL STUDY</small></div>
-            <div class="mini-box"><strong id="activeDays">0</strong><small>ACTIVE DAYS</small></div>
+            <div class="mini-box"><strong id="activeDays">0</strong><small>QUALIFIED DAYS</small></div>
             <div class="mini-box"><strong id="longestSession">0m</strong><small>LONGEST</small></div>
           </div>
-          <!-- Best Study Hours Card -->
-          <div style="margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(97,217,245,.08);border:1px solid rgba(97,217,245,.28);">
-            <div class="eyebrow">BEST STUDY HOURS</div>
-            <div style="font:700 15px 'Space Grotesk',sans-serif;margin-top:4px;color:var(--cyan)" id="bestStudyHoursText">Complete sessions to discover your peak study block</div>
-          </div>
+          <div class="small" style="margin-top:10px;color:var(--cyan);font-weight:600" id="bestStudyHoursText">Complete timed sessions to reveal your peak block</div>
+          <div class="c2-hour-chart" id="c2HourChart"></div>
+          <div class="c2-hour-lbls" id="c2HourLbls"></div>
+          <div id="c2MockCorrelationBox" style="margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(196,243,107,.07);border:1px solid rgba(196,243,107,.25);font-size:12px"></div>
         </div>
       </div>
 
       <div class="panel section-gap">
-        <div class="panel-head"><div class="panel-title">30-day activity map</div><span class="tag">STUDY DAYS</span></div>
-        <div id="heatmap" style="display:grid;grid-template-columns:repeat(10,1fr);gap:7px"></div>
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">Mon–Sun Consistency Calendar</div>
+            <div class="small muted" id="c2SubjectNeglectNote">Tap any day tile for full breakdown, backdate log &amp; notes</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+            <div class="seg-toggle" id="c2RangeBar">
+              <button type="button" class="seg-btn active" data-c2rng="30" onclick="setConsistencyRange(30)">30D</button>
+              <button type="button" class="seg-btn" data-c2rng="90" onclick="setConsistencyRange(90)">90D</button>
+              <button type="button" class="seg-btn" data-c2rng="180" onclick="setConsistencyRange(180)">6M</button>
+              <button type="button" class="seg-btn" data-c2rng="exam" onclick="setConsistencyRange('exam')">To Exam</button>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px" id="c2SubjFilterBar">
+          <button type="button" class="btn btn-small btn-primary" data-c2subj="All" onclick="setConsistencySubject('All')">All Subjects</button>
+          <button type="button" class="btn btn-small" data-c2subj="Biology" onclick="setConsistencySubject('Biology')">Biology</button>
+          <button type="button" class="btn btn-small" data-c2subj="Physics" onclick="setConsistencySubject('Physics')">Physics</button>
+          <button type="button" class="btn btn-small" data-c2subj="Chemistry" onclick="setConsistencySubject('Chemistry')">Chemistry</button>
+        </div>
+        <div class="c2-cal-wrap">
+          <div id="heatmap"></div>
+        </div>
+        <div class="c2-legend">
+          <span><i style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15)"></i>Missed</span>
+          <span><i style="background:#1e5668"></i>Light (Under min)</span>
+          <span><i style="background:#35b8c8"></i>Solid (Streak ✓)</span>
+          <span><i style="background:#c4f36b"></i>Peak (Target Hit)</span>
+          <span><i style="background:#60a5fa"></i>🛡️ Freeze Used</span>
+          <span style="margin-left:auto" id="c2EarnedFreezeHint">Earn 1 freeze per 7-day streak (max 2)</span>
+        </div>
       </div>
     </section>
 
     <!-- 10. INTELLIGENCE HUB -->
     <section class="view" id="intelligence">
-      <div class="grid grid-2">
-        <div class="panel">
-          <div class="panel-head"><div class="panel-title">4-Pillar Performance Predictors</div><span class="tag lime">LIVE</span></div>
-          <div id="predictorPanel"></div>
+      <div class="comm-tabs-bar" role="tablist">
+        <button type="button" class="comm-tab-btn active" data-inteltab="overview" onclick="switchIntelTab('overview')">⚡ Hub Overview</button>
+        <button type="button" class="comm-tab-btn" data-inteltab="roi" onclick="switchIntelTab('roi')">📊 Weightage ROI</button>
+        <button type="button" class="comm-tab-btn" data-inteltab="danger" onclick="switchIntelTab('danger')">🚨 Danger Zone <span class="tag pink" id="intelDangerCountBadge" style="margin-left:4px;font-size:10px;padding:1px 6px">0</span></button>
+      </div>
+
+      <div class="comm-panel active" id="intelPanel-overview">
+        <div class="grid grid-2">
+          <div class="panel">
+            <div class="panel-head"><div class="panel-title">4-Pillar Performance Predictors</div><span class="tag lime">LIVE</span></div>
+            <div id="predictorPanel"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><div class="panel-title">Backlog Detector</div><span class="tag pink">PENDING</span></div>
+            <div id="backlogPanel"></div>
+          </div>
         </div>
-        <div class="panel">
-          <div class="panel-head"><div class="panel-title">Backlog Detector</div><span class="tag pink">PENDING</span></div>
-          <div id="backlogPanel"></div>
+        <div class="panel section-gap">
+          <div class="panel-head"><div class="panel-title">Weakness Heatmap</div><span class="tag cyan">PRACTICE ACCURACY</span></div>
+          <div id="weaknessHeatmap"></div>
         </div>
       </div>
-      <div class="panel section-gap">
-        <div class="panel-head"><div class="panel-title">Weakness Heatmap</div><span class="tag cyan">PRACTICE ACCURACY</span></div>
-        <div id="weaknessHeatmap"></div>
+
+      <div class="comm-panel" id="intelPanel-roi">
+        <div class="panel">
+          <div class="roi-toolbar">
+            <div>
+              <div class="eyebrow">81 NEET CHAPTERS · 180 QS · 720 MARKS</div>
+              <div class="panel-title" style="margin-top:3px">Weightage ROI Matrix (Marks vs. Effort)</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+              <button type="button" class="btn btn-small btn-primary roi-sub-btn" data-roisub="All" onclick="setRoiSubject('All')">All</button>
+              <button type="button" class="btn btn-small roi-sub-btn" data-roisub="Biology" onclick="setRoiSubject('Biology')">Biology</button>
+              <button type="button" class="btn btn-small roi-sub-btn" data-roisub="Physics" onclick="setRoiSubject('Physics')">Physics</button>
+              <button type="button" class="btn btn-small roi-sub-btn" data-roisub="Chemistry" onclick="setRoiSubject('Chemistry')">Chemistry</button>
+              <label style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted);margin-left:6px;cursor:pointer">
+                <input type="checkbox" id="roiHideMasteredChk" onchange="renderWeightageROI()"> Hide Completed
+              </label>
+            </div>
+          </div>
+          <div class="eyebrow" style="color:var(--lime);margin-top:4px">🎯 TOP 5 MARKS-PER-HOUR PICKS TODAY</div>
+          <div class="roi-top-picks" id="roiTopPicks"></div>
+          <div class="roi-matrix-grid" id="roiMatrixGrid"></div>
+        </div>
+      </div>
+
+      <div class="comm-panel" id="intelPanel-danger">
+        <div class="panel">
+          <div id="dangerZoneHero"></div>
+          <div class="mission-filter-row" id="dangerZoneFilters" style="margin-bottom:12px">
+            <button type="button" class="btn btn-small btn-primary dz-flt-btn" data-dzf="All" onclick="setDangerFilter('All')">All Alerts</button>
+            <button type="button" class="btn btn-small dz-flt-btn" data-dzf="mock" onclick="setDangerFilter('mock')">📉 Mock Bleeders</button>
+            <button type="button" class="btn btn-small dz-flt-btn" data-dzf="untouched" onclick="setDangerFilter('untouched')">⏳ Untouched High-Yield</button>
+            <button type="button" class="btn btn-small dz-flt-btn" data-dzf="subject" onclick="setDangerFilter('subject')">⚠ Subject Gaps</button>
+            <button type="button" class="btn btn-small dz-flt-btn" data-dzf="focus" onclick="setDangerFilter('focus')">⚡ Low Focus</button>
+          </div>
+          <div id="dangerZoneList"></div>
+        </div>
       </div>
     </section>
 
@@ -4284,7 +4563,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
               <div style="margin-top:12px">
                 <div class="section-title">System Information</div>
           <div class="metric-line"><span>Application</span><strong>NEET COMMAND CENTRE 2027</strong></div>
-          <div class="metric-line"><span>Version</span><strong style="display:inline-flex;align-items:center;gap:8px">Version 2.9.1 <button type="button" class="btn btn-small" onclick="openChangelogModal()">Changelog</button> <button type="button" class="btn btn-small" onclick="checkAppUpdate(true)">↻ Check Update</button></strong></div>
+          <div class="metric-line"><span>Version</span><strong style="display:inline-flex;align-items:center;gap:8px">Version 2.10 <button type="button" class="btn btn-small" onclick="openChangelogModal()">Changelog</button> <button type="button" class="btn btn-small" onclick="checkAppUpdate(true)">↻ Check Update</button></strong></div>
           <div class="metric-line"><span>Active Profile</span><strong id="settingsProfilePreview">Dr. Xyz</strong></div>
               </div>
             </div>
@@ -4293,13 +4572,13 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
       </div>
     </section>
 
-    <p class="footer-note">NEET COMMAND CENTRE 2027 · Version 2.9.1 · Built for personal study tracking. <a href="javascript:void(0)" onclick="openPrivacyPolicyModal()" style="color:var(--cyan);margin-left:6px">Privacy &amp; Safety</a> Not affiliated with NTA.</p>
+    <p class="footer-note">NEET COMMAND CENTRE 2027 · Version 2.10 · Built for personal study tracking. <a href="javascript:void(0)" onclick="openPrivacyPolicyModal()" style="color:var(--cyan);margin-left:6px">Privacy &amp; Safety</a> Not affiliated with NTA.</p>
   </main>
 </div>
 
 <!-- Mobile Bottom Nav -->
 <nav class="mobile-bottom-nav" aria-label="Mobile Quick Navigation">
-  <button type="button" class="mob-nav-item active" data-page="dashboard"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;vertical-align:-2px"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg></span><span>Home</span></button>
+  <button type="button" class="mob-nav-item active" data-page="today"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;vertical-align:-2px"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></span><span>Today</span></button>
   <button type="button" class="mob-nav-item" data-page="testprep"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;vertical-align:-2px"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg></span><span>Prep</span></button>
   <button type="button" class="mob-nav-item" data-page="missions"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;vertical-align:-2px"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg></span><span>Missions</span></button>
   <button type="button" class="mob-nav-item" data-page="study"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;vertical-align:-2px"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg></span><span>Timer</span></button>
@@ -4884,7 +5163,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
     <input class="field" type="date" id="editMissionDate">
     <div class="form-row">
       <div><label class="field-label" for="editMissionSubject">SUBJECT</label><select class="field" id="editMissionSubject"><option>Biology</option><option>Physics</option><option>Chemistry</option><option>General</option></select></div>
-      <div><label class="field-label" for="editMissionPriority">PRIORITY</label><select class="field" id="editMissionPriority"><option>Normal</option><option>High</option><option>Critical</option></select></div>
+      <div><label class="field-label" for="editMissionPriority">PRIORITY</label><select class="field" id="editMissionPriority"><option value="Easy">Easy</option><option value="Medium">Medium</option><option value="Hard">Hard</option></select></div>
     </div>
     <div class="modal-actions">
       <button type="button" class="btn" onclick="closeEditMissionModal()">Cancel</button>
@@ -5127,7 +5406,7 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
       </div>
       <div>
         <label class="field-label">DURATION (MINS)</label>
-        <input type="number" class="field" id="tpEditMins" min="10" max="360" value="60">
+        <input type="number" class="field" id="tpEditMins" min="10" max="1440" value="60">
       </div>
     </div>
     <div class="form-row" id="tpEditClockRow" style="margin-top:8px">
@@ -5153,6 +5432,52 @@ details.v27-acc .v27-acc-body { margin-top: 12px; padding-top: 10px; border-top:
     <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
       <button type="button" class="btn" onclick="closeTpEditBlockModal()">Cancel</button>
       <button type="button" class="btn btn-lime" onclick="saveTpEditBlock()">Save Block</button>
+    </div>
+  </div>
+</div>
+<!-- Consistency 2.0 Day Detail Slide-Over Drawer -->
+<div class="c2-drawer-backdrop" id="c2DayDrawerBackdrop" onclick="if(event.target===this)closeConsistencyDayDrawer()">
+  <div class="c2-drawer" role="dialog" aria-modal="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+      <div>
+        <div class="eyebrow">DAY DETAIL &amp; BACKDATE</div>
+        <div class="panel-title" id="c2DrawerDateTitle">--</div>
+      </div>
+      <button type="button" class="icon-btn btn-small" onclick="closeConsistencyDayDrawer()">×</button>
+    </div>
+    <div id="c2DrawerBody"></div>
+  </div>
+</div>
+
+<!-- After 5:00 PM Streak-Saver Popup -->
+  <div class="modal-overlay" id="newYear2027Modal" role="dialog" aria-modal="true" style="z-index:320">
+    <div class="modal-card ny2027-card">
+      <div style="font-size:38px;line-height:1;margin-bottom:8px">🎆🩺✨</div>
+      <div class="eyebrow" style="color:var(--cyan);letter-spacing:.12em">JANUARY 1, 2027 · EXAM YEAR</div>
+      <h2 style="margin:6px 0 10px;font-size:22px">Happy New Year, Future Doctor!</h2>
+      <p class="small" style="font-size:13.5px;line-height:1.65;margin:0 0 10px">
+        <strong>2027 is finally here</strong> — your exam year has officially begun. 🗓️🔥
+      </p>
+      <p class="small muted" style="font-size:13px;line-height:1.65;margin:0 0 10px">
+        We have <strong>just 4 months left</strong> on the clock. ⏳ Every chapter revised, every mock analyzed, and every focused hour from today onward brings you one step closer to <strong>securing your seat in your dream medical college</strong>. 🏛️🎯
+      </p>
+      <p class="small" style="font-size:13px;line-height:1.6;margin:0">
+        Give these next 120 days everything you've got. 💪📚
+      </p>
+      <div class="ny2027-punchline">Hope you don’t need to see this message in 2028. 😉🚀</div>
+      <button type="button" class="btn btn-primary" style="width:100%;justify-content:center;padding:11px 16px;font-size:14px" onclick="dismissNewYear2027Popup()">Let's Crush 2027 🔥</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="streakSaver5pmModal" role="dialog" aria-modal="true" style="z-index:280" onclick="if(event.target===this)closeStreakSaver5pmModal()">
+  <div class="modal-card" style="max-width:420px;width:92%;text-align:center">
+    <div style="font-size:34px;margin-bottom:6px">🔥</div>
+    <div class="eyebrow" style="color:var(--pink)">AFTER 5:00 PM STREAK CHECK</div>
+    <div class="panel-title" style="margin:6px 0">Save Your Study Streak Today!</div>
+    <p class="small muted" id="streakSaver5pmMsg" style="margin:0 0 14px">You haven't hit today's minimum yet (2h study or 50 MCQs). A quick 25-minute sprint builds momentum right now.</p>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <button type="button" class="btn btn-lime" onclick="closeStreakSaver5pmModal();startStreakSaverSprint()">⚡ Start 25m Sprint</button>
+      <button type="button" class="btn" onclick="snoozeStreakSaverToday()">Later Today</button>
     </div>
   </div>
 </div>
@@ -5645,6 +5970,7 @@ window.setAppData = (newObj) => {
 
 function updateUndoButtons() {}
 function save(syncCloud = true) {
+  if (window._samplePreviewActive) return;
   try {
     data.updatedAt = Date.now();
     localStorage.setItem(KEY, JSON.stringify(data));
@@ -5656,6 +5982,7 @@ function save(syncCloud = true) {
 let _cloudSyncTimer = null;
 let _pendingCloudSync = false;
 function scheduleCloudSync(immediate = false) {
+  if (window._samplePreviewActive) return;
   if (!navigator.onLine) {
     _pendingCloudSync = true;
     return;
@@ -6488,7 +6815,7 @@ function openModal({ title, message, showInputs = false, defaultAttempted = 20, 
 
 /* Navigation & Theme */
 const titles = {
-  dashboard: "Overview", testprep: "Test Prep Hub", missions: "Daily Missions", study: "Study Timer", history: "Study History",
+  today: "Today", dashboard: "Overview", testprep: "Test Prep Hub", missions: "Daily Missions", study: "Study Timer", history: "Study History",
   chapters: "Chapter Tracker", revision: "Revision Intelligence", mocks: "Mock Analytics",
   consistency: "Consistency", intelligence: "Intelligence Hub",
   leaderboard: "Leaderboard", settings: "Settings & Backup"
@@ -6504,6 +6831,7 @@ window.navigate = (page) => {
   document.querySelectorAll(".mob-nav-item").forEach(b => b.classList.toggle("active", b.dataset.page === page));
   document.getElementById("pageTitle").textContent = titles[page] || "Overview";
   setSidebarOpen(false);
+  if (page === "today" && typeof window.renderToday === "function") window.renderToday();
   if (page === "dashboard") { renderDashboard(); updateCountdown(); }
   if (page === "testprep" && typeof window.renderTestPrepHub === "function") window.renderTestPrepHub();
   if (page === "missions") renderMissions();
@@ -6856,18 +7184,86 @@ window.validateIncomingLbMinutes = (val, maxCap) => {
   return { minutes: Math.round(n), flagged: false };
 };
 
-function currentStreak() {
+function getStreakRules() {
+  const s = (data && data.settings) || {};
+  return {
+    minMins: Math.max(15, Math.min(720, Number(s.streakMinMins) || 120)),
+    minMcqs: Math.max(5, Math.min(500, Number(s.streakMinMcqs) || 50)),
+    autoFreeze: s.streakAutoFreeze !== false,
+    maxFreezes: 2
+  };
+}
+function computeConsistencyEngine() {
+  const rules = getStreakRules();
   const td = today();
-  const byDay = {};
+  const targetMins = Math.max(15, Number(data.settings && data.settings.dailyTargetMinutes) || 360);
+  const minsByDay = {};
+  const subjMinsByDay = {};
   (data.sessions || []).forEach(s => {
     if (!s || !s.date || s.date > td) return;
-    byDay[s.date] = (byDay[s.date] || 0) + (Number(s.minutes) || 0);
+    const m = Number(s.minutes) || 0;
+    minsByDay[s.date] = (minsByDay[s.date] || 0) + m;
+    if (!subjMinsByDay[s.date]) subjMinsByDay[s.date] = {};
+    const sb = s.subject || "General";
+    subjMinsByDay[s.date][sb] = (subjMinsByDay[s.date][sb] || 0) + m;
   });
-  const days = new Set(Object.keys(byDay).filter(k => byDay[k] >= 15));
-  let d = studyNow(), streak = 0;
-  if (!days.has(dateKey(d))) d.setDate(d.getDate() - 1);
-  while (days.has(dateKey(d))) { streak++; d.setDate(d.getDate() - 1); }
-  return streak;
+  const mcqsByDay = (data && data.dailyMcqs) || {};
+  const manualFreezes = new Set(Array.isArray(data && data.streakFreezesUsed) ? data.streakFreezesUsed : []);
+  const allDates = [...new Set([...Object.keys(minsByDay), ...Object.keys(mcqsByDay), ...Array.from(manualFreezes)])].filter(k => k <= td).sort();
+  const tierOf = (dt) => {
+    const m = minsByDay[dt] || 0;
+    const q = Number(mcqsByDay[dt]) || 0;
+    const qualified = (m >= rules.minMins) || (q >= rules.minMcqs);
+    if (m >= targetMins || (m >= rules.minMins && q >= rules.minMcqs * 2)) return { tier: "peak", m, q, qualified: true };
+    if (qualified) return { tier: "solid", m, q, qualified: true };
+    if (m >= 30 || q >= 15) return { tier: "light", m, q, qualified: false };
+    return { tier: "empty", m, q, qualified: false };
+  };
+  let bank = 0, run = 0, consecForFreeze = 0, best = 0;
+  const freezeDates = new Set();
+  const dayInfo = {};
+  if (allDates.length) {
+    const startDt = new Date(allDates[0] + "T12:00:00");
+    const endDt = studyNow();
+    for (let d = new Date(startDt); dateKey(d) <= td; d.setDate(d.getDate() + 1)) {
+      const k = dateKey(d);
+      const info = tierOf(k);
+      if (info.qualified) {
+        run++;
+        consecForFreeze++;
+        if (consecForFreeze >= 7) {
+          if (bank < rules.maxFreezes) bank++;
+          consecForFreeze = 0;
+        }
+        dayInfo[k] = info;
+      } else if (manualFreezes.has(k) || (k < td && rules.autoFreeze && bank > 0 && run > 0)) {
+        if (!manualFreezes.has(k)) bank--;
+        freezeDates.add(k);
+        consecForFreeze = 0;
+        dayInfo[k] = { ...info, tier: "freeze", frozen: true };
+      } else if (k < td) {
+        run = 0;
+        consecForFreeze = 0;
+        dayInfo[k] = info;
+      } else {
+        dayInfo[k] = info;
+      }
+      if (run > best) best = run;
+    }
+  }
+  const todayInfo = dayInfo[td] || tierOf(td);
+  // Rolling 7-day qualified count
+  let weekQual = 0;
+  for (let i = 0; i < 7; i++) {
+    const d = studyNow(); d.setDate(d.getDate() - i);
+    const k = dateKey(d);
+    const di = dayInfo[k] || tierOf(k);
+    if (di.qualified || di.frozen) weekQual++;
+  }
+  return { rules, minsByDay, subjMinsByDay, mcqsByDay, dayInfo, freezeDates, manualFreezes, current: run, best, freezesAvailable: bank, weekQual, todayInfo };
+}
+function currentStreak() {
+  return computeConsistencyEngine().current;
 }
 function getBestStudyHoursLabel() {
   const buckets = new Array(12).fill(0);
@@ -6944,14 +7340,22 @@ window.moveMission = (id, date, dir) => {
   renderMissions();
   renderDashboard();
 };
+function normMissionPriority(p) {
+  const v = String(p || "Medium").toLowerCase();
+  if (v === "hard" || v === "high" || v === "critical") return "Hard";
+  if (v === "easy" || v === "low") return "Easy";
+  return "Medium";
+}
 function missionHTML(m, date = today(), idx = -1, total = 0) {
   const showOrder = idx >= 0 && total > 1;
+  const prio = normMissionPriority(m.priority);
+  const prioCls = prio === "Hard" ? "pink" : prio === "Easy" ? "lime" : "cyan";
   const orderBtns = showOrder
     ? `<button type="button" class="icon-btn btn-small" onclick="moveMission(${m.id},'${date}',-1)" ${idx === 0 ? "disabled style='opacity:.35'" : ""} title="Move up">↑</button><button type="button" class="icon-btn btn-small" onclick="moveMission(${m.id},'${date}',1)" ${idx === total - 1 ? "disabled style='opacity:.35'" : ""} title="Move down">↓</button>`
     : "";
   return `<div class="mission-item">
     <button type="button" class="check ${m.done ? "done" : ""}" onclick="toggleMission(${m.id},'${date}')">✓</button>
-    <div class="item-main"><strong style="${m.done ? "text-decoration:line-through;color:var(--muted)" : ""}">${esc(m.name || m.text || "")}</strong><small>${esc(m.subject)} · ${esc(m.priority || "Normal")}</small></div>
+    <div class="item-main"><strong style="${m.done ? "text-decoration:line-through;color:var(--muted)" : ""}">${esc(m.name || m.text || "")}</strong><small>${esc(m.subject)} · <span class="tag ${prioCls}" style="font-size:9.5px;padding:1px 6px">${prio}</span>${m.autoGenerated ? ' <span class="tag" style="font-size:9px;padding:1px 5px">✨ Auto</span>' : ""}</small></div>
     <div class="mission-actions-wrap">
       ${orderBtns}
       ${!m.done ? `<button type="button" class="icon-btn btn-small" style="color:var(--lime);border-color:rgba(196,243,107,.4)" onclick="quickStartMission(${m.id},'${date}')" title="Study This Now in Timer">▶</button>` : ""}
@@ -6969,7 +7373,7 @@ window.openEditMissionModal = (id, date) => {
   document.getElementById("editMissionTitle").value = m.name || "";
   document.getElementById("editMissionDate").value = date;
   document.getElementById("editMissionSubject").value = m.subject || "Biology";
-  document.getElementById("editMissionPriority").value = m.priority || "Normal";
+  document.getElementById("editMissionPriority").value = normMissionPriority(m.priority);
   document.getElementById("editMissionModal").classList.add("open");
 };
 window.closeEditMissionModal = () => document.getElementById("editMissionModal").classList.remove("open");
@@ -7182,7 +7586,9 @@ function renderMissions() {
   document.getElementById("missionCount").textContent = `${done} / ${arr.length}`;
   document.getElementById("missionPercent").textContent = pct + "%";
   document.getElementById("missionProgress").style.width = pct + "%";
-  document.getElementById("missionList").innerHTML = arr.length ? arr.map((m, idx) => missionHTML(m, selectedMissionDate, idx, arr.length)).join("") : '<div class="empty">No missions for this date. Use "Deploy a new mission" to add one.</div>';
+  const pFilter = window._missionPriorityFilter || "All";
+  const filtered = pFilter === "All" ? arr : arr.filter(m => normMissionPriority(m.priority) === pFilter);
+  document.getElementById("missionList").innerHTML = filtered.length ? filtered.map((m, idx) => missionHTML(m, selectedMissionDate, pFilter === "All" ? idx : -1, arr.length)).join("") : (arr.length ? `<div class="empty">No ${pFilter} priority missions for this date.</div>` : '<div class="empty">No missions for this date. Use "Deploy a new mission" or tap ✨ Auto-Generate.</div>');
   renderMissionWeekStrip();
   renderMissionHistory();
   renderDailyTargetProgress();
@@ -7495,6 +7901,7 @@ window.startTimer = () => {
   }
   const subj = document.getElementById("timerSubject").value;
   const topic = document.getElementById("timerTopic").value.trim() || "Study session";
+  const subTopic = ((document.getElementById("timerSubTopic") && document.getElementById("timerSubTopic").value) || "").trim();
   document.getElementById("focusSubject").textContent = subj;
   document.getElementById("focusTopic").textContent = topic;
 
@@ -7507,13 +7914,17 @@ window.startTimer = () => {
     ? data.timer.segments
     : [{ subject: subj, topic, category: window._activeSessionCategory || "Self-Study", startElapsedSec: 0, endElapsedSec: null }];
   const sessionStartDate = (isResuming && data.timer && data.timer.startDate) ? data.timer.startDate : today();
+  const prevPauses = (isResuming && data.timer) ? (Number(data.timer.pauseCount) || 0) : 0;
+  const prevDistracts = (isResuming && data.timer) ? (Number(data.timer.distractionCount) || 0) : 0;
+  const prevReasons = (isResuming && data.timer && Array.isArray(data.timer.distractionReasons)) ? data.timer.distractionReasons : [];
   _lastTargetRingLiveMin = -1;
 
   if (timerMode === "flowmodoro") {
     timerRunning = true;
     document.getElementById("timerStatus").textContent = "FLOWING ∞";
     const startedAt = Date.now() - flowElapsed * 1000;
-    data.timer = { mode: "flowmodoro", flowElapsed, startedAt, startDate: sessionStartDate, category: window._activeSessionCategory || "Self-Study", running: true, endAt: null, remaining: timerRemaining, total: timerTotal, completedSaved: false, subject: subj, topic, segments: existingSegs };
+    data.timer = { mode: "flowmodoro", flowElapsed, startedAt, startDate: sessionStartDate, category: window._activeSessionCategory || "Self-Study", running: true, endAt: null, remaining: timerRemaining, total: timerTotal, completedSaved: false, subject: subj, topic, subTopic, pauseCount: prevPauses, distractionCount: prevDistracts, distractionReasons: prevReasons, segments: existingSegs };
+    if (typeof window.updateTimerFocusUI === "function") window.updateTimerFocusUI();
     save();
     if (window.setGlobalSession) window.setGlobalSession(true, 0);
     clearInterval(timerInterval);
@@ -7527,7 +7938,8 @@ window.startTimer = () => {
   timerRunning = true;
   document.getElementById("timerStatus").textContent = "FOCUSING";
   const endAt = Date.now() + timerRemaining * 1000;
-  data.timer = { mode: "countdown", remaining: timerRemaining, total: timerTotal, running: true, endAt, startedAt: null, startDate: sessionStartDate, category: window._activeSessionCategory || "Self-Study", flowElapsed: 0, completedSaved: false, subject: subj, topic, segments: existingSegs };
+  data.timer = { mode: "countdown", remaining: timerRemaining, total: timerTotal, running: true, endAt, startedAt: null, startDate: sessionStartDate, category: window._activeSessionCategory || "Self-Study", flowElapsed: 0, completedSaved: false, subject: subj, topic, subTopic, pauseCount: prevPauses, distractionCount: prevDistracts, distractionReasons: prevReasons, segments: existingSegs };
+  if (typeof window.updateTimerFocusUI === "function") window.updateTimerFocusUI();
   save();
   if (window.setGlobalSession) window.setGlobalSession(true, timerRemaining);
   if (typeof renderDailyTargetProgress === "function") renderDailyTargetProgress();
@@ -7544,12 +7956,15 @@ window.startTimer = () => {
   showTimer();
 };
 window.pauseTimer = () => {
+  const wasRunning = Boolean(timerRunning);
   if (timerMode === "flowmodoro") {
     if (timerRunning && data.timer && data.timer.startedAt) {
       flowElapsed = Math.max(0, Math.floor((Date.now() - data.timer.startedAt) / 1000));
       stopTimer();
     }
     data.timer.running = false; data.timer.startedAt = null; data.timer.flowElapsed = flowElapsed; data.timer.mode = "flowmodoro";
+    if (wasRunning && !window._suppressPauseCount) data.timer.pauseCount = (Number(data.timer.pauseCount) || 0) + 1;
+    if (typeof window.updateTimerFocusUI === "function") window.updateTimerFocusUI();
     save();
     if (window.setGlobalSession) window.setGlobalSession(false);
     document.getElementById("timerStatus").textContent = "PAUSED";
@@ -7561,6 +7976,8 @@ window.pauseTimer = () => {
     stopTimer();
   }
   data.timer.running = false; data.timer.endAt = null; data.timer.remaining = timerRemaining;
+  if (wasRunning && !window._suppressPauseCount) data.timer.pauseCount = (Number(data.timer.pauseCount) || 0) + 1;
+  if (typeof window.updateTimerFocusUI === "function") window.updateTimerFocusUI();
   save();
   if (window.setGlobalSession) window.setGlobalSession(false);
   document.getElementById("timerStatus").textContent = "PAUSED";
@@ -7582,7 +7999,8 @@ window.resetTimer = (skipConfirm = false) => {
   document.getElementById("timerMinutesSlider").value = Math.min(180, n);
   document.getElementById("timerMinutesBadge").textContent = n + "m";
   timerTotal = n * 60; timerRemaining = timerTotal; flowElapsed = 0;
-  data.timer = { mode: timerMode, flowElapsed: 0, startedAt: null, startDate: null, remaining: timerRemaining, total: timerTotal, running: false, endAt: null, completedSaved: false, subject: document.getElementById("timerSubject").value, topic: document.getElementById("timerTopic").value.trim() || "Study session", segments: [] };
+  data.timer = { mode: timerMode, flowElapsed: 0, startedAt: null, startDate: null, remaining: timerRemaining, total: timerTotal, running: false, endAt: null, completedSaved: false, subject: document.getElementById("timerSubject").value, topic: document.getElementById("timerTopic").value.trim() || "Study session", subTopic: "", pauseCount: 0, distractionCount: 0, distractionReasons: [], segments: [] };
+  if (typeof window.updateTimerFocusUI === "function") window.updateTimerFocusUI();
   save(); showTimer(); document.getElementById("timerStatus").textContent = "READY";
 };
 function completeSession(minutes, sourceOverride) {
@@ -7592,6 +8010,11 @@ function completeSession(minutes, sourceOverride) {
   const logDate = (data.timer && data.timer.startDate) ? data.timer.startDate : today();
   const segs = (data.timer && Array.isArray(data.timer.segments)) ? data.timer.segments : [];
   const totalElapsedSec = Math.max(mins * 60, (timerMode === "flowmodoro" ? Number(flowElapsed) : (Number(timerTotal) - Number(timerRemaining))) || (mins * 60));
+  const _pCnt = Number(data.timer && data.timer.pauseCount) || 0;
+  const _dCnt = Number(data.timer && data.timer.distractionCount) || 0;
+  const _dReasons = (data.timer && Array.isArray(data.timer.distractionReasons)) ? data.timer.distractionReasons.slice(0, 12) : [];
+  const _fScore = Math.max(40, Math.min(100, 100 - _pCnt * 7 - _dCnt * 10));
+  const _subTop = ((data.timer && data.timer.subTopic) || (document.getElementById("timerSubTopic") && document.getElementById("timerSubTopic").value) || "").trim();
 
   if (segs.length >= 2) {
     const rawParts = segs.map((s, idx) => {
@@ -7617,6 +8040,7 @@ function completeSession(minutes, sourceOverride) {
       data.sessions.push({
         id: now + idx, timestamp: ts, date: logDate, minutes: p.minutes,
         subject: p.subject, topic: p.topic, category: p.category || window._activeSessionCategory || "Self-Study",
+        subTopic: _subTop, pauseCount: _pCnt, distractionCount: _dCnt, distractionReasons: _dReasons, focusScore: _fScore,
         time: new Date(ts).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }),
         source: srcTag, createdAt: new Date(ts).toISOString()
       });
@@ -7627,6 +8051,7 @@ function completeSession(minutes, sourceOverride) {
       subject: data.timer.subject || document.getElementById("timerSubject").value,
       topic: data.timer.topic || document.getElementById("timerTopic").value.trim() || "Study session",
       category: window._activeSessionCategory || "Self-Study",
+      subTopic: _subTop, pauseCount: _pCnt, distractionCount: _dCnt, distractionReasons: _dReasons, focusScore: _fScore,
       time: new Date(now).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }),
       source: srcTag, createdAt: new Date(now).toISOString()
     });
@@ -7635,7 +8060,7 @@ function completeSession(minutes, sourceOverride) {
   data.timer.startDate = null;
   data.timer.completedSaved = true;
   if (typeof window.stopAndroidScreenPin === "function") window.stopAndroidScreenPin(true);
-  save(); renderSessions(); renderDashboard(); renderConsistency(); renderDailyTargetProgress();
+  save(); renderSessions(); renderDashboard(); renderConsistency(); renderDailyTargetProgress(); if (typeof window.renderToday === "function") window.renderToday();
   checkDailyGoalCompletion();
   if (typeof window.onSessionCompletedCheckArena === "function") window.onSessionCompletedCheckArena(mins, sourceOverride);
   if (typeof syncCapacitorDailyAlarms === "function") syncCapacitorDailyAlarms();
@@ -7653,7 +8078,7 @@ window.finishFocusSession = () => {
     }
   }
   if (data.timer.completedSaved) return notify("Session already saved.");
-  if (timerRunning) pauseTimer();
+  if (timerRunning) { window._suppressPauseCount = true; try { pauseTimer(); } finally { window._suppressPauseCount = false; } }
   if (timerMode === "flowmodoro") {
     const elapsed = Math.floor(flowElapsed / 60);
     if (elapsed > 0) {
@@ -7685,7 +8110,7 @@ window.addManualSession = () => {
     time: "Manual", manual: true, source: "manual", createdAt: new Date(now).toISOString()
   });
   document.getElementById("manualTopic").value = "";
-  save(); renderSessions(); renderDashboard(); renderConsistency(); renderDailyTargetProgress(); notify(`Logged ${Math.round(minutes)} min.`);
+  save(); renderSessions(); renderDashboard(); renderConsistency(); renderDailyTargetProgress(); if (typeof window.renderToday === "function") window.renderToday(); notify(`Logged ${Math.round(minutes)} min.`);
   if (date === today()) checkDailyGoalCompletion();
 };
 window.deleteStudySession = (id) => {
@@ -11066,6 +11491,8 @@ function getFourPredictors() {
   ];
 }
 function renderIntelligence() {
+  if (typeof window.renderWeightageROI === "function") window.renderWeightageROI();
+  if (typeof window.renderDangerZone === "function") window.renderDangerZone();
   const preds = getFourPredictors();
   const cardHtml = item => {
     const p = item.pred;
@@ -11100,28 +11527,413 @@ function renderIntelligence() {
 }
 
 /* Consistency */
+window._c2Range = 30;
+window._c2Subject = "All";
+window._samplePreviewActive = false;
+window._realDataBackupBeforeSample = null;
+
+window.setConsistencyRange = (rng) => {
+  window._c2Range = rng === "exam" ? "exam" : Number(rng) || 30;
+  document.querySelectorAll("#c2RangeBar .seg-btn").forEach(b => b.classList.toggle("active", String(b.dataset.c2rng) === String(window._c2Range)));
+  renderConsistency();
+};
+window.setConsistencySubject = (subj) => {
+  window._c2Subject = subj || "All";
+  document.querySelectorAll("#c2SubjFilterBar .btn").forEach(b => b.classList.toggle("btn-primary", b.dataset.c2subj === window._c2Subject));
+  renderConsistency();
+};
+window.saveStreakRules = () => {
+  if (!data.settings) data.settings = {};
+  data.settings.streakMinMins = Math.max(15, Math.min(720, Number(document.getElementById("c2MinMinsInp").value) || 120));
+  data.settings.streakMinMcqs = Math.max(5, Math.min(500, Number(document.getElementById("c2MinMcqsInp").value) || 50));
+  data.settings.streakAutoFreeze = Boolean(document.getElementById("c2AutoFreezeChk") && document.getElementById("c2AutoFreezeChk").checked);
+  save();
+  renderConsistency();
+  if (typeof renderDashboard === "function") renderDashboard();
+  notify("Streak rules updated!");
+};
+window.startStreakSaverSprint = () => {
+  navigate("study");
+  if (typeof setTimerMode === "function" && typeof timerMode !== "undefined" && timerMode !== "countdown") setTimerMode("countdown");
+  const mEl = document.getElementById("timerMinutes");
+  if (mEl) mEl.value = 25;
+  if (typeof timerRunning !== "undefined" && !timerRunning) {
+    if (typeof timerTotal !== "undefined") timerTotal = 25 * 60;
+    if (typeof timerRemaining !== "undefined") timerRemaining = 25 * 60;
+    if (typeof updateTimerDisplay === "function") updateTimerDisplay();
+    if (typeof updateTimerEndsAtAndDeskUI === "function") updateTimerEndsAtAndDeskUI();
+  }
+  const tEl = document.getElementById("timerTopic");
+  if (tEl && !tEl.value.trim()) tEl.value = "Streak-Saver Sprint (25m)";
+  notify("25m Streak-Saver Sprint loaded — tap Start!");
+};
+window.closeStreakSaver5pmModal = () => {
+  const m = document.getElementById("streakSaver5pmModal"); if (m) m.classList.remove("open");
+};
+window.snoozeStreakSaverToday = () => {
+  try { localStorage.setItem("ncc_sprint5pm_snooze", today()); } catch (e) {}
+  window.closeStreakSaver5pmModal();
+};
+window.checkAfter5pmStreakPopup = () => {
+  if (window._samplePreviewActive) return;
+  const now = new Date();
+  if (now.getHours() < 17) return;
+  try { if (localStorage.getItem("ncc_sprint5pm_snooze") === today()) return; } catch (e) {}
+  const eng = computeConsistencyEngine();
+  if (eng.todayInfo && eng.todayInfo.qualified) return;
+  const remM = Math.max(0, eng.rules.minMins - (eng.todayInfo.m || 0));
+  const remQ = Math.max(0, eng.rules.minMcqs - (eng.todayInfo.q || 0));
+  const msgEl = document.getElementById("streakSaver5pmMsg");
+  if (msgEl) msgEl.textContent = `You need ${remM}m more study (or ${remQ} more MCQs) to lock today's streak. Start a quick 25-minute sprint right now!`;
+  const m = document.getElementById("streakSaver5pmModal"); if (m) m.classList.add("open");
+};
+
+window.openConsistencyDayDrawer = (dateStr) => {
+  const eng = computeConsistencyEngine();
+  const info = eng.dayInfo[dateStr] || { tier: "empty", m: 0, q: 0, qualified: false };
+  const sList = (data.sessions || []).filter(s => s.date === dateStr);
+  const mList = (data.missions && data.missions[dateStr]) || [];
+  const note = (data.dayNotes && data.dayNotes[dateStr]) || "";
+  const isFrozen = eng.manualFreezes.has(dateStr) || eng.freezeDates.has(dateStr);
+  const sb = eng.subjMinsByDay[dateStr] || {};
+  document.getElementById("c2DrawerDateTitle").textContent = dateStr + (dateStr === today() ? " (Today)" : "");
+  const tierLabel = isFrozen ? "🛡️ Frozen (Protected)" : info.tier === "peak" ? "Peak Day" : info.tier === "solid" ? "Solid (Streak ✓)" : info.tier === "light" ? "Light (Under min)" : "Missed";
+  const body = document.getElementById("c2DrawerBody");
+  body.innerHTML = `
+    <div class="mini-grid" style="margin-bottom:12px">
+      <div class="mini-box"><strong>${formatStudyTime(info.m)}</strong><small>STUDY</small></div>
+      <div class="mini-box"><strong>${info.q}</strong><small>MCQs</small></div>
+      <div class="mini-box"><strong>${mList.filter(m => m.done).length}/${mList.length}</strong><small>MISSIONS</small></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+      <span class="tag ${info.tier === "peak" ? "lime" : info.tier === "solid" || isFrozen ? "cyan" : ""}">${tierLabel}</span>
+      <button type="button" class="btn btn-small" onclick="toggleManualFreezeForDay('${esc(dateStr)}')">${eng.manualFreezes.has(dateStr) ? "Remove Freeze" : "🛡️ Use Freeze"}</button>
+    </div>
+    <div class="small muted" style="margin-bottom:12px">Bio: <strong>${formatStudyTime(sb.Biology || 0)}</strong> · Phy: <strong>${formatStudyTime(sb.Physics || 0)}</strong> · Chem: <strong>${formatStudyTime(sb.Chemistry || 0)}</strong></div>
+    <div class="field-label">DAY NOTE</div>
+    <div style="display:flex;gap:6px;margin-bottom:14px">
+      <input type="text" class="field" id="c2DayNoteInp" value="${esc(note)}" placeholder="e.g. Coaching full test, fever, travel...">
+      <button type="button" class="btn btn-small btn-primary" onclick="saveDayNoteForDate('${esc(dateStr)}')">Save</button>
+    </div>
+    <div class="field-label">SESSIONS (${sList.length})</div>
+    <div style="display:grid;gap:6px;margin-bottom:14px">${sList.length ? sList.map(s => `<div style="padding:7px 9px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid var(--border);font-size:12px"><strong>${esc(s.topic || s.subject)}</strong> · <span style="color:var(--lime)">${s.minutes}m</span><div class="small muted">${esc(s.subject)} · ${esc(s.category || "Self-Study")}${s.manual ? " · Backdated" : ""}</div></div>`).join("") : '<div class="small muted">No sessions logged on this date.</div>'}</div>
+    <div class="field-label">+ BACKDATE SESSION (COUNTS FOR LEADERBOARD TOO)</div>
+    <div style="padding:10px;border-radius:10px;background:rgba(97,217,245,.06);border:1px solid rgba(97,217,245,.25);display:grid;gap:7px">
+      <div class="form-row">
+        <select class="field" id="c2BdSubj"><option>Biology</option><option>Physics</option><option>Chemistry</option><option>Revision</option></select>
+        <input type="number" class="field" id="c2BdMins" min="5" max="360" value="60" placeholder="Minutes">
+      </div>
+      <div class="form-row">
+        <input type="text" class="field" id="c2BdTopic" placeholder="Chapter / Topic name">
+        <select class="field" id="c2BdCat"><option>Self-Study</option><option>MCQ Practice</option><option>Lecture</option><option>Test</option></select>
+      </div>
+      <button type="button" class="btn btn-small btn-lime" onclick="saveBackdatedSession('${esc(dateStr)}')">+ Add Backdated Session</button>
+    </div>
+    <div class="field-label" style="margin-top:14px">MISSIONS (${mList.length})</div>
+    <div style="display:grid;gap:5px">${mList.length ? mList.map(m => `<div class="small" style="padding:5px 8px;border-radius:7px;background:rgba(255,255,255,.03)">${m.done ? "✓" : "○"} ${esc(m.name)} <span class="muted">(${esc(m.subject)})</span></div>`).join("") : '<div class="small muted">No missions on this date.</div>'}</div>`;
+  document.getElementById("c2DayDrawerBackdrop").classList.add("open");
+};
+window.closeConsistencyDayDrawer = () => {
+  const b = document.getElementById("c2DayDrawerBackdrop"); if (b) b.classList.remove("open");
+};
+window.toggleManualFreezeForDay = (dateStr) => {
+  if (!Array.isArray(data.streakFreezesUsed)) data.streakFreezesUsed = [];
+  const idx = data.streakFreezesUsed.indexOf(dateStr);
+  if (idx >= 0) {
+    data.streakFreezesUsed.splice(idx, 1);
+    notify(`Removed Streak Freeze on ${dateStr}.`);
+  } else {
+    data.streakFreezesUsed.push(dateStr);
+    notify(`🛡️ Streak Freeze applied to ${dateStr}!`);
+  }
+  save(); renderConsistency(); window.openConsistencyDayDrawer(dateStr);
+};
+window.saveDayNoteForDate = (dateStr) => {
+  if (!data.dayNotes || typeof data.dayNotes !== "object") data.dayNotes = {};
+  const val = ((document.getElementById("c2DayNoteInp") && document.getElementById("c2DayNoteInp").value) || "").trim();
+  if (val) data.dayNotes[dateStr] = val; else delete data.dayNotes[dateStr];
+  save(); notify("Day note saved!");
+};
+window.saveBackdatedSession = (dateStr) => {
+  const subj = (document.getElementById("c2BdSubj") && document.getElementById("c2BdSubj").value) || "Biology";
+  const mins = Math.max(5, Math.min(360, Number(document.getElementById("c2BdMins") && document.getElementById("c2BdMins").value) || 60));
+  const topic = ((document.getElementById("c2BdTopic") && document.getElementById("c2BdTopic").value) || "").trim() || `${subj} Backdated Study`;
+  const category = (document.getElementById("c2BdCat") && document.getElementById("c2BdCat").value) || "Self-Study";
+  if (!Array.isArray(data.sessions)) data.sessions = [];
+  data.sessions.push({
+    id: Date.now() + Math.floor(Math.random() * 1000),
+    date: dateStr,
+    subject: subj,
+    topic,
+    category,
+    minutes: mins,
+    manual: true,
+    timestamp: Date.parse(`${dateStr}T18:00:00`) || Date.now()
+  });
+  save();
+  refreshAllViews();
+  window.openConsistencyDayDrawer(dateStr);
+  notify(`Added ${mins}m ${subj} session on ${dateStr}!`);
+};
+
+function buildSamplePreviewData() {
+  const base = JSON.parse(JSON.stringify(data));
+  const now = studyNow();
+  const sampleSessions = [];
+  const sampleMcqs = {};
+  const sampleMissions = {};
+  const bioCh = ["Human Reproduction", "Genetics", "Cell Biology", "Ecology", "Biotechnology"];
+  const phyCh = ["Electrostatics", "Optics", "Work, Energy and Power", "Current Electricity", "Modern Physics"];
+  const chemCh = ["Aldehydes, Ketones and Carboxylic Acids", "Equilibrium", "Electrochemistry", "Alcohols, Phenols and Ethers"];
+  const hrs = [6, 7, 10, 14, 16, 19, 20, 21];
+  for (let i = 89; i >= 0; i--) {
+    const d = new Date(now); d.setDate(d.getDate() - i);
+    const k = dateKey(d);
+    if (i % 13 === 4) continue;
+    const isStrong = (i % 7 !== 0 && i % 7 !== 6) || i < 12;
+    const cnt = isStrong ? 3 : 1;
+    for (let j = 0; j < cnt; j++) {
+      const subj = j === 0 ? "Biology" : j === 1 ? "Chemistry" : "Physics";
+      const pool = subj === "Biology" ? bioCh : subj === "Physics" ? phyCh : chemCh;
+      const mins = isStrong ? (j === 0 ? 110 : j === 1 ? 95 : 85) : 45;
+      const hh = hrs[(i + j * 2) % hrs.length];
+      const ts = new Date(d.getFullYear(), d.getMonth(), d.getDate(), hh, 15, 0).getTime();
+      const sPauses = (i + j) % 3 === 0 ? 0 : 1; const sDist = (i + j) % 4 === 0 ? 1 : 0; const sFocus = Math.max(60, 100 - sPauses * 7 - sDist * 10);
+      sampleSessions.push({ id: 900000 + i * 10 + j, date: k, subject: subj, topic: pool[(i + j) % pool.length], subTopic: j === 2 ? "NCERT Exemplar MCQs" : "Core Concepts & Notes", category: j === 2 ? "MCQ Practice" : "Self-Study", minutes: mins, pauseCount: sPauses, distractionCount: sDist, focusScore: sFocus, timestamp: ts });
+    }
+    sampleMcqs[k] = isStrong ? (65 + (i % 50)) : 25;
+    sampleMissions[k] = [
+      { id: 800000 + i * 3, name: `Revise ${bioCh[i % bioCh.length]}`, subject: "Biology", priority: "High", done: isStrong },
+      { id: 800001 + i * 3, name: `Solve 40 MCQs — ${phyCh[i % phyCh.length]}`, subject: "Physics", priority: "High", done: i % 3 !== 0 }
+    ];
+  }
+  const sampleMocks = [];
+  for (let i = 0; i < 6; i++) {
+    const d = new Date(now); d.setDate(d.getDate() - (5 - i) * 14 - 2);
+    const phy = 122 + i * 6, chem = 134 + i * 5, bot = 152 + i * 3, zoo = 156 + i * 2;
+    sampleMocks.push({
+      id: 700000 + i, type: "full", name: `Sample Full Mock ${i + 1}`, date: dateKey(d),
+      phy, chem, bot, zoo, total: phy + chem + bot + zoo, maxMarks: 720,
+      totalQ: 180, attempted: 162 + i * 2, correct: 144 + i * 3, accuracy: Math.round(((144 + i * 3) / (162 + i * 2)) * 100),
+      provider: "Allen / Aakash Demo", difficulty: i % 2 ? "Hard" : "Moderate", totalTimeMins: 175 - i * 2,
+      topics: "Work, Energy and Power, Human Reproduction, Electrostatics"
+    });
+  }
+  base.sessions = sampleSessions;
+  base.dailyMcqs = sampleMcqs;
+  base.missions = sampleMissions;
+  base.mocks = sampleMocks;
+  const tdSample = today();
+  base.testTimetables = { ...(base.testTimetables || {}), [tdSample]: [
+    { id: 991001, mode: "clock", start: "07:00", end: "08:30", mins: 90, subject: "Biology", category: "Self-Study", topic: "Molecular Basis of Inheritance", done: true },
+    { id: 991002, mode: "clock", start: "10:00", end: "11:30", mins: 90, subject: "Physics", category: "MCQ Practice", topic: "Current Electricity — 45 PYQs", done: false },
+    { id: 991003, mode: "flex", start: "", end: "", mins: 60, subject: "Chemistry", category: "Self-Study", topic: "Coordination Compounds Revision", done: false }
+  ] };
+  base.streakFreezesUsed = [];
+  base.settings = { ...(base.settings || {}), name: (base.settings && base.settings.name) || "Sample Aspirant", mockTargetScore: 660 };
+  base.chapters = (base.chapters || []).map((c, idx) => ({
+    ...c,
+    status: idx % 3 === 0 ? "Completed" : idx % 3 === 1 ? "Revision" : "In Progress",
+    statuses: idx % 3 === 0 ? ["Completed"] : ["In Progress"],
+    attempted: 40 + (idx % 60),
+    correct: 28 + (idx % 48),
+    revisionCount: (idx % 4) + 1
+  }));
+  return base;
+}
+
+window.toggleSampleDataPreview = (forceState) => {
+  const next = typeof forceState === "boolean" ? forceState : !window._samplePreviewActive;
+  if (next && !window._samplePreviewActive) {
+    window._realDataBackupBeforeSample = JSON.parse(JSON.stringify(data));
+    window._samplePreviewActive = true;
+    data = buildSamplePreviewData();
+    notify("Sample Data Preview ON across all sections (read-only).");
+  } else if (!next && window._samplePreviewActive) {
+    data = window._realDataBackupBeforeSample || data;
+    window._realDataBackupBeforeSample = null;
+    window._samplePreviewActive = false;
+    notify("Exited Sample Data Preview — real data restored!");
+  }
+  const bnr = document.getElementById("globalSampleBanner"); if (bnr) bnr.classList.toggle("show", window._samplePreviewActive);
+  ["samplePreviewTopBtn", "consSampleBtn", "consSampleBtnTop"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = window._samplePreviewActive ? "✕ Exit Sample" : "👁 Sample";
+  });
+  refreshAllViews();
+  if (typeof window.renderToday === "function") window.renderToday();
+};
+
 function renderConsistency() {
-  const active = new Set(data.sessions.map(s => s.date)).size;
-  const totMins = data.sessions.reduce((a, s) => a + (Number(s.minutes) || 0), 0);
-  const longest = data.sessions.reduce((a, s) => Math.max(a, Number(s.minutes) || 0), 0);
-  const streak = currentStreak(), pct = Math.round(Math.min(30, active) / 30 * 100);
+  const eng = computeConsistencyEngine();
+  const td = today();
+  const totMins = (data.sessions || []).reduce((a, s) => a + (Number(s.minutes) || 0), 0);
+  const longest = (data.sessions || []).reduce((a, s) => Math.max(a, Number(s.minutes) || 0), 0);
+  const qualDays30 = (() => {
+    let c = 0;
+    for (let i = 0; i < 30; i++) {
+      const d = studyNow(); d.setDate(d.getDate() - i);
+      const di = eng.dayInfo[dateKey(d)];
+      if (di && (di.qualified || di.frozen)) c++;
+    }
+    return c;
+  })();
+  const pct = Math.round((qualDays30 / 30) * 100);
   document.getElementById("consistencyPercent").textContent = pct + "%";
   document.getElementById("consistencyRing").style.setProperty("--angle", pct * 3.6 + "deg");
-  document.getElementById("consistencyStreak").textContent = streak;
+  document.getElementById("consistencyStreak").textContent = eng.current;
+  const bestEl = document.getElementById("c2BestStreak"); if (bestEl) bestEl.textContent = eng.best;
+  const frEl = document.getElementById("c2FreezesAvail"); if (frEl) frEl.textContent = `${eng.freezesAvailable}/${eng.rules.maxFreezes}`;
+  const wkEl = document.getElementById("c2WeeklyAvg"); if (wkEl) wkEl.textContent = `${eng.weekQual}/7`;
+  const tdEl = document.getElementById("c2TodayScore"); if (tdEl) tdEl.textContent = `${formatStudyTime(eng.todayInfo.m)} · ${eng.todayInfo.q}Q`;
+  const ruleNote = document.getElementById("c2StreakRuleNote"); if (ruleNote) ruleNote.textContent = `Min ${(eng.rules.minMins / 60).toFixed(eng.rules.minMins % 60 ? 1 : 0)}h OR ${eng.rules.minMcqs} MCQs / day`;
+  const minM = document.getElementById("c2MinMinsInp"); if (minM) minM.value = eng.rules.minMins;
+  const minQ = document.getElementById("c2MinMcqsInp"); if (minQ) minQ.value = eng.rules.minMcqs;
+  const afC = document.getElementById("c2AutoFreezeChk"); if (afC) afC.checked = eng.rules.autoFreeze;
+  const tTag = document.getElementById("c2TodayTierTag");
+  if (tTag) {
+    tTag.textContent = eng.todayInfo.qualified ? `TODAY: ${eng.todayInfo.tier.toUpperCase()} ✓` : `TODAY: ${formatStudyTime(eng.todayInfo.m)}`;
+  }
+
+  // Toggle Sprint-Saver banners in Consistency & Study Timer
+  const needSprint = !eng.todayInfo.qualified;
+  ["consSprintBanner", "studySprintBanner"].forEach(id => {
+    const el = document.getElementById(id); if (el) el.classList.toggle("show", needSprint);
+  });
+  const remM = Math.max(0, eng.rules.minMins - (eng.todayInfo.m || 0));
+  const remQ = Math.max(0, eng.rules.minMcqs - (eng.todayInfo.q || 0));
+  const sMsg = `${remM}m more study (or ${remQ} more MCQs) to lock today's streak.`;
+  ["consSprintSubText", "studySprintSubText"].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = sMsg; });
+
   document.getElementById("totalHours").textContent = (totMins / 60).toFixed(1) + "h";
-  document.getElementById("activeDays").textContent = active;
+  document.getElementById("activeDays").textContent = Object.values(eng.dayInfo).filter(x => x.qualified).length;
   document.getElementById("longestSession").textContent = longest + "m";
   document.getElementById("bestStudyHoursText").textContent = getBestStudyHoursLabel();
 
+  // Time-of-day 2h block chart
+  const buckets = Array.from({ length: 12 }, () => ({ mins: 0, effMins: 0, fSum: 0, fCnt: 0, pauses: 0, distracts: 0 }));
+  (data.sessions || []).forEach(s => {
+    const ts = Number(s.timestamp) || (s.createdAt ? Date.parse(s.createdAt) : 0);
+    if (ts > 0) {
+      const bi = Math.floor(new Date(ts).getHours() / 2);
+      const m = Number(s.minutes) || 0;
+      const f = s.focusScore != null ? Number(s.focusScore) : 95;
+      buckets[bi].mins += m;
+      buckets[bi].effMins += m * (f / 100);
+      if (s.focusScore != null) { buckets[bi].fSum += f; buckets[bi].fCnt += 1; }
+      buckets[bi].pauses += Number(s.pauseCount) || 0;
+      buckets[bi].distracts += Number(s.distractionCount) || 0;
+    }
+  });
+  const maxB = Math.max(30, ...buckets.map(b => b.effMins));
+  let peakIdx = 0;
+  buckets.forEach((b, i) => { if (b.effMins > buckets[peakIdx].effMins) peakIdx = i; });
+  const hc = document.getElementById("c2HourChart");
+  const hl = document.getElementById("c2HourLbls");
+  if (hc && hl) {
+    hc.innerHTML = buckets.map((b, i) => {
+      const avgF = b.fCnt ? Math.round(b.fSum / b.fCnt) : null;
+      const tip = `${i * 2}:00–${i * 2 + 2}:00 → ${formatStudyTime(b.mins)}${avgF != null ? ` · Avg Focus ${avgF}% (${b.pauses}p, ${b.distracts}d)` : ""}`;
+      return `<div class="c2-hour-bar ${b.mins > 0 && i === peakIdx ? "peak" : ""}" style="height:${Math.round((b.effMins / maxB) * 100)}%" title="${tip}"></div>`;
+    }).join("");
+    hl.innerHTML = buckets.map((_, i) => `<span>${i * 2}h</span>`).join("");
+  }
+
+  // Mock score correlation vs 7-day consistency
+  const corrEl = document.getElementById("c2MockCorrelationBox");
+  if (corrEl) {
+    const fulls = (data.mocks || []).filter(m => !m.type || m.type === "full" || Number(m.maxMarks) === 720);
+    const highW = [], lowW = [];
+    fulls.forEach(m => {
+      let qd = 0;
+      for (let i = 1; i <= 7; i++) {
+        const d = new Date((m.date || td) + "T12:00:00"); d.setDate(d.getDate() - i);
+        const di = eng.dayInfo[dateKey(d)];
+        if (di && (di.qualified || di.frozen)) qd++;
+      }
+      if (qd >= 5) highW.push(Number(m.total) || 0);
+      else if (qd <= 3) lowW.push(Number(m.total) || 0);
+    });
+    if (highW.length || lowW.length) {
+      const avgH = highW.length ? Math.round(highW.reduce((a, b) => a + b, 0) / highW.length) : "--";
+      const avgL = lowW.length ? Math.round(lowW.reduce((a, b) => a + b, 0) / lowW.length) : "--";
+      corrEl.innerHTML = `<strong style="color:var(--lime)">Consistency → Mock Link:</strong> Weeks with ≥5/7 streak days avg <strong>${avgH}/720</strong> (${highW.length} test${highW.length === 1 ? "" : "s"}) vs ≤3/7 days avg <strong>${avgL}/720</strong> (${lowW.length} test${lowW.length === 1 ? "" : "s"}).`;
+    } else {
+      corrEl.innerHTML = `<span class="muted">Log Full Mocks alongside daily sessions to compare marks on consistent (≥5/7) vs. low-consistency weeks.</span>`;
+    }
+  }
+
+  // Mon–Sun Calendar Heatmap
   const heat = document.getElementById("heatmap");
-  heat.innerHTML = "";
-  for (let i = 29; i >= 0; i--) {
-    const d = new Date(); d.setDate(d.getDate() - i); const k = dateKey(d);
-    const m = data.sessions.filter(s => s.date === k).reduce((a, s) => a + (Number(s.minutes) || 0), 0);
-    const div = document.createElement("div");
-    div.title = `${k}: ${m} min`;
-    div.style.cssText = `aspect-ratio:1;border-radius:6px;background:${m === 0 ? "#ffffff0b" : m < 30 ? "#28677c" : m < 90 ? "#2699a4" : m < 150 ? "#61d9f5" : "#c4f36b"};border:1px solid #ffffff12`;
-    heat.appendChild(div);
+  if (!heat) return;
+  const subj = window._c2Subject || "All";
+  let spanDays = 30;
+  let endDt = studyNow();
+  if (window._c2Range === "exam") {
+    const exDateStr = (data.settings && data.settings.examDate) || "2027-05-02";
+    const exDt = new Date(exDateStr + "T12:00:00");
+    endDt = exDt > studyNow() ? exDt : studyNow();
+    spanDays = Math.min(240, Math.max(30, Math.ceil((endDt - studyNow()) / 86400000) + 30));
+  } else {
+    spanDays = Number(window._c2Range) || 30;
+  }
+  const startDt = new Date(endDt); startDt.setDate(startDt.getDate() - spanDays + 1);
+  // Align start to Monday
+  const startDow = (startDt.getDay() + 6) % 7;
+  startDt.setDate(startDt.getDate() - startDow);
+  const cols = [];
+  for (let d = new Date(startDt); d <= endDt; ) {
+    const week = [];
+    for (let r = 0; r < 7; r++) { week.push(new Date(d)); d.setDate(d.getDate() + 1); }
+    cols.push(week);
+  }
+  const dayNames = ["M", "T", "W", "T", "F", "S", "S"];
+  let htmlCal = `<div class="c2-cal-grid" style="--c2-cols:${cols.length}">`;
+  htmlCal += `<div></div>` + cols.map(wk => {
+    const first = wk[0];
+    return `<div class="c2-cal-month">${first.getDate() <= 7 ? first.toLocaleDateString("en", { month: "short" }) : ""}</div>`;
+  }).join("");
+  for (let r = 0; r < 7; r++) {
+    htmlCal += `<div class="c2-cal-daylbl">${dayNames[r]}</div>`;
+    for (let c = 0; c < cols.length; c++) {
+      const cellDt = cols[c][r];
+      const k = dateKey(cellDt);
+      const isFuture = k > td;
+      const isToday = k === td;
+      let cls = "t-empty", tip = `${k}: No study`;
+      if (isFuture) {
+        cls = "t-future"; tip = `${k} (Upcoming)`;
+      } else if (subj !== "All") {
+        const sm = (eng.subjMinsByDay[k] && eng.subjMinsByDay[k][subj]) || 0;
+        cls = sm === 0 ? "t-empty" : sm < 45 ? "t-light" : sm < 120 ? "t-solid" : "t-peak";
+        tip = `${k} · ${subj}: ${formatStudyTime(sm)}`;
+      } else {
+        const di = eng.dayInfo[k];
+        if (di) {
+          cls = di.tier === "freeze" ? "t-freeze" : `t-${di.tier}`;
+          tip = `${k}: ${formatStudyTime(di.m)} · ${di.q} MCQs (${di.tier})`;
+        }
+      }
+      htmlCal += `<button type="button" class="c2-tile ${cls} ${isToday ? "t-today" : ""}" title="${esc(tip)}" ${isFuture ? "disabled" : `onclick="openConsistencyDayDrawer('${esc(k)}')"`}></button>`;
+    }
+  }
+  htmlCal += `</div>`;
+  heat.innerHTML = htmlCal;
+
+  // Subject neglect badge
+  const negEl = document.getElementById("c2SubjectNeglectNote");
+  if (negEl) {
+    if (subj !== "All") {
+      const sDates = Object.keys(eng.subjMinsByDay).filter(k => (eng.subjMinsByDay[k][subj] || 0) > 0 && k <= td).sort();
+      if (!sDates.length) negEl.textContent = `${subj}: No logged sessions yet.`;
+      else {
+        const last = sDates[sDates.length - 1];
+        const gap = Math.max(0, Math.round((Date.parse(td + "T12:00:00") - Date.parse(last + "T12:00:00")) / 86400000));
+        negEl.innerHTML = gap >= 3 ? `<strong style="color:var(--pink)">⚠ ${subj} last studied ${gap} days ago (${last})!</strong>` : `${subj} last studied: <strong>${gap === 0 ? "Today" : gap + "d ago"}</strong>`;
+      }
+    } else {
+      negEl.textContent = "Tap any day tile for full breakdown, backdate log & notes";
+    }
   }
 }
 
@@ -11237,14 +12049,20 @@ function renderStudyHistory() {
           ${dayBreakSecs ? `<span class="tag orange">☕ BREAK: ${formatBreakDuration(dayBreakSecs)}</span>` : ""}
         </div>
       </div>
-      ${items.map(x => `<div class="history-entry">
-        <div style="min-width:0;flex:1"><strong>${esc(x.topic)}</strong> <span class="tag ${x.category === "Test" ? "lime" : x.category === "MCQ Practice" ? "cyan" : ""}" style="font-size:9.5px;padding:1px 6px">${esc(x.category || "Self-Study")}</span><div class="small muted">${esc(x.subject)} · ${esc(x.time || "")}${x.notes ? " · " + esc(x.notes) : ""}</div></div>
+      ${items.map(x => {
+        const hasFocus = x.focusScore != null || Number(x.pauseCount) > 0 || Number(x.distractionCount) > 0;
+        const fVal = x.focusScore != null ? Number(x.focusScore) : Math.max(40, 100 - (Number(x.pauseCount)||0)*7 - (Number(x.distractionCount)||0)*10);
+        const fCls = fVal >= 90 ? "lime" : fVal >= 75 ? "cyan" : "orange";
+        const pdMeta = (Number(x.pauseCount)||0) || (Number(x.distractionCount)||0) ? ` (${Number(x.pauseCount)||0}p·${Number(x.distractionCount)||0}d)` : "";
+        return `<div class="history-entry">
+        <div style="min-width:0;flex:1"><strong>${esc(x.topic)}</strong>${x.subTopic ? ` <span class="small muted">· ${esc(x.subTopic)}</span>` : ""} <span class="tag ${x.category === "Test" ? "lime" : x.category === "MCQ Practice" ? "cyan" : ""}" style="font-size:9.5px;padding:1px 6px">${esc(x.category || "Self-Study")}</span>${hasFocus ? ` <span class="tag ${fCls}" style="font-size:9.5px;padding:1px 6px">🎯 ${fVal}%${pdMeta}</span>` : ""}<div class="small muted">${esc(x.subject)} · ${esc(x.time || "")}${x.notes ? " · " + esc(x.notes) : ""}</div></div>
         <div class="history-entry-actions">
           <strong>${formatStudyTime(x.minutes)}</strong>
           <button type="button" class="icon-btn btn-small" onclick="openEditSessionModal('${x.id}')" title="Edit session">✎</button>
           <button type="button" class="icon-btn btn-small" onclick="deleteStudySession('${x.id}')" title="Delete session">×</button>
         </div>
-      </div>`).join("")}
+      </div>`;
+      }).join("")}
       ${dayMocks.map(m => `<div class="history-entry">
         <div style="min-width:0;flex:1"><strong>📝 ${esc(m.name)}</strong> <span class="tag lime" style="font-size:9.5px;padding:1px 6px">${isFullMock(m) ? "FULL TEST" : esc(m.subject || "TEST")}</span><div class="small muted">${m.total}/${m.maxMarks || 720}${m.accuracy != null ? " · " + m.accuracy + "% acc" : ""}${m.rank ? " · Rank #" + m.rank + (m.totalStudents ? "/" + m.totalStudents : "") : ""}</div></div>
         <div class="history-entry-actions">
@@ -14722,11 +15540,11 @@ window.addTpTimetableBlock = () => {
     const [eh, em] = end.split(":").map(Number);
     let d = (eh * 60 + em) - (sh * 60 + sm);
     if (d <= 0) d += 1440;
-    mins = Math.max(10, Math.min(360, d));
+    mins = Math.max(10, Math.min(1440, d));
   }
   data.testTimetables[dt].push({ id: Date.now(), mode, start, end, mins, subject, category, topic, done: false });
   if (document.getElementById("tpSlotTopic")) document.getElementById("tpSlotTopic").value = "";
-  save(); window.renderTestPrepTimetable();
+  save(); window.renderTestPrepTimetable(); if (typeof window.renderToday === "function") window.renderToday();
   notify("Added to timetable!");
 };
 window.toggleTpBlockDone = (dt, id, checkedVal) => {
@@ -14764,13 +15582,13 @@ window.saveTpEditBlock = () => {
   const mode = document.getElementById("tpEditMode").value || "clock";
   const start = mode === "clock" ? (document.getElementById("tpEditStart").value || "07:00") : "";
   const end = mode === "clock" ? (document.getElementById("tpEditEnd").value || "08:30") : "";
-  let mins = Math.max(10, Math.min(360, Number(document.getElementById("tpEditMins").value) || 60));
+  let mins = Math.max(10, Math.min(1440, Number(document.getElementById("tpEditMins").value) || 60));
   if (mode === "clock" && start && end) {
     const [sh, sm] = start.split(":").map(Number);
     const [eh, em] = end.split(":").map(Number);
     let d = (eh * 60 + em) - (sh * 60 + sm);
     if (d <= 0) d += 1440;
-    mins = Math.max(10, Math.min(360, d));
+    mins = Math.max(10, Math.min(1440, d));
   }
   const topic = (document.getElementById("tpEditTopic").value || "").trim();
   if (!topic) return notify("Enter a chapter or target.");
@@ -14778,7 +15596,7 @@ window.saveTpEditBlock = () => {
   item.subject = document.getElementById("tpEditSubject").value || "Biology";
   item.category = document.getElementById("tpEditCategory").value || "Self-Study";
   item.topic = topic;
-  save(); closeTpEditBlockModal(); window.renderTestPrepTimetable();
+  save(); closeTpEditBlockModal(); window.renderTestPrepTimetable(); if (typeof window.renderToday === "function") window.renderToday();
   notify("Study block updated!");
 };
 window.deleteTpBlock = (dt, id) => {
@@ -14795,7 +15613,7 @@ window.startTpBlockInTimer = (dt, id) => {
   navigate("study");
   const sEl = document.getElementById("timerSubject"); if (sEl) sEl.value = item.subject || "Biology";
   const tEl = document.getElementById("timerTopic"); if (tEl) tEl.value = item.topic || "";
-  const mins = Math.max(5, Math.min(360, Number(item.mins) || 60));
+  const mins = Math.max(5, Math.min(1440, Number(item.mins) || 60));
   if (typeof timerRunning !== "undefined" && !timerRunning) {
     if (typeof setTimerMode === "function" && typeof timerMode !== "undefined" && timerMode !== "countdown") {
       setTimerMode("countdown");
@@ -15062,6 +15880,658 @@ window.sendTestIpadWebPush = async () => {
 updateNetworkBadge();
 startReminderWorker();
 initCapacitorNotifications().then(ok => { if (ok || getWebPushConfig()) syncCapacitorDailyAlarms(); });
+
+/* === v2.11: Today Action Dashboard, Timer Focus/Distraction Engine & New Year 2027 Popup === */
+window.updateTimerFocusUI = () => {
+  const p = Number(data && data.timer && data.timer.pauseCount) || 0;
+  const d = Number(data && data.timer && data.timer.distractionCount) || 0;
+  const f = Math.max(40, Math.min(100, 100 - p * 7 - d * 10));
+  const fEl = document.getElementById("timerFocusScoreBadge");
+  const pEl = document.getElementById("timerPauseCountBadge");
+  const dEl = document.getElementById("timerDistractCountBadge");
+  if (fEl) {
+    fEl.textContent = `🎯 Focus: ${f}%`;
+    fEl.className = "tag " + (f >= 90 ? "lime" : f >= 75 ? "cyan" : "orange");
+  }
+  if (pEl) pEl.textContent = `⏸ Pauses: ${p}`;
+  if (dEl) dEl.textContent = `⚡ Distractions: ${d}`;
+};
+
+window.logTimerDistraction = (reason = "General") => {
+  if (!data.timer) data.timer = {};
+  data.timer.distractionCount = (Number(data.timer.distractionCount) || 0) + 1;
+  if (!Array.isArray(data.timer.distractionReasons)) data.timer.distractionReasons = [];
+  data.timer.distractionReasons.push({ reason, at: new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }) });
+  save();
+  window.updateTimerFocusUI();
+  notify(`Logged distraction (${reason}) — refocus & keep going!`);
+};
+
+window.startTodayQuickSession = (subj, mins = 45, topic = "") => {
+  navigate("study");
+  const sEl = document.getElementById("timerSubject");
+  if (sEl && subj) sEl.value = subj;
+  const tEl = document.getElementById("timerTopic");
+  if (tEl && topic) tEl.value = topic;
+  if (typeof timerRunning !== "undefined" && !timerRunning) {
+    if (typeof setTimerMode === "function" && typeof timerMode !== "undefined" && timerMode !== "countdown") setTimerMode("countdown");
+    const mEl = document.getElementById("timerMinutes"); if (mEl) mEl.value = mins;
+    if (typeof timerTotal !== "undefined") timerTotal = mins * 60;
+    if (typeof timerRemaining !== "undefined") timerRemaining = mins * 60;
+    if (typeof updateTimerDisplay === "function") updateTimerDisplay();
+    if (typeof updateTimerEndsAtAndDeskUI === "function") updateTimerEndsAtAndDeskUI();
+  }
+  if (subj) notify(`Loaded ${mins}m ${subj} session — tap Start when ready!`);
+};
+
+window.addTodayQuickMission = () => {
+  const inp = document.getElementById("todayQuickMissionInput");
+  if (!inp) return;
+  const name = inp.value.trim();
+  if (!name) return notify("Type a mission first.");
+  const td = today();
+  if (!data.missions || typeof data.missions !== "object") data.missions = {};
+  if (!Array.isArray(data.missions[td])) data.missions[td] = [];
+  data.missions[td].push({ id: Date.now(), name, subject: "General", priority: "Medium", done: false });
+  inp.value = "";
+  save();
+  if (typeof renderMissions === "function") renderMissions();
+  if (typeof renderDashboard === "function") renderDashboard();
+  window.renderToday();
+  notify("Mission added for today!");
+};
+
+window.renderToday = () => {
+  const td = today();
+  const now = new Date();
+  const hr = now.getHours();
+  const greet = hr < 12 ? "Good Morning" : hr < 17 ? "Good Afternoon" : "Good Evening";
+  const userName = (data.settings && data.settings.name) || "Doctor";
+  const gEl = document.getElementById("todayHeroGreeting");
+  if (gEl) gEl.textContent = `${greet}, ${userName}`;
+  const dEl = document.getElementById("todayHeroDate");
+  if (dEl) dEl.textContent = now.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+
+  // 1. Countdown strip (NEET 2027 + Next Test Prep Hub Test + Today's Logged Time)
+  const strip = document.getElementById("todayCountdownStrip");
+  if (strip) {
+    const exStr = (data.settings && data.settings.examDate) || "2027-05-02";
+    const exDays = Math.max(0, Math.ceil((new Date(exStr + "T09:00:00") - now) / 86400000));
+    const qTests = ((data.settings && Array.isArray(data.settings.testQueue)) ? data.settings.testQueue : [])
+      .filter(t => t && t.date)
+      .sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+    const activeId = data.settings && data.settings.activeTestId;
+    const nextTest = qTests.find(t => String(t.id) === String(activeId)) || qTests.find(t => t.date >= td) || qTests[0];
+    let nextTestHtml = `<div class="mini-box" style="cursor:pointer" onclick="navigate('testprep')"><strong style="color:var(--muted)">None</strong><small>NEXT TEST (+ ADD)</small></div>`;
+    if (nextTest) {
+      const diffMs = new Date(nextTest.date + "T14:00:00") - now;
+      const dLeft = Math.max(0, Math.floor(diffMs / 86400000));
+      const hLeft = Math.max(0, Math.floor((diffMs % 86400000) / 3600000));
+      nextTestHtml = `<div class="mini-box" style="cursor:pointer" onclick="navigate('testprep')"><strong style="color:var(--orange)">${dLeft}d ${hLeft}h</strong><small>${esc((nextTest.name || "Upcoming Test").slice(0, 22))}</small></div>`;
+    }
+    const todayMins = (data.sessions || []).filter(s => s.date === td).reduce((a, s) => a + (Number(s.minutes) || 0), 0);
+    strip.innerHTML = `
+      <div class="mini-box"><strong style="color:var(--cyan)">${exDays}d</strong><small>NEET 2027 LEFT</small></div>
+      ${nextTestHtml}
+      <div class="mini-box"><strong style="color:var(--lime)">${formatStudyTime(todayMins)}</strong><small>STUDIED TODAY</small></div>`;
+  }
+
+  // 2. Daily Score & Streak Status Card
+  const scEl = document.getElementById("todayStreakBody");
+  if (scEl && typeof computeConsistencyEngine === "function") {
+    const eng = computeConsistencyEngine();
+    const di = eng.dayInfo[td] || { mins: 0, mcqs: 0, qualified: false };
+    const rules = eng.rules || { minMins: 120, minMcqs: 50 };
+    const pct = Math.min(100, Math.round(Math.max(di.mins / Math.max(1, rules.minMins), di.mcqs / Math.max(1, rules.minMcqs)) * 100));
+    scEl.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+        <strong style="font-size:22px;color:${di.qualified ? "var(--lime)" : "var(--cyan)"}">🔥 ${eng.streak}d Streak</strong>
+        <span class="tag ${di.qualified ? "lime" : "orange"}">${di.qualified ? "✓ Qualified Today" : `${pct}% to Daily Goal`}</span>
+      </div>
+      <div class="small muted" style="margin:6px 0 8px">${formatStudyTime(di.mins)} / ${formatStudyTime(rules.minMins)} · ${di.mcqs} / ${rules.minMcqs} MCQs · 🧊 ${eng.freezesAvailable} Freeze${eng.freezesAvailable === 1 ? "" : "s"}</div>
+      <div class="progress-track" style="margin-bottom:10px"><div class="progress-fill" style="width:${pct}%"></div></div>
+      ${di.qualified
+        ? `<div class="small" style="color:var(--lime)">Streak locked for today! Keep pushing for Peak intensity.</div>`
+        : `<button type="button" class="btn btn-primary btn-small" style="width:100%;justify-content:center" onclick="startStreakSaverSprint()">⚡ Start 25m Sprint to Save Streak</button>`}`;
+  }
+
+  // 3. Subject Gap Alert (from sessions across Biology, Physics, Chemistry)
+  const gapWrap = document.getElementById("todayGapAlertWrap");
+  if (gapWrap) {
+    const subs = ["Physics", "Chemistry", "Biology"];
+    const gaps = subs.map(sub => {
+      let lastDate = null;
+      (data.sessions || []).forEach(s => {
+        if (s.subject === sub && s.date && (!lastDate || s.date > lastDate)) lastDate = s.date;
+      });
+      const daysAgo = lastDate ? Math.max(0, Math.floor((new Date(td + "T12:00:00") - new Date(lastDate + "T12:00:00")) / 86400000)) : 99;
+      return { sub, lastDate, daysAgo };
+    }).sort((a, b) => b.daysAgo - a.daysAgo);
+    const alerts = gaps.filter(g => g.daysAgo >= 3);
+    if (alerts.length) {
+      gapWrap.innerHTML = alerts.map(g => `
+        <div class="today-gap-card">
+          <div>
+            <div class="eyebrow" style="color:var(--orange)">⚠ SUBJECT GAP ALERT</div>
+            <strong style="font-size:14px">${g.sub} ${g.lastDate ? `untouched for ${g.daysAgo} days` : "has no logged sessions yet"}</strong>
+            <div class="small muted">Don't let ${g.sub} go cold — knock out a quick block right now.</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary btn-small" onclick="startTodayQuickSession('${g.sub}', 25, '${g.sub} Gap Recovery')">▶ 25m ${g.sub}</button>
+            <button type="button" class="btn btn-small" onclick="startTodayQuickSession('${g.sub}', 45, '${g.sub} Deep Focus')">▶ 45m</button>
+          </div>
+        </div>`).join("");
+    } else {
+      gapWrap.innerHTML = `<div class="today-gap-card healthy"><div><strong style="color:var(--lime)">✓ Balanced Trio</strong> <span class="small muted">— Physics, Chemistry &amp; Biology all touched within the last 2 days.</span></div></div>`;
+    }
+  }
+
+  // 4. Today's Study Blocks (Synced from Test Prep Hub)
+  const blkHost = document.getElementById("todayStudyBlocksList");
+  if (blkHost) {
+    const blocks = ((data.testTimetables && data.testTimetables[td]) || []).slice();
+    if (!blocks.length) {
+      blkHost.innerHTML = `<div class="empty" style="padding:18px 12px">No study blocks scheduled for today yet.<div style="margin-top:8px"><button type="button" class="btn btn-small btn-primary" onclick="navigate('testprep')">+ Plan Blocks in Test Prep Hub</button></div></div>`;
+    } else {
+      blkHost.innerHTML = blocks.map(b => `
+        <div class="today-block-row ${b.done ? "done" : ""}">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1">
+            <input type="checkbox" ${b.done ? "checked" : ""} onchange="toggleTpBlockDone('${td}','${b.id}',this.checked);renderToday();" style="width:18px;height:18px;accent-color:var(--lime);cursor:pointer;flex-shrink:0">
+            <div style="min-width:0">
+              <div style="font-weight:700;font-size:13px;${b.done ? "text-decoration:line-through" : ""}">${esc(b.topic || "Study Block")}</div>
+              <div class="small muted">${esc(b.subject || "General")} · ${b.mode === "clock" && b.start ? `${b.start}–${b.end} · ` : ""}${b.mins || 60}m · ${esc(b.category || "Self-Study")}</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-small btn-primary" onclick="startTpBlockInTimer('${td}','${b.id}')">▶ Start</button>
+        </div>`).join("");
+    }
+  }
+
+  // 5. Today's Pending Missions
+  const misHost = document.getElementById("todayPendingMissionsList");
+  if (misHost) {
+    const list = ((data.missions && data.missions[td]) || []).slice();
+    const pending = list.filter(m => !m.done);
+    const done = list.filter(m => m.done);
+    const ordered = pending.concat(done);
+    if (!ordered.length) {
+      misHost.innerHTML = `<div class="empty" style="padding:18px 12px">No missions added for today yet. Add one above or open Daily Missions.</div>`;
+    } else {
+      misHost.innerHTML = ordered.map(m => `
+        <div class="today-block-row ${m.done ? "done" : ""}">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1">
+            <button type="button" class="check ${m.done ? "done" : ""}" onclick="toggleMission(${m.id},'${td}');renderToday();">✓</button>
+            <div style="min-width:0">
+              <div style="font-weight:600;font-size:13px;${m.done ? "text-decoration:line-through" : ""}">${esc(m.name)}</div>
+              <div class="small muted">${esc(m.subject || "General")}${m.priority ? " · " + esc(m.priority) : ""}</div>
+            </div>
+          </div>
+        </div>`).join("");
+    }
+  }
+};
+
+
+/* === v2.12: Daily Missions 2.0, Weightage ROI (81-Chapter PDF) & Danger Zone Radar === */
+window._missionPriorityFilter = "All";
+window.setMissionPriorityFilter = (pf) => {
+  window._missionPriorityFilter = pf || "All";
+  document.querySelectorAll("#missionPriorityFilters [data-mpf]").forEach(b => {
+    b.classList.toggle("btn-primary", b.dataset.mpf === window._missionPriorityFilter);
+  });
+  if (typeof renderMissions === "function") renderMissions();
+};
+
+window.addQuickMissionFromSuggestion = (name, subject = "General", priority = "Hard") => {
+  const td = today();
+  if (!data.missions || typeof data.missions !== "object") data.missions = {};
+  if (!Array.isArray(data.missions[td])) data.missions[td] = [];
+  const exists = data.missions[td].some(m => (m.name || "").toLowerCase() === name.toLowerCase());
+  if (exists) return notify("Already on today's mission list!");
+  data.missions[td].push({ id: Date.now() + Math.floor(Math.random() * 1000), name, subject, priority, done: false, autoGenerated: true });
+  save();
+  if (typeof renderMissions === "function") renderMissions();
+  if (typeof renderDashboard === "function") renderDashboard();
+  if (typeof window.renderToday === "function") window.renderToday();
+  notify(`Added "${name}" (${priority}) to today's missions!`);
+};
+
+window.autoGenerateSmartMissions = () => {
+  const dt = selectedMissionDate || today();
+  if (!data.missions || typeof data.missions !== "object") data.missions = {};
+  if (!Array.isArray(data.missions[dt])) data.missions[dt] = [];
+  const existing = new Set(data.missions[dt].map(m => (m.name || "").toLowerCase()));
+  const suggestions = [];
+  const pushSug = (name, subject, priority) => {
+    if (suggestions.length >= 4) return;
+    if (existing.has(name.toLowerCase()) || suggestions.some(s => s.name.toLowerCase() === name.toLowerCase())) return;
+    suggestions.push({ name, subject, priority });
+  };
+
+  // 1. Overdue / due revisions from Chapter Tracker
+  const nowMs = Date.now();
+  (data.chapters || []).filter(c => c.status !== "Not Started" && c.lastRevised).sort((a, b) => (a.lastRevised || "").localeCompare(b.lastRevised || "")).slice(0, 6).forEach(c => {
+    const days = Math.floor((nowMs - new Date(c.lastRevised + "T12:00:00").getTime()) / 86400000);
+    if (days >= 7) pushSug(`Revise ${c.name} (${days}d overdue)`, c.subject || "Biology", days >= 14 ? "Hard" : "Medium");
+  });
+
+  // 2. Neglected subjects (untouched 3+ days)
+  const td = today();
+  ["Physics", "Chemistry", "Biology"].forEach(sub => {
+    let lastD = null;
+    (data.sessions || []).forEach(s => { if (s.subject === sub && s.date && (!lastD || s.date > lastD)) lastD = s.date; });
+    const gap = lastD ? Math.floor((new Date(td + "T12:00:00") - new Date(lastD + "T12:00:00")) / 86400000) : 99;
+    if (gap >= 3) pushSug(`25m ${sub} Gap Recovery Session`, sub, "Easy");
+  });
+
+  // 3. Pending Test Prep Hub study blocks for that date
+  ((data.testTimetables && data.testTimetables[dt]) || []).filter(b => !b.done).slice(0, 2).forEach(b => {
+    pushSug(`Complete Block: ${b.topic} (${b.mins || 60}m)`, b.subject || "General", (Number(b.mins) || 60) >= 90 ? "Hard" : "Medium");
+  });
+
+  // 4. Fallback: Top unfinished High-Weightage Quick Win chapters from NEET PDF
+  if (suggestions.length < 3 && Array.isArray(window.NEET_ROI_CHAPTERS)) {
+    window.NEET_ROI_CHAPTERS.filter(ch => ch.priority === "High" && ch.effort === "Easy").forEach(ch => {
+      const st = window.getChapterTrackerMatch(ch.name, ch.subject);
+      if (!st || (st.status !== "Completed" && st.status !== "Mastered")) {
+        pushSug(`Quick-Win ROI: ${ch.name} (${ch.marks}M)`, ch.subject, "Medium");
+      }
+    });
+  }
+
+  if (!suggestions.length) return notify("Your mission board already covers all smart suggestions!");
+  const baseId = Date.now();
+  suggestions.forEach((s, i) => {
+    data.missions[dt].push({ id: baseId + i, name: s.name, subject: s.subject, priority: s.priority, done: false, autoGenerated: true });
+  });
+  save();
+  if (typeof renderMissions === "function") renderMissions();
+  if (typeof renderDashboard === "function") renderDashboard();
+  if (typeof window.renderToday === "function") window.renderToday();
+  notify(`Added ${suggestions.length} smart mission${suggestions.length === 1 ? "" : "s"}!`);
+};
+
+// Exact 81-chapter NEET Weightage Database from user's PDF (27 Phy / 22 Chem / 32 Bio = 180 Qs / 720 Marks)
+window.NEET_ROI_CHAPTERS = [
+  // PHYSICS (27 Chapters · 45 Qs · 180 Marks)
+  { subject: "Physics", name: "Current Electricity", qs: 3, priority: "High", effort: "Medium" },
+  { subject: "Physics", name: "Semiconductor Electronics", qs: 3, priority: "High", effort: "Easy" },
+  { subject: "Physics", name: "Ray Optics", qs: 2.5, priority: "High", effort: "Medium" },
+  { subject: "Physics", name: "Rotational Motion", qs: 2, priority: "High", effort: "Tough" },
+  { subject: "Physics", name: "Potential & Capacitance", qs: 2, priority: "High", effort: "Medium" },
+  { subject: "Physics", name: "Gravitation", qs: 2, priority: "High", effort: "Easy" },
+  { subject: "Physics", name: "Dual Nature of Radiation", qs: 2, priority: "High", effort: "Easy" },
+  { subject: "Physics", name: "Laws of Motion", qs: 2, priority: "High", effort: "Medium" },
+  { subject: "Physics", name: "Moving Charges & Magnetism", qs: 2, priority: "Medium", effort: "Tough" },
+  { subject: "Physics", name: "Units & Measurements", qs: 2, priority: "Medium", effort: "Easy" },
+  { subject: "Physics", name: "Electric Charges & Fields", qs: 2, priority: "Medium", effort: "Tough" },
+  { subject: "Physics", name: "Thermodynamics", qs: 2, priority: "Medium", effort: "Medium" },
+  { subject: "Physics", name: "Alternating Current", qs: 1.5, priority: "Medium", effort: "Easy" },
+  { subject: "Physics", name: "Oscillations", qs: 1.5, priority: "Medium", effort: "Medium" },
+  { subject: "Physics", name: "Wave Optics", qs: 1.5, priority: "Medium", effort: "Medium" },
+  { subject: "Physics", name: "Work, Energy & Power", qs: 1.5, priority: "Medium", effort: "Medium" },
+  { subject: "Physics", name: "Atoms", qs: 1, priority: "Medium", effort: "Easy" },
+  { subject: "Physics", name: "Motion in a Straight Line", qs: 1, priority: "Medium", effort: "Easy" },
+  { subject: "Physics", name: "Motion in a Plane", qs: 1, priority: "Medium", effort: "Medium" },
+  { subject: "Physics", name: "EM Induction", qs: 1, priority: "Low", effort: "Medium" },
+  { subject: "Physics", name: "Kinetic Theory", qs: 1, priority: "Low", effort: "Easy" },
+  { subject: "Physics", name: "Fluids (Mech. Properties)", qs: 1, priority: "Low", effort: "Tough" },
+  { subject: "Physics", name: "Nuclei", qs: 1, priority: "Low", effort: "Easy" },
+  { subject: "Physics", name: "EM Waves", qs: 1, priority: "Low", effort: "Easy" },
+  { subject: "Physics", name: "Magnetism & Matter", qs: 1, priority: "Low", effort: "Easy" },
+  { subject: "Physics", name: "Waves", qs: 1, priority: "Low", effort: "Tough" },
+  { subject: "Physics", name: "Thermal & Solid Properties", qs: 1.5, priority: "Low", effort: "Medium" },
+  // CHEMISTRY (22 Chapters · 45 Qs · 180 Marks)
+  { subject: "Chemistry", name: "Chemical Bonding", qs: 3, priority: "High", effort: "Medium" },
+  { subject: "Chemistry", name: "Coordination Compounds", qs: 3, priority: "High", effort: "Easy" },
+  { subject: "Chemistry", name: "Equilibrium", qs: 2.5, priority: "High", effort: "Tough" },
+  { subject: "Chemistry", name: "Aldehydes, Ketones & Acids", qs: 2.5, priority: "High", effort: "Tough" },
+  { subject: "Chemistry", name: "GOC (Basic Principles)", qs: 2, priority: "High", effort: "Medium" },
+  { subject: "Chemistry", name: "Chemical Kinetics", qs: 2, priority: "High", effort: "Easy" },
+  { subject: "Chemistry", name: "Electrochemistry", qs: 2, priority: "High", effort: "Tough" },
+  { subject: "Chemistry", name: "Hydrocarbons", qs: 2, priority: "High", effort: "Medium" },
+  { subject: "Chemistry", name: "p-Block Elements", qs: 2, priority: "High", effort: "Tough" },
+  { subject: "Chemistry", name: "Biomolecules", qs: 2, priority: "High", effort: "Easy" },
+  { subject: "Chemistry", name: "Solutions", qs: 2, priority: "Medium", effort: "Easy" },
+  { subject: "Chemistry", name: "Haloalkanes & Haloarenes", qs: 2, priority: "Medium", effort: "Medium" },
+  { subject: "Chemistry", name: "d- & f-Block Elements", qs: 2, priority: "Medium", effort: "Easy" },
+  { subject: "Chemistry", name: "Thermodynamics", qs: 2, priority: "Medium", effort: "Tough" },
+  { subject: "Chemistry", name: "Alcohols, Phenols & Ethers", qs: 1.5, priority: "Medium", effort: "Medium" },
+  { subject: "Chemistry", name: "Structure of Atom", qs: 1.5, priority: "Medium", effort: "Easy" },
+  { subject: "Chemistry", name: "Amines", qs: 1, priority: "Medium", effort: "Easy" },
+  { subject: "Chemistry", name: "Mole Concept", qs: 1, priority: "Medium", effort: "Easy" },
+  { subject: "Chemistry", name: "Periodicity (Classification)", qs: 1, priority: "Medium", effort: "Easy" },
+  { subject: "Chemistry", name: "Practical Chemistry", qs: 1, priority: "Low", effort: "Easy" },
+  { subject: "Chemistry", name: "Redox Reactions", qs: 1, priority: "Low", effort: "Easy" },
+  { subject: "Chemistry", name: "Purification of Organic Compounds", qs: 1, priority: "Low", effort: "Medium" },
+  // BIOLOGY (32 Chapters · 90 Qs · 360 Marks)
+  { subject: "Biology", name: "Molecular Inheritance (DNA)", qs: 6, priority: "High", effort: "Tough" },
+  { subject: "Biology", name: "Principles of Inheritance", qs: 5, priority: "High", effort: "Tough" },
+  { subject: "Biology", name: "Biotech Principles", qs: 4, priority: "High", effort: "Easy" },
+  { subject: "Biology", name: "Animal Kingdom", qs: 4, priority: "High", effort: "Tough" },
+  { subject: "Biology", name: "Human Health & Disease", qs: 4, priority: "High", effort: "Easy" },
+  { subject: "Biology", name: "Plant Reproduction", qs: 4, priority: "High", effort: "Medium" },
+  { subject: "Biology", name: "Human Reproduction", qs: 3.5, priority: "High", effort: "Medium" },
+  { subject: "Biology", name: "Cell: Unit of Life", qs: 3, priority: "High", effort: "Easy" },
+  { subject: "Biology", name: "Organisms & Populations", qs: 3, priority: "High", effort: "Easy" },
+  { subject: "Biology", name: "Biomolecules", qs: 3, priority: "High", effort: "Medium" },
+  { subject: "Biology", name: "Ecosystem", qs: 3, priority: "High", effort: "Easy" },
+  { subject: "Biology", name: "Morphology of Plants", qs: 3, priority: "High", effort: "Tough" },
+  { subject: "Biology", name: "Biological Classification", qs: 3, priority: "Medium", effort: "Medium" },
+  { subject: "Biology", name: "Biotech & its Applications", qs: 3, priority: "Medium", effort: "Easy" },
+  { subject: "Biology", name: "Evolution", qs: 3, priority: "Medium", effort: "Easy" },
+  { subject: "Biology", name: "Cell Cycle & Division", qs: 3, priority: "Medium", effort: "Easy" },
+  { subject: "Biology", name: "Anatomy of Flowering Plants", qs: 2.5, priority: "Medium", effort: "Tough" },
+  { subject: "Biology", name: "Body Fluids & Circulation", qs: 2.5, priority: "Medium", effort: "Medium" },
+  { subject: "Biology", name: "Photosynthesis", qs: 2, priority: "Medium", effort: "Tough" },
+  { subject: "Biology", name: "Plant Growth & Development", qs: 2, priority: "Medium", effort: "Easy" },
+  { subject: "Biology", name: "Locomotion & Movement", qs: 2, priority: "Medium", effort: "Easy" },
+  { subject: "Biology", name: "Neural Control", qs: 2, priority: "Medium", effort: "Medium" },
+  { subject: "Biology", name: "Chemical Coordination", qs: 2, priority: "Medium", effort: "Easy" },
+  { subject: "Biology", name: "Biodiversity & Conservation", qs: 2, priority: "Medium", effort: "Easy" },
+  { subject: "Biology", name: "Breathing & Gas Exchange", qs: 2, priority: "Low", effort: "Easy" },
+  { subject: "Biology", name: "Excretory Products", qs: 2, priority: "Low", effort: "Easy" },
+  { subject: "Biology", name: "Microbes in Human Welfare", qs: 2, priority: "Low", effort: "Easy" },
+  { subject: "Biology", name: "Reproductive Health", qs: 2, priority: "Low", effort: "Easy" },
+  { subject: "Biology", name: "Plant Kingdom", qs: 2, priority: "Low", effort: "Tough" },
+  { subject: "Biology", name: "Respiration in Plants", qs: 1.5, priority: "Low", effort: "Tough" },
+  { subject: "Biology", name: "Animal Tissues & Frog", qs: 1.5, priority: "Low", effort: "Medium" },
+  { subject: "Biology", name: "The Living World", qs: 1, priority: "Low", effort: "Easy" }
+].map(c => ({ ...c, marks: Math.round(c.qs * 4) }));
+
+function _normChKey(str) {
+  return String(str || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+window.getChapterTrackerMatch = (name, subject) => {
+  const target = _normChKey(name);
+  const tokens = target.split(" ").filter(w => w.length > 2);
+  let best = null, bestScore = 0;
+  (data.chapters || []).forEach(c => {
+    if (subject && c.subject && c.subject !== subject) return;
+    const ck = _normChKey(c.name);
+    if (ck === target) { best = c; bestScore = 999; return; }
+    let sc = 0;
+    tokens.forEach(t => { if (ck.includes(t)) sc++; });
+    if (sc > bestScore && sc >= Math.min(2, tokens.length)) { best = c; bestScore = sc; }
+  });
+  return best;
+};
+
+window._roiSubject = "All";
+window.setRoiSubject = (sub) => {
+  window._roiSubject = sub || "All";
+  document.querySelectorAll(".roi-sub-btn").forEach(b => b.classList.toggle("btn-primary", b.dataset.roisub === window._roiSubject));
+  window.renderWeightageROI();
+};
+
+window._dzFilter = "All";
+window.setDangerFilter = (f) => {
+  window._dzFilter = f || "All";
+  document.querySelectorAll(".dz-flt-btn").forEach(b => b.classList.toggle("btn-primary", b.dataset.dzf === window._dzFilter));
+  window.renderDangerZone();
+};
+
+window.switchIntelTab = (tab) => {
+  document.querySelectorAll("#intelligence [data-inteltab]").forEach(b => b.classList.toggle("active", b.dataset.inteltab === tab));
+  ["overview", "roi", "danger"].forEach(k => {
+    const p = document.getElementById("intelPanel-" + k);
+    if (p) p.classList.toggle("active", k === tab);
+  });
+  if (tab === "roi") window.renderWeightageROI();
+  if (tab === "danger") window.renderDangerZone();
+};
+
+window.renderWeightageROI = () => {
+  const picksEl = document.getElementById("roiTopPicks");
+  const gridEl = document.getElementById("roiMatrixGrid");
+  if (!picksEl || !gridEl) return;
+  const sub = window._roiSubject || "All";
+  const hideMastered = Boolean(document.getElementById("roiHideMasteredChk") && document.getElementById("roiHideMasteredChk").checked);
+  const effortWt = { Easy: 1.0, Medium: 1.55, Tough: 2.3 };
+
+  const enriched = window.NEET_ROI_CHAPTERS
+    .filter(ch => sub === "All" || ch.subject === sub)
+    .map(ch => {
+      const m = window.getChapterTrackerMatch(ch.name, ch.subject);
+      const status = (m && m.status) || "Not Started";
+      const mastered = status === "Completed" || status === "Mastered";
+      const acc = (m && Number(m.attempted) > 0) ? Math.round((Number(m.correct) / Number(m.attempted)) * 100) : null;
+      const roiScore = (ch.marks / (effortWt[ch.effort] || 1.5)) * (mastered ? 0.25 : 1) * (acc != null && acc < 65 ? 1.25 : 1);
+      return { ...ch, status, mastered, acc, roiScore };
+    })
+    .filter(ch => !hideMastered || !ch.mastered);
+
+  const topPicks = enriched.filter(c => !c.mastered).sort((a, b) => b.roiScore - a.roiScore).slice(0, 5);
+  picksEl.innerHTML = topPicks.length ? topPicks.map(c => `
+    <div class="roi-pick-card">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:4px">
+          <span class="tag lime" style="font-size:10px;padding:1px 6px">+${c.marks}M (${c.qs}Q)</span>
+          <span class="small muted" style="font-size:10px">${c.effort}</span>
+        </div>
+        <div style="font-weight:700;font-size:12.5px;margin-top:5px">${esc(c.name)}</div>
+        <div class="small muted" style="font-size:10.5px">${c.subject} · ${esc(c.status)}${c.acc != null ? ` · ${c.acc}%` : ""}</div>
+      </div>
+      <div style="display:flex;gap:5px;margin-top:4px">
+        <button type="button" class="btn btn-small btn-primary" style="flex:1;justify-content:center" onclick="startTodayQuickSession('${c.subject}', 45, '${esc(c.name).replace(/'/g, "")}')">▶ Study</button>
+        <button type="button" class="btn btn-small" onclick="addQuickMissionFromSuggestion('ROI Focus: ${esc(c.name).replace(/'/g, "")} (+${c.marks}M)', '${c.subject}', 'Medium')" title="Add to Today's Missions">+</button>
+      </div>
+    </div>`).join("") : '<div class="empty">All chapters in this filter are marked Completed!</div>';
+
+  const quads = [
+    { key: "win", cls: "q-win", title: "🟢 Quick Wins", sub: "High Weightage + Easy / Medium — Do FIRST", items: enriched.filter(c => c.priority === "High" && c.effort !== "Tough") },
+    { key: "heavy", cls: "q-heavy", title: "🔥 Heavy Hitters", sub: "High Weightage + Tough — Schedule Deep Blocks", items: enriched.filter(c => c.priority === "High" && c.effort === "Tough") },
+    { key: "easy", cls: "q-easy", title: "🔵 Easy Fillers", sub: "Medium/Low Weightage + Easy — Fast Score Boosters", items: enriched.filter(c => c.priority !== "High" && c.effort === "Easy") },
+    { key: "low", cls: "q-low", title: "⚪ Low-ROI / Tough", sub: "Medium/Low Weightage + Medium/Tough — Do After Q1 & Q2", items: enriched.filter(c => c.priority !== "High" && c.effort !== "Easy") }
+  ];
+
+  gridEl.innerHTML = quads.map(q => {
+    const sorted = q.items.sort((a, b) => b.marks - a.marks);
+    const totalM = sorted.reduce((a, c) => a + c.marks, 0);
+    return `<div class="roi-quad ${q.cls}">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+        <div>
+          <strong style="font-size:13.5px">${q.title}</strong>
+          <div class="small muted" style="font-size:10.5px">${q.sub}</div>
+        </div>
+        <span class="tag" style="font-size:10px">${sorted.length} ch · ${totalM}M</span>
+      </div>
+      <div class="roi-ch-list">
+        ${sorted.length ? sorted.map(c => `
+          <div class="roi-ch-row ${c.mastered ? "mastered" : ""}">
+            <div style="min-width:0;flex:1">
+              <div style="font-weight:600">${esc(c.name)}</div>
+              <div class="small muted" style="font-size:10px">${c.subject} · ${c.qs} Qs (${c.marks}M) · ${c.effort} · ${esc(c.status)}${c.acc != null ? ` · ${c.acc}%` : ""}</div>
+            </div>
+            <div style="display:flex;gap:4px;flex-shrink:0">
+              <button type="button" class="icon-btn btn-small" onclick="startTodayQuickSession('${c.subject}', 45, '${esc(c.name).replace(/'/g, "")}')" title="Start Timer">▶</button>
+              <button type="button" class="icon-btn btn-small" onclick="addQuickMissionFromSuggestion('Study ${esc(c.name).replace(/'/g, "")} (${c.marks}M)', '${c.subject}', '${c.effort === "Tough" ? "Hard" : "Medium"}')" title="Add Mission">+</button>
+            </div>
+          </div>`).join("") : '<div class="small muted" style="padding:10px 4px">None in this quadrant.</div>'}
+      </div>
+    </div>`;
+  }).join("");
+};
+
+window.computeDangerAlerts = () => {
+  const alerts = [];
+  const td = today();
+  const tdMs = new Date(td + "T12:00:00").getTime();
+
+  // 1. Mock Bleeders (low accuracy in Chapter Tracker OR negative/weak chapters in Mocks)
+  (data.chapters || []).forEach(c => {
+    const att = Number(c.attempted) || 0, cor = Number(c.correct) || 0;
+    if (att >= 15) {
+      const acc = Math.round((cor / att) * 100);
+      if (acc < 65) {
+        const roi = window.NEET_ROI_CHAPTERS.find(r => r.subject === c.subject && _normChKey(r.name).includes(_normChKey(c.name).split(" ")[0]));
+        const marksRisk = roi ? roi.marks : 8;
+        alerts.push({
+          type: "mock", severity: acc < 50 ? "critical" : "high", marksRisk,
+          subject: c.subject || "Biology", chapter: c.name,
+          title: `${c.name} — ${acc}% Accuracy (${cor}/${att})`,
+          reason: `Actively bleeding marks in practice/mocks · ~${marksRisk} marks at risk`
+        });
+      }
+    }
+  });
+
+  // Also scan saved mocks' chapterBreakdown for high wrong/negative counts
+  const wrongByCh = {};
+  (data.mocks || []).forEach(m => {
+    const cb = Array.isArray(m.chapterBreakdown) ? m.chapterBreakdown : [];
+    cb.forEach(row => {
+      const wrong = Number(row.incorrect) || 0;
+      if (wrong >= 2 && row.chapter) {
+        const k = `${row.subject || "General"}::${row.chapter}`;
+        wrongByCh[k] = (wrongByCh[k] || 0) + wrong;
+      }
+    });
+  });
+  Object.entries(wrongByCh).forEach(([k, wCnt]) => {
+    const [sub, chName] = k.split("::");
+    if (alerts.some(a => a.type === "mock" && _normChKey(a.chapter) === _normChKey(chName))) return;
+    const roi = window.NEET_ROI_CHAPTERS.find(r => _normChKey(r.name) === _normChKey(chName));
+    const marksRisk = roi ? roi.marks : Math.min(20, wCnt * 5);
+    alerts.push({
+      type: "mock", severity: wCnt >= 4 ? "critical" : "high", marksRisk,
+      subject: sub, chapter: chName,
+      title: `${chName} — ${wCnt} Wrong in Mocks (-${wCnt} negative)`,
+      reason: `Repeated mock mistakes costing ~${marksRisk} marks`
+    });
+  });
+
+  // 2. Untouched High-Weightage Chapters (from user's 81-chapter PDF)
+  const lastSessByCh = {};
+  (data.sessions || []).forEach(s => {
+    const k = _normChKey(s.topic);
+    if (k && s.date && (!lastSessByCh[k] || s.date > lastSessByCh[k])) lastSessByCh[k] = s.date;
+  });
+  window.NEET_ROI_CHAPTERS.filter(ch => ch.priority === "High").forEach(ch => {
+    const m = window.getChapterTrackerMatch(ch.name, ch.subject);
+    const key = _normChKey(ch.name);
+    let lastD = lastSessByCh[key] || (m && m.lastRevised) || null;
+    if (!lastD) {
+      const tok = key.split(" ")[0];
+      Object.entries(lastSessByCh).forEach(([sk, sd]) => { if (tok.length > 3 && sk.includes(tok) && (!lastD || sd > lastD)) lastD = sd; });
+    }
+    const daysUntouched = lastD ? Math.floor((tdMs - new Date(lastD + "T12:00:00").getTime()) / 86400000) : 99;
+    const notStarted = !m || m.status === "Not Started";
+    if (daysUntouched >= 14 || notStarted) {
+      alerts.push({
+        type: "untouched", severity: ch.marks >= 12 ? "critical" : "high", marksRisk: ch.marks,
+        subject: ch.subject, chapter: ch.name,
+        title: `${ch.name} (${ch.qs} Qs · ${ch.marks} Marks)`,
+        reason: notStarted ? `High-priority chapter still Not Started` : `High-priority chapter untouched for ${daysUntouched} days`
+      });
+    }
+  });
+
+  // 3. Neglected Subjects (3+ days gap)
+  ["Physics", "Chemistry", "Biology"].forEach(sub => {
+    let lastD = null;
+    (data.sessions || []).forEach(s => { if (s.subject === sub && s.date && (!lastD || s.date > lastD)) lastD = s.date; });
+    const gap = lastD ? Math.floor((tdMs - new Date(lastD + "T12:00:00").getTime()) / 86400000) : 99;
+    if (gap >= 3) {
+      alerts.push({
+        type: "subject", severity: gap >= 5 ? "critical" : "high", marksRisk: sub === "Biology" ? 36 : 18,
+        subject: sub, chapter: `${sub} Core Revision`,
+        title: `${sub} Subject Gap — ${lastD ? `${gap} days untouched` : "0 sessions logged"}`,
+        reason: `Zero study sessions in ${sub} recently — high retention decay risk`
+      });
+    }
+  });
+
+  // 4. Low-Focus / High-Distraction Chapters (from Part 2 Focus Tracker)
+  const fMap = {};
+  (data.sessions || []).forEach(s => {
+    if (s.focusScore == null || !s.topic) return;
+    const k = `${s.subject || "General"}::${s.topic}`;
+    if (!fMap[k]) fMap[k] = { sum: 0, cnt: 0, p: 0, d: 0 };
+    fMap[k].sum += Number(s.focusScore); fMap[k].cnt += 1;
+    fMap[k].p += Number(s.pauseCount) || 0; fMap[k].d += Number(s.distractionCount) || 0;
+  });
+  Object.entries(fMap).forEach(([k, v]) => {
+    const avgF = Math.round(v.sum / v.cnt);
+    if (avgF < 75) {
+      const [sub, chName] = k.split("::");
+      alerts.push({
+        type: "focus", severity: avgF < 60 ? "critical" : "high", marksRisk: 8,
+        subject: sub, chapter: chName,
+        title: `${chName} — Low Focus (${avgF}% avg)`,
+        reason: `${v.p} pauses & ${v.d} distractions across ${v.cnt} session${v.cnt === 1 ? "" : "s"} — retry with a short 25m block`
+      });
+    }
+  });
+
+  return alerts.sort((a, b) => (b.severity === "critical" ? 1 : 0) - (a.severity === "critical" ? 1 : 0) || b.marksRisk - a.marksRisk);
+};
+
+window.renderDangerZone = () => {
+  const all = window.computeDangerAlerts();
+  const badge = document.getElementById("intelDangerCountBadge");
+  if (badge) badge.textContent = String(all.length);
+  const hero = document.getElementById("dangerZoneHero");
+  const listEl = document.getElementById("dangerZoneList");
+  if (!hero || !listEl) return;
+
+  const flt = window._dzFilter || "All";
+  const shown = flt === "All" ? all : all.filter(a => a.type === flt);
+  const totalRisk = all.slice(0, 12).reduce((s, a) => s + a.marksRisk, 0);
+
+  if (!all.length) {
+    hero.innerHTML = `<div class="dz-hero clear"><div><strong style="color:var(--lime);font-size:15px">✓ Danger Zone Clear!</strong><div class="small muted">Zero critical bleeders, neglected subjects, or untouched high-yield traps right now.</div></div></div>`;
+    listEl.innerHTML = "";
+    return;
+  }
+
+  hero.innerHTML = `<div class="dz-hero">
+    <div>
+      <div class="eyebrow" style="color:var(--rose)">🚨 PURE FIX-FIRST RADAR (GREEN DATA IGNORED)</div>
+      <strong style="font-size:16px">${all.length} Active Red Alert${all.length === 1 ? "" : "s"} · ~${totalRisk} Marks at Risk</strong>
+      <div class="small muted">Tap Fix Now to launch a 25m recovery timer or push directly to Today's Hard Missions.</div>
+    </div>
+    <span class="tag pink">${all.filter(a => a.severity === "critical").length} CRITICAL</span>
+  </div>`;
+
+  listEl.innerHTML = shown.length ? shown.slice(0, 25).map(a => `
+    <div class="dz-alert-row ${a.severity}">
+      <div style="min-width:0;flex:1">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <span class="tag ${a.severity === "critical" ? "pink" : "orange"}" style="font-size:9.5px;padding:1px 6px">${a.severity === "critical" ? "🔴 CRITICAL" : "🟠 HIGH"}</span>
+          <span class="tag" style="font-size:9.5px;padding:1px 6px">${esc(a.subject)}</span>
+          <span class="tag pink" style="font-size:9.5px;padding:1px 6px">~${a.marksRisk}M at risk</span>
+        </div>
+        <div style="font-weight:700;font-size:13px;margin-top:4px">${esc(a.title)}</div>
+        <div class="small muted" style="font-size:11px">${esc(a.reason)}</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-shrink:0">
+        <button type="button" class="btn btn-small btn-primary" onclick="startTodayQuickSession('${esc(a.subject)}', 25, '${esc(a.chapter).replace(/'/g, "")}')">▶ Fix 25m</button>
+        <button type="button" class="btn btn-small" style="border-color:var(--rose);color:var(--rose)" onclick="addQuickMissionFromSuggestion('Fix Red Alert: ${esc(a.chapter).replace(/'/g, "")}', '${esc(a.subject)}', 'Hard')">+ Hard Mission</button>
+      </div>
+    </div>`).join("") : `<div class="empty">No alerts in this category — great work!</div>`;
+};
+
+window.checkNewYear2027Popup = () => {
+  try {
+    const d = new Date();
+    const isJan1_2027 = d.getFullYear() === 2027 && d.getMonth() === 0 && d.getDate() === 1;
+    if (!isJan1_2027) return;
+    if (localStorage.getItem("ncc_ny2027_seen") === "1") return;
+    const m = document.getElementById("newYear2027Modal");
+    if (m) m.classList.add("open");
+  } catch (e) {}
+};
+window.dismissNewYear2027Popup = () => {
+  try { localStorage.setItem("ncc_ny2027_seen", "1"); } catch (e) {}
+  const m = document.getElementById("newYear2027Modal");
+  if (m) m.classList.remove("open");
+};
+
+if (typeof window.renderToday === "function") window.renderToday();
+if (typeof window.updateTimerFocusUI === "function") window.updateTimerFocusUI();
+setTimeout(() => { if (typeof window.checkNewYear2027Popup === "function") window.checkNewYear2027Popup(); }, 900);
+setTimeout(() => { if (typeof window.checkAfter5pmStreakPopup === "function") window.checkAfter5pmStreakPopup(); }, 2500);
 /* === v2.8: Tiny Corner Clock (Focus Mode & Fullscreen), Android-Only App Pinning, Quick Chat Picker & Notification Deep-Linking === */
 function updateTinyCornerClocks() {
   const txt = new Date().toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", hour12: true }).toLowerCase();
@@ -17461,7 +18931,7 @@ ${url}`;
     <div id="changelogModalBody" style="max-height:60vh;overflow-y:auto;line-height:1.55;font-size:13.5px">
       <div id="liveGitHubReleaseBox" style="display:none;margin-bottom:12px;padding:10px 12px;border-radius:12px;background:rgba(196,243,107,.12);border:1px solid var(--lime)"></div>
       <div style="margin-bottom:12px;padding:10px 12px;border-radius:12px;background:rgba(196,243,107,.08);border:1px solid var(--line)">
-        <strong style="color:var(--lime);display:block;margin-bottom:6px">✨ New in Version 2.9.1</strong><ul style="margin:0 0 12px;padding-left:18px;line-height:1.6"><li><strong>Test Prep Hub Fixes:</strong> Fixed queued test switching duplication, added queued test deletion, added Study Block Edit &amp; sticky unticking, fixed Play button loading block duration into Study Timer, added MCQ + Complete pills in Test Chapter Counter, and upgraded countdown to exact Date &amp; Time.</li><li><strong>Mock Analytics Option A &amp; Chapter Accuracy:</strong> Consolidated 11 tabs into 5 clean sticky tabs (Overview, Deep Dive, History, Predictor &amp; Plan, AI Coach), made chapter-wise Asked/Correct/Incorrect/Unattempted optional, fixed comma-in-chapter-name splitting (e.g. Work, Energy and Power), and upgraded Auto-Fill to read Subject Breakdown, Chapter Breakdown, or Totals.</li><li><strong>Upgraded Study Activity Graph:</strong> Stacked Biology/Physics/Chemistry bars, dashed Daily Target line, 7D/14D/30D range switcher, Period Total/Avg/Target Hit summary strip, and interactive tap/hover tooltips.</li><li><strong>Reliability &amp; UX Polish:</strong> Toast notifications now render above all popups (Focus Mode, OMR, Modals), added ↻ Refresh buttons across key views, fixed Export Backup on iPadOS PWA &amp; Android APK (+ Copy JSON fallback), and included full iPadOS Web Push delivery.</li></ul><strong style="color:var(--lime);display:block;margin-bottom:6px">✨ New in Version 2.9</strong><ul style="margin:0 0 12px;padding-left:18px;line-height:1.6"><li><strong>New Test Prep Hub:</strong> Multi-test queue with live readiness %, 3-stage syllabus chapter counter (Theory, PYQs, Final Rev) + auto-pace, Past/Today/Future timetable (both Clock Slots &amp; Flex Targets with templates &amp; Shift to Tomorrow), and Last-24h Rapid Revision sheet.</li><li><strong>Mock Analytics Overhaul:</strong> Total Tests breakdown (Full/Part/Subject), dynamic scope labels, Scaled Marks target &amp; gap, Subject Switcher (Physics/Chemistry/Biology/Part 720) for Progression &amp; Consecutive Improvement, and mandatory Chapter-wise Asked/Correct entry feeding directly into Gemini AI.</li><li><strong>AI Formatting &amp; Unified Custom Icons:</strong> Rich bold/bullet/chemistry subscript rendering in AI Command Centre, plus clean monochrome custom SVG icons across navigation.</li><li><strong>Reports, OMR, Sync &amp; iPadOS Push:</strong> Sessions Completed + 1-to-1 Image/Text Parent Report parity, optional Daily MCQ Counter &amp; Report toggle, OMR mid-session presence reset, Upcoming Test untick override, core sync/streak/layout fixes, and ₹0 Cloudflare Web Push support for iPadOS background notifications.</li></ul><strong style="color:var(--cyan);display:block;margin-bottom:6px">✨ Earlier in Version 2.8.1</strong><ul style="margin:0 0 12px;padding-left:18px;line-height:1.6"><li><strong>Centered Live Clock &amp; Topbar Pill:</strong> Live clock now sits directly above the timer digits in Study Timer, Focus Mode, and Pure Fullscreen, plus a clickable live timer/break pill in the topbar when browsing other tabs.</li><li><strong>4 Session Categories &amp; History Filters:</strong> Added <em>Test</em> alongside Self-Study, MCQ Practice, and Lecture/Class across Study Timer, Manual Log, Edit Session, and Study History, with consistent Lecture-exclusion across reports &amp; alerts.</li><li><strong>Mock Analytics &amp; Upcoming Test Upgrades:</strong> Subject-test Auto-Fill, Fair Latest-vs-Prev Delta, optional Batch Highest Marks, full Edit Mock fields (Rank, Total Students, Batch Highest, Time, Provider, Difficulty), fixed white comparison chips, and optional Upcoming Test time + 1-tap Push to Missions &amp; Log Result as Mock.</li><li><strong>Weekly Report, Digital OMR, AFK Elimination &amp; Real-Time Sync:</strong> Fixed Weekly Report button, added MCQs &amp; unsaved timer warning to Parent Reports, auto-linked OMR questions to Daily MCQ Counter (with no timer double-counting), enforced 5-min Flowmodoro AFK elimination, protected built-in NCERT chapters from accidental deletion, persisted Break Stopwatch, fixed Notification Deep-Linking, and added real-time cross-device cloud sync.</li></ul><strong style="color:var(--cyan);display:block;margin-bottom:6px">✨ Earlier in Version 2.8</strong>
+        <strong style="color:var(--lime);display:block;margin-bottom:6px">✨ New in Version 2.10</strong><ul style="margin:0 0 12px;padding-left:18px;line-height:1.6"><li><b>Consistency 2.0 &amp; Streak Freeze:</b> Daily Score qualification (2h or 50 MCQs), 4 intensity tiers, earned Streak Freezes, Mon–Sun calendar (30D/90D/6M/To Exam) with subject filters, Day Detail Drawer + backdated logging, Peak Study Hours linked with Mock scores, and 25m Streak-Saver Sprint (+ after-5 PM popup).</li><li><b>New Today Tab:</b> Action-first daily dashboard above Overview with exam/test countdowns, synced Test Prep Hub study blocks, pending missions, and Subject Gap Alerts with 1-click Start Timer.</li><li><b>Study Timer &amp; History 2.0:</b> NCERT Chapter + Sub-Topic picker, automatic Pause &amp; Distraction tracking, Focus % badges in Study History, and focus-weighted Peak Study Hours.</li><li><b>Daily Missions 2.0:</b> Easy / Medium / Hard priority badges, filters, and optional Auto-Generate from overdue revisions, neglected subjects, and Test Prep blocks.</li><li><b>Intelligence Hub Sub-Tabs:</b> Weightage ROI Matrix (all 81 NEET chapters · 180 Qs / 720 Marks) and pure Fix-First Danger Zone radar ranked by Marks at Risk.</li><li><b>Global Sample Data Preview &amp; New Year 2027 Popup:</b> Safe read-only preview across all sections + Jan 1, 2027-only countdown motivation note.</li><li><b>Fixes:</b> Fixed Mock Analytics sticky top bar overlapping sidebar and unlocked Test Prep Hub study blocks past 360m (up to 1440m / 24h).</li></ul><strong style="color:var(--lime);display:block;margin-bottom:6px">✨ New in Version 2.10</strong><ul style="margin:0 0 12px;padding-left:18px;line-height:1.6"><li><strong>Consistency 2.0 Daily Score Engine:</strong> Streaks now require your minimum daily score (default 2h study OR 50 MCQs, customizable), with Light / Solid / Peak intensity tiers.</li><li><strong>Streak Freeze &amp; KPIs:</strong> Earn 1 Streak Freeze per 7 consecutive qualifying days (max 2 stored, auto-apply ON by default), plus Best Streak, Freezes Available, and Weekly Avg (X/7 days).</li><li><strong>Mon–Sun Calendar Heatmap:</strong> Replaced the 10×3 grid with a true Mon–Sun calendar supporting 30D / 90D / 6M / To Exam ranges and All / Biology / Physics / Chemistry filters with neglect alerts.</li><li><strong>Day Detail Drawer &amp; Backdate Log:</strong> Tap any date to view sessions, chapters, and missions, add a backdated session (counts for both personal stats &amp; leaderboard), toggle Streak Freeze, or save a Day Note.</li><li><strong>Time-of-Day Chart &amp; Mock Correlation:</strong> Visual 2-hour block bar chart highlighting peak focus hours, linked to your mock score average on consistent vs. inconsistent weeks.</li><li><strong>25m Streak-Saver Sprint &amp; Global Sample Preview:</strong> One-tap 25m sprint button in Consistency &amp; Study Timer (plus an after-5 PM reminder popup), and a non-destructive Sample Data Preview toggle across ALL sections.</li></ul><strong style="color:var(--lime);display:block;margin-bottom:6px">✨ New in Version 2.9.1</strong><ul style="margin:0 0 12px;padding-left:18px;line-height:1.6"><li><strong>Test Prep Hub Fixes:</strong> Fixed queued test switching duplication, added queued test deletion, added Study Block Edit &amp; sticky unticking, fixed Play button loading block duration into Study Timer, added MCQ + Complete pills in Test Chapter Counter, and upgraded countdown to exact Date &amp; Time.</li><li><strong>Mock Analytics Option A &amp; Chapter Accuracy:</strong> Consolidated 11 tabs into 5 clean sticky tabs (Overview, Deep Dive, History, Predictor &amp; Plan, AI Coach), made chapter-wise Asked/Correct/Incorrect/Unattempted optional, fixed comma-in-chapter-name splitting (e.g. Work, Energy and Power), and upgraded Auto-Fill to read Subject Breakdown, Chapter Breakdown, or Totals.</li><li><strong>Upgraded Study Activity Graph:</strong> Stacked Biology/Physics/Chemistry bars, dashed Daily Target line, 7D/14D/30D range switcher, Period Total/Avg/Target Hit summary strip, and interactive tap/hover tooltips.</li><li><strong>Reliability &amp; UX Polish:</strong> Toast notifications now render above all popups (Focus Mode, OMR, Modals), added ↻ Refresh buttons across key views, fixed Export Backup on iPadOS PWA &amp; Android APK (+ Copy JSON fallback), and included full iPadOS Web Push delivery.</li></ul><strong style="color:var(--lime);display:block;margin-bottom:6px">✨ New in Version 2.9</strong><ul style="margin:0 0 12px;padding-left:18px;line-height:1.6"><li><strong>New Test Prep Hub:</strong> Multi-test queue with live readiness %, 3-stage syllabus chapter counter (Theory, PYQs, Final Rev) + auto-pace, Past/Today/Future timetable (both Clock Slots &amp; Flex Targets with templates &amp; Shift to Tomorrow), and Last-24h Rapid Revision sheet.</li><li><strong>Mock Analytics Overhaul:</strong> Total Tests breakdown (Full/Part/Subject), dynamic scope labels, Scaled Marks target &amp; gap, Subject Switcher (Physics/Chemistry/Biology/Part 720) for Progression &amp; Consecutive Improvement, and mandatory Chapter-wise Asked/Correct entry feeding directly into Gemini AI.</li><li><strong>AI Formatting &amp; Unified Custom Icons:</strong> Rich bold/bullet/chemistry subscript rendering in AI Command Centre, plus clean monochrome custom SVG icons across navigation.</li><li><strong>Reports, OMR, Sync &amp; iPadOS Push:</strong> Sessions Completed + 1-to-1 Image/Text Parent Report parity, optional Daily MCQ Counter &amp; Report toggle, OMR mid-session presence reset, Upcoming Test untick override, core sync/streak/layout fixes, and ₹0 Cloudflare Web Push support for iPadOS background notifications.</li></ul><strong style="color:var(--cyan);display:block;margin-bottom:6px">✨ Earlier in Version 2.8.1</strong><ul style="margin:0 0 12px;padding-left:18px;line-height:1.6"><li><strong>Centered Live Clock &amp; Topbar Pill:</strong> Live clock now sits directly above the timer digits in Study Timer, Focus Mode, and Pure Fullscreen, plus a clickable live timer/break pill in the topbar when browsing other tabs.</li><li><strong>4 Session Categories &amp; History Filters:</strong> Added <em>Test</em> alongside Self-Study, MCQ Practice, and Lecture/Class across Study Timer, Manual Log, Edit Session, and Study History, with consistent Lecture-exclusion across reports &amp; alerts.</li><li><strong>Mock Analytics &amp; Upcoming Test Upgrades:</strong> Subject-test Auto-Fill, Fair Latest-vs-Prev Delta, optional Batch Highest Marks, full Edit Mock fields (Rank, Total Students, Batch Highest, Time, Provider, Difficulty), fixed white comparison chips, and optional Upcoming Test time + 1-tap Push to Missions &amp; Log Result as Mock.</li><li><strong>Weekly Report, Digital OMR, AFK Elimination &amp; Real-Time Sync:</strong> Fixed Weekly Report button, added MCQs &amp; unsaved timer warning to Parent Reports, auto-linked OMR questions to Daily MCQ Counter (with no timer double-counting), enforced 5-min Flowmodoro AFK elimination, protected built-in NCERT chapters from accidental deletion, persisted Break Stopwatch, fixed Notification Deep-Linking, and added real-time cross-device cloud sync.</li></ul><strong style="color:var(--cyan);display:block;margin-bottom:6px">✨ Earlier in Version 2.8</strong>
         <ul style="margin:0;padding-left:18px;display:grid;gap:6px">
           <li><strong>AI Command Centre (₹0 Gemini Free Tier):</strong> On-demand cached AI Mock Summaries, checkable 7-day AI Improvement Plans, and <em>Ask Your Mock Data</em> chat via your own free Cloudflare Worker or local Gemini key (zero private data sent).</li>
           <li><strong>Upgraded Statistical Mock Predictor, Subject Tags &amp; Rank Tracker:</strong> Strict full-mock vs. subject-test baseline (<code>Phy×180 + Chem×180 + Bio×360</code>), EMA weighted trend, Attempt × Accuracy breakdown, confidence range (min 3 full mocks), Mistake What-If levers, optional Class/Batch Rank + Total Students percentile, Subject labels across Mock Analysis &amp; Reports, and native Android PNG Mock Report export.</li>
@@ -17577,7 +19047,7 @@ document.addEventListener("keydown", (e) => {
     "closeUpcomingTestModal"
   ].forEach(fn => { if (typeof window[fn] === "function") { try { window[fn](); } catch (err) {} } });
 });
-const APP_VERSION = "2.9.1";
+const APP_VERSION = "2.10";
 const APP_GITHUB_REPO = "Pokemasterim/neet-command-centre-2027";
 function parseVerParts(v) {
   return String(v || "").replace(/^v/i, "").split(".").map(n => parseInt(n, 10) || 0);

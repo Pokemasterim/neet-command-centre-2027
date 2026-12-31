@@ -1,5 +1,5 @@
 /* NEET Command Centre 2027 — Free Service Worker (Notifications, Web Push, Deep-Links & PWA Shell) */
-const SW_CACHE = 'neet-cmd-shell-v291-b2';
+const SW_CACHE = 'neet-cmd-shell-v210';
 const SHELL_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {
